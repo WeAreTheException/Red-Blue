@@ -28,3 +28,4 @@ position = Vector2(0, 24)
 offset_left = -1.0
 offset_right = 1.0
 offset_bottom = 24.0
+color = Color(0.36979768, 0.23377216, 0.02457792, 1)
