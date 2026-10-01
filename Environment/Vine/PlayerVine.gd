@@ -2,6 +2,10 @@ extends RefCounted
 class_name PlayerVine
 
 
+const GRAB_SIDE_EPSILON: float = 1.0
+const GRAB_SPEED_EPSILON: float = 1.0
+
+
 var player: PlayerRoot
 var movement: PlayerMovement
 var state: PlayerMovementState
@@ -104,6 +108,12 @@ func CanGrab() -> bool:
 		return false
 
 	if not state.grab_check:
+		return false
+
+	# Do not let the vine magnetically re-grab
+	# the player while the player is travelling
+	# horizontally AWAY from it.
+	if not _is_moving_toward_candidate_vine():
 		return false
 
 	return true
@@ -350,6 +360,63 @@ func _vine_dash() -> void:
 	movement.emit_movement_state(
 		&"DASH"
 	)
+
+
+func _is_moving_toward_candidate_vine() -> bool:
+	if candidate_vine == null:
+		return false
+
+	if not is_instance_valid(
+		candidate_vine
+	):
+		return false
+
+	if candidate_vine.end_point == null:
+		return true
+
+	var vine_x: float = (
+		candidate_vine.end_point.global_position.x
+	)
+
+	var player_x: float = (
+		player.global_position.x
+	)
+
+	var difference_x: float = (
+		vine_x - player_x
+	)
+
+	var speed_x: float = (
+		state.Speed.x
+	)
+
+	# Player is basically horizontally centered
+	# on the vine. Do not reject the grab.
+	if (
+		absf(difference_x)
+		<= GRAB_SIDE_EPSILON
+	):
+		return true
+
+	# Barely moving horizontally.
+	# Allow the grab.
+	if (
+		absf(speed_x)
+		<= GRAB_SPEED_EPSILON
+	):
+		return true
+
+	# Vine is to the RIGHT of player.
+	if difference_x > 0.0:
+		# Positive X means travelling toward it.
+		return speed_x > 0.0
+
+	# Vine is to the LEFT of player.
+	if difference_x < 0.0:
+		# Negative X means travelling toward it.
+		return speed_x < 0.0
+
+	return true
 
 
 func _begin_grab_sequence(
