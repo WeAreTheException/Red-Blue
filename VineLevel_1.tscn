@@ -75,15 +75,17 @@ polygon = PackedVector2Array(-160, -96, 88, -96, 88, -72, 32, -72, 32, -24, 24, 
 [node name="Collision3" type="CollisionPolygon2D" parent="Environment/Neutral" unique_id=630418712]
 polygon = PackedVector2Array(0, -56, 0, -24, -16, -24, -16, -56)
 
+[node name="Collision4" type="CollisionPolygon2D" parent="Environment/Neutral" unique_id=1799866497]
+polygon = PackedVector2Array(160, -96, 160, -72, 144, -72, 144, -8, 136, -8, 136, -96)
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Neutral" unique_id=409529916]
-polygon = PackedVector2Array(-64, 8, -80, 8, -80, 24, -64, 24)
+polygon = PackedVector2Array(-56, 8, -80, 8, -80, 24, -56, 24)
 
 [node name="Visual" type="Node2D" parent="Environment/Neutral" unique_id=531871167]
 
 [node name="Polygon2D" type="Polygon2D" parent="Environment/Neutral/Visual" unique_id=2017264772]
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
-polygon = PackedVector2Array(-160, 24, -104, 24, -104, 32, -120, 32, -120, 40, -136, 40, -136, 56, -128, 56, -128, 120, -160, 120)
-metadata/_edit_lock_ = true
+polygon = PackedVector2Array(-160, 24, -104, 24, -104, 32, -120, 32, -120, 40, -136, 40, -136, 56, -128, 56, -128, 72, -80, 72, -80, 80, -128, 80, -128, 120, -160, 120)
 
 [node name="Polygon2D2" type="Polygon2D" parent="Environment/Neutral/Visual" unique_id=174719367]
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
@@ -92,7 +94,7 @@ polygon = PackedVector2Array(-48, -24, -40, -24, -40, -88, 24, -88, 24, -24, 32,
 [node name="Polygon2D3" type="Polygon2D" parent="Environment/Neutral/Visual" unique_id=1371525994]
 position = Vector2(136, 0)
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
-polygon = PackedVector2Array(0, -32, 0, -96, 88, -96, 88, -72, 8, -72, 8, -32)
+polygon = PackedVector2Array(0, -8, 0, -96, 40, -96, 40, -72, 8, -72, 8, -16, 16, -16, 16, -8)
 
 [node name="Polygon2D4" type="Polygon2D" parent="Environment/Neutral/Visual" unique_id=1638880134]
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
@@ -100,7 +102,7 @@ polygon = PackedVector2Array(-16, -24, 0, -24, 0, -56, -16, -56)
 
 [node name="Polygon2D6" type="Polygon2D" parent="Environment/Neutral/Visual" unique_id=1538974258]
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
-polygon = PackedVector2Array(-80, 24, -64, 24, -64, 8, -80, 8)
+polygon = PackedVector2Array(-80, 24, -56, 24, -56, 8, -80, 8)
 
 [node name="ColorBlocks" type="Node2D" parent="Environment" unique_id=1677211261]
 
@@ -193,8 +195,31 @@ position = Vector2(-68, 3.999999)
 scale = Vector2(0.1, 0.09999999)
 texture = ExtResource("21_j5lby")
 
+[node name="NeutralSpike6" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=832057093]
+position = Vector2(-60, 4)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike8" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=1299619208]
+position = Vector2(-52.000004, 12.000001)
+rotation = 1.5707964
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike9" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=536025278]
+position = Vector2(-52, 20)
+rotation = 1.5707964
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
 [node name="NeutralSpike3" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=184044452]
 position = Vector2(-68, 28)
+rotation = -3.1415925
+scale = Vector2(0.1, 0.10000003)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike7" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=223309872]
+position = Vector2(-60.000008, 27.999998)
 rotation = -3.1415925
 scale = Vector2(0.1, 0.10000003)
 texture = ExtResource("21_j5lby")
@@ -206,10 +231,14 @@ scale = Vector2(0.1, 0.10000003)
 texture = ExtResource("21_j5lby")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes1" unique_id=1775211046]
-polygon = PackedVector2Array(-68, 4, -68, 8, -76, 8, -76, 4)
+polygon = PackedVector2Array(-60, 4, -60, 8, -76, 8, -76, 4)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes1" unique_id=841143734]
+position = Vector2(24, 8)
+polygon = PackedVector2Array(-76, 4, -76, 12, -80, 12, -80, 4)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes1" unique_id=468116532]
-polygon = PackedVector2Array(-68, 24, -68, 28, -76, 28, -76, 24)
+polygon = PackedVector2Array(-60, 24, -60, 28, -76, 28, -76, 24)
 
 [node name="Spikes2" type="StaticBody2D" parent="Environment/Spikes" unique_id=2079855695]
 collision_layer = 2
@@ -315,10 +344,52 @@ metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/BottomKillison" unique_id=409875727]
 position = Vector2(80, -56)
-polygon = PackedVector2Array(160, 160, 160, 176, -208, 176, -208, 160)
+polygon = PackedVector2Array(64, 160, 64, 176, -208, 176, -208, 160)
+
+[node name="Spikes3" type="StaticBody2D" parent="Environment/Spikes" unique_id=1746684328]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_10a1e")
+hostile = true
+hostile_contact_margin = 0.1
+metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes3" unique_id=874696694]
+position = Vector2(80, -56)
+polygon = PackedVector2Array(-160, 124, -160, 128, -208, 128, -208, 124)
+
+[node name="NeutralSpike10" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1036607387]
+position = Vector2(-124, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike11" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=32300502]
+position = Vector2(-116, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike12" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=963585602]
+position = Vector2(-108, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike13" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1132513812]
+position = Vector2(-100, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike14" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=540439970]
+position = Vector2(-92, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
+
+[node name="NeutralSpike15" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1624334167]
+position = Vector2(-84, 68)
+scale = Vector2(0.1, 0.09999999)
+texture = ExtResource("21_j5lby")
 
 [node name="Vine" parent="." unique_id=1460239558 instance=ExtResource("1_fvmdg")]
-position = Vector2(88, -32)
+position = Vector2(72, 0)
 
 [node name="Spawn" type="Node2D" parent="." unique_id=439450257]
 position = Vector2(-144, 24)
