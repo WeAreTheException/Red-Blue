@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="23_kypk3"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="24_waxww"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Environment/Vine/Vine.tscn" id="25_u6xav"]
+[ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="26_fje5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhnrm"]
 size = Vector2(480, 8)
@@ -421,6 +422,7 @@ autowrap_mode = 2
 script = ExtResource("13_x5dqp")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=538204449]
+position = Vector2(-112, 0)
 
 [node name="Spring" type="Area2D" parent="Node2D" unique_id=636129124 node_paths=PackedStringArray("spring_top", "spring_line")]
 position = Vector2(-32, 32)
@@ -564,6 +566,7 @@ disabled = true
 metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099678494]
+position = Vector2(160, -8)
 collision_layer = 2
 collision_mask = 0
 
@@ -576,3 +579,19 @@ polygon = PackedVector2Array(-16, 32, -16, 48, 16, 48, 16, 32)
 
 [node name="Vine" parent="." unique_id=1460239558 instance=ExtResource("25_u6xav")]
 position = Vector2(240, 27)
+
+[node name="Red1" type="StaticBody2D" parent="." unique_id=649524806]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_fje5o")
+affiliation = 0
+metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Red1" unique_id=1220288042]
+position = Vector2(23.2, 52)
+polygon = PackedVector2Array(-40, -8, -16, -8, -16, -48, -40, -48)
+
+[node name="Polygon2D" type="Polygon2D" parent="Red1" unique_id=77513973]
+position = Vector2(23.2, 52)
+color = Color(0.8352941, 0.1254902, 0.1254902, 1)
+polygon = PackedVector2Array(-40, -48, -16, -48, -16, -8, -40, -8)

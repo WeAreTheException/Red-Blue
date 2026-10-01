@@ -9,13 +9,22 @@ class_name ColorEjectionResolver
 
 @export_group("Side Correction")
 
-# If the player can escape sideways in LESS than
-# this many pixels, it is only a side correction.
+# If the player can escape sideways in this many
+# pixels or less, it is only a side correction.
 #
 # 2 means:
 # 1 px inside -> side correction
-# 2+ px inside -> eject UP
+# 2 px inside -> side correction
+# 3+ px inside -> eject UP
 @export var minimum_horizontal_overlap: int = 2
+
+
+@export_group("Nudge Up")
+
+# Maximum distance the resolver may move the player
+# sideways INSIDE the activating color block before
+# trying the upward ejection.
+@export var max_nudge_distance: int = 16
 
 
 func get_overlapping_reactives(
@@ -70,6 +79,8 @@ func resolve_escape(
 	):
 		return failed_result
 
+	# First:
+	# shallow overlap gets pushed back OUT.
 	var side_result := _find_side_correction(
 		bridge,
 		pending_reactives
@@ -83,10 +94,39 @@ func resolve_escape(
 	):
 		return side_result
 
-	return _find_up_route(
+	# Second:
+	# try the normal straight-up ejection.
+	var up_result := _find_up_route(
 		bridge,
 		pending_reactives
 	)
+
+	if bool(
+		up_result.get(
+			"success",
+			false
+		)
+	):
+		return up_result
+
+	# Third:
+	# if straight UP is blocked by nearby world
+	# geometry, move sideways INSIDE the pending
+	# color block and then eject upward.
+	var nudge_up_result := _find_nudge_up_route(
+		bridge,
+		pending_reactives
+	)
+
+	if bool(
+		nudge_up_result.get(
+			"success",
+			false
+		)
+	):
+		return nudge_up_result
+
+	return failed_result
 
 
 func _find_side_correction(
@@ -101,7 +141,7 @@ func _find_side_correction(
 		"offset": Vector2.ZERO,
 	}
 
-	if minimum_horizontal_overlap <= 1:
+	if minimum_horizontal_overlap <= 0:
 		return failed_result
 
 	for reactive in pending_reactives:
@@ -128,13 +168,17 @@ func _find_side_correction(
 		if direction == Vector2.ZERO:
 			continue
 
-		# We only search BELOW the UP-ejection threshold.
+		# Inclusive threshold.
 		#
-		# With threshold 2:
-		# only a 1 px correction is allowed.
+		# minimum_horizontal_overlap = 2:
+		#
+		# 1 px inside -> push OUT
+		# 2 px inside -> push OUT
+		# 3+ px inside -> fail this route,
+		#                 then use ejection.
 		for distance in range(
 			1,
-			minimum_horizontal_overlap
+			minimum_horizontal_overlap + 1
 		):
 			var offset := (
 				direction
@@ -204,6 +248,90 @@ func _find_up_route(
 			"distance": distance,
 			"offset": offset,
 		}
+
+	return failed_result
+
+
+func _find_nudge_up_route(
+	bridge: PlayerColorEjectionBridge,
+	pending_reactives: Array[Node]
+) -> Dictionary:
+	var failed_result := {
+		"success": false,
+		"route": &"NONE",
+		"direction": Vector2.ZERO,
+		"distance": 0,
+		"offset": Vector2.ZERO,
+		"nudge_offset": Vector2.ZERO,
+	}
+
+	if max_nudge_distance <= 0:
+		return failed_result
+
+	var directions: Array[Vector2] = [
+		Vector2.LEFT,
+		Vector2.RIGHT,
+	]
+
+	# Search the shortest sideways nudge first.
+	for nudge_distance in range(
+		1,
+		max_nudge_distance + 1
+	):
+		for nudge_direction in directions:
+			var nudge_offset := (
+				nudge_direction
+				* float(nudge_distance)
+			)
+
+			# Sideways movement is allowed to remain
+			# inside the activating color block,
+			# but it may NOT enter a normal solid.
+			if bridge.route_blocked_by_active_world(
+				nudge_offset
+			):
+				continue
+
+			# From the hypothetical nudged position,
+			# search upward until completely outside
+			# the activating color block.
+			for up_distance in range(
+				1,
+				max_eject_distance + 1
+			):
+				var up_offset := (
+					Vector2.UP
+					* float(up_distance)
+				)
+
+				var final_offset := (
+					nudge_offset
+					+ up_offset
+				)
+
+				if _overlaps_any_pending(
+					bridge,
+					pending_reactives,
+					final_offset
+				):
+					continue
+
+				# Check the upward leg starting from
+				# the nudged position.
+				if bridge.route_blocked_by_active_world_from(
+					nudge_offset,
+					up_offset
+				):
+					continue
+
+				return {
+					"success": true,
+					"route": &"NUDGE_UP",
+					"direction": Vector2.UP,
+					"distance": up_distance,
+					"offset": final_offset,
+					"nudge_offset": nudge_offset,
+				}
 
 	return failed_result
 

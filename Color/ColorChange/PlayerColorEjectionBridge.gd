@@ -214,8 +214,7 @@ func apply_position_correction(
 		)
 	)
 
-	# Side correction only.
-	# This is not an ejection or movement mechanic.
+	# Tiny side correction only.
 	if route == &"SIDE_CORRECTION":
 		var offset: Vector2 = (
 			result.get(
@@ -250,7 +249,25 @@ func apply_position_correction(
 
 		return
 
-	if route != &"UP":
+	# New route:
+	# move sideways while still inside the
+	# activating color block, then eject UP.
+	if route == &"NUDGE_UP":
+		var nudge_offset: Vector2 = (
+			result.get(
+				"nudge_offset",
+				Vector2.ZERO
+			)
+		)
+
+		player.global_position += (
+			nudge_offset
+		)
+
+	if (
+		route != &"UP"
+		and route != &"NUDGE_UP"
+	):
 		return
 
 	var distance := float(
@@ -270,7 +287,7 @@ func apply_position_correction(
 	ejection_debug_changed.emit(
 		true,
 		&"UP",
-		&"UP",
+		route,
 		int(distance),
 		false
 	)
@@ -304,7 +321,7 @@ func apply_position_correction(
 			max_travel_speed
 		)
 
-		var movement := minf(
+		var movement_amount := minf(
 			travel_speed
 			* delta,
 			remaining
@@ -313,11 +330,11 @@ func apply_position_correction(
 		player.global_position = Vector2(
 			start_x,
 			player.global_position.y
-			- movement
+			- movement_amount
 		)
 
 		remaining -= (
-			movement
+			movement_amount
 		)
 
 	_last_travel_speed = (
@@ -367,7 +384,10 @@ func finish_color_transaction(
 			)
 		)
 
-	if route == &"UP":
+	if (
+		route == &"UP"
+		or route == &"NUDGE_UP"
+	):
 		state.StateMachineState = (
 			player.StNormal
 		)
@@ -407,7 +427,6 @@ func finish_color_transaction(
 
 	else:
 		# Normal color change or side correction.
-		# Movement remains exactly as it was.
 		state.Speed = (
 			_pre_speed
 		)
@@ -428,7 +447,12 @@ func finish_color_transaction(
 
 	ejection_debug_changed.emit(
 		false,
-		&"UP" if route == &"UP" else &"NONE",
+		&"UP"
+			if (
+				route == &"UP"
+				or route == &"NUDGE_UP"
+			)
+			else &"NONE",
 		route,
 		int(
 			_last_ejection_result.get(
@@ -455,6 +479,27 @@ func route_blocked_by_active_world(
 	return player.test_move(
 		player.global_transform,
 		offset
+	)
+
+
+func route_blocked_by_active_world_from(
+	start_offset: Vector2,
+	movement_offset: Vector2
+) -> bool:
+	if player == null:
+		return true
+
+	var test_transform: Transform2D = (
+		player.global_transform
+	)
+
+	test_transform.origin += (
+		start_offset
+	)
+
+	return player.test_move(
+		test_transform,
+		movement_offset
 	)
 
 
