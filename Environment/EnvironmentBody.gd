@@ -11,6 +11,12 @@ signal activation_overlap(
 )
 
 
+enum HazardType {
+	ANY_TOUCH,
+	DIRECTIONAL_SPIKE
+}
+
+
 @export_group("Environment")
 
 @export_enum(
@@ -22,14 +28,18 @@ var affiliation: int = (
 	ColorState.Affiliation.NEUTRAL
 )
 
+
+@export_group("Hazard")
+
 @export var hostile: bool = false
 
-@export_range(
-	0.1,
-	8.0,
-	0.1
+@export_enum(
+	"ANY_TOUCH",
+	"DIRECTIONAL_SPIKE"
 )
-var hostile_contact_margin: float = 1.0
+var hazard_type: int = (
+	HazardType.ANY_TOUCH
+)
 
 
 @export_group("Visual")
@@ -98,6 +108,9 @@ const NEUTRAL_HOSTILE_COLOR: Color = Color8(
 )
 
 
+const SPIKE_DIRECTION_EPSILON: float = 0.01
+
+
 var color_system_root: ColorSystemRoot = null
 
 var polygons: Array[Polygon2D] = []
@@ -127,6 +140,41 @@ func _ready() -> void:
 	call_deferred(
 		"_register_with_color_system"
 	)
+
+
+func _physics_process(
+	_delta: float
+) -> void:
+	if not hostile:
+		return
+
+	if not is_active:
+		return
+
+	if (
+		hazard_type
+		!= HazardType.DIRECTIONAL_SPIKE
+	):
+		return
+
+	if _hazard_area == null:
+		return
+
+	if not _hazard_area.monitoring:
+		return
+
+	# Directional spikes are checked continuously.
+	#
+	# This matters because the player can enter
+	# the spike overlap while moving safely,
+	# then later reverse direction into it.
+	for body in _hazard_area.get_overlapping_bodies():
+		if not body is PlayerRoot:
+			continue
+
+		_try_hit_player(
+			body as PlayerRoot
+		)
 
 
 func _exit_tree() -> void:
@@ -360,7 +408,7 @@ func notify_activation_overlap(
 	)
 
 	if hostile:
-		_hit_player(
+		_try_hit_player(
 			player
 		)
 
@@ -505,8 +553,13 @@ func _create_hazard_area() -> void:
 		if source_polygon.polygon.size() < 3:
 			continue
 
-		_create_expanded_hazard_polygons(
-			source_polygon
+		# Exact copy of the real environment collider.
+		#
+		# No expansion.
+		# No hidden contact margin.
+		_create_hazard_polygon(
+			source_polygon.polygon,
+			source_polygon.transform
 		)
 
 	_hazard_area.body_entered.connect(
@@ -520,34 +573,6 @@ func _create_hazard_area() -> void:
 		)
 
 
-func _create_expanded_hazard_polygons(
-	source_polygon: CollisionPolygon2D
-) -> void:
-	var expanded_parts: Array[PackedVector2Array] = (
-		Geometry2D.offset_polygon(
-			source_polygon.polygon,
-			hostile_contact_margin
-		)
-	)
-
-	if expanded_parts.is_empty():
-		_create_hazard_polygon(
-			source_polygon.polygon,
-			source_polygon.transform
-		)
-
-		return
-
-	for expanded_polygon in expanded_parts:
-		if expanded_polygon.size() < 3:
-			continue
-
-		_create_hazard_polygon(
-			expanded_polygon,
-			source_polygon.transform
-		)
-
-
 func _create_hazard_polygon(
 	points: PackedVector2Array,
 	source_transform: Transform2D
@@ -556,7 +581,9 @@ func _create_hazard_polygon(
 		CollisionPolygon2D.new()
 	)
 
-	hazard_polygon.polygon = points
+	hazard_polygon.polygon = (
+		points
+	)
 
 	hazard_polygon.transform = (
 		source_transform
@@ -601,8 +628,105 @@ func _on_hazard_body_entered(
 	if not body is PlayerRoot:
 		return
 
-	_hit_player(
+	_try_hit_player(
 		body as PlayerRoot
+	)
+
+
+func _try_hit_player(
+	player: PlayerRoot
+) -> void:
+	if player == null:
+		return
+
+	if (
+		hazard_type
+		== HazardType.DIRECTIONAL_SPIKE
+	):
+		if not _player_is_moving_into_spike(
+			player
+		):
+			if print_debug:
+				print(
+					"SPIKE SAFE | NOT MOVING INTO SPIKE"
+				)
+
+			return
+
+	_hit_player(
+		player
+	)
+
+
+func _player_is_moving_into_spike(
+	player: PlayerRoot
+) -> bool:
+	if player == null:
+		return false
+
+	if player.movement == null:
+		return false
+
+	if (
+		player.movement.movement_state
+		== null
+	):
+		return false
+
+	var state: PlayerMovementState = (
+		player.movement.movement_state
+	)
+
+	var player_speed: Vector2 = (
+		state.Speed
+	)
+
+	# Every spike is authored facing LOCAL UP.
+	#
+	# Rotate the entire EnvironmentBody root.
+	#
+	# 0 degrees   = UP
+	# 90 degrees  = RIGHT
+	# 180 degrees = DOWN
+	# -90 degrees = LEFT
+	var spike_facing_direction: Vector2 = (
+		Vector2.UP.rotated(
+			global_rotation
+		)
+	)
+
+	# How much of the player's velocity is
+	# travelling INTO the spike face.
+	#
+	# Example:
+	#
+	# UP spike:
+	# spike direction = (0, -1)
+	#
+	# player falling:
+	# player speed = (0, +100)
+	#
+	# dot = -100
+	# into speed = +100
+	var into_speed: float = (
+		-player_speed.dot(
+			spike_facing_direction
+		)
+	)
+
+	if print_debug:
+		print(
+			"SPIKE CHECK | FACING: ",
+			spike_facing_direction,
+			" | SPEED: ",
+			player_speed,
+			" | INTO: ",
+			into_speed
+		)
+
+	return (
+		into_speed
+		> SPIKE_DIRECTION_EPSILON
 	)
 
 

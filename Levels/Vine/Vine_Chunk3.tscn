@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dkphu7hbt7ujh" path="res://Combat/Bullet/Frames/Slash_color1_frame1.png" id="19_6v7s2"]
 [ext_resource type="Texture2D" uid="uid://dwbwaoimck1gc" path="res://Combat/Bullet/Frames/Slash_color1_frame2.png" id="20_kgfcv"]
 [ext_resource type="Texture2D" uid="uid://2ntjaitlghyy" path="res://Combat/Bullet/Frames/Slash_color1_frame3.png" id="21_jyky1"]
+[ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="21_tij7t"]
 [ext_resource type="Texture2D" uid="uid://btj5sorkcxdyg" path="res://Combat/Bullet/Frames/Slash_color1_frame4.png" id="22_uj0sx"]
 [ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="23_ccysj"]
 [ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="24_s7yof"]
@@ -227,3 +228,22 @@ polygon = PackedVector2Array(-9.6, -23.199997, -9.6, 0.80000305, 14.4, 0.8000030
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Blue" unique_id=1033950939]
 position = Vector2(1.6000004, 71.2)
 polygon = PackedVector2Array(-9.6, -23.199997, -9.6, 0.80000305, 14.4, 0.80000305, 14.4, -23.199997)
+
+[node name="EnvironmentBody" type="StaticBody2D" parent="." unique_id=2146677499]
+position = Vector2(-96, 40)
+rotation = -1.5707964
+script = ExtResource("1_f3jh2")
+hostile = true
+hazard_type = 1
+metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EnvironmentBody" unique_id=1320994631]
+position = Vector2(16, 16)
+rotation = 1.5707964
+polygon = PackedVector2Array(-16, -4, -16, 0, 16, 0, 16, -4)
+
+[node name="NeutralSpike" type="Sprite2D" parent="." unique_id=1962313942]
+position = Vector2(-100.036575, 51.917255)
+rotation = -1.5707964
+scale = Vector2(0.10377048, 0.10091445)
+texture = ExtResource("21_tij7t")
