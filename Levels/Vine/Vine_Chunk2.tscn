@@ -109,7 +109,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_s4mam")
 affiliation = 1
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Polygon2D" type="Polygon2D" parent="Environment/ColorBlocks/Blue" unique_id=1450448897]
@@ -161,7 +160,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_s4mam")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes1" unique_id=1990530267]
@@ -301,7 +299,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_s4mam")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes2" unique_id=1594911602]
@@ -333,7 +330,6 @@ collision_mask = 0
 script = ExtResource("1_s4mam")
 affiliation = 0
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes1" unique_id=468637129]
@@ -378,7 +374,6 @@ collision_mask = 0
 script = ExtResource("1_s4mam")
 affiliation = 0
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes2" unique_id=1633054802]
@@ -414,12 +409,11 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_s4mam")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/BottomKillison" unique_id=522099862]
 position = Vector2(80, 160)
-polygon = PackedVector2Array(176, 160, 176, 176, -228, 176, -232, -60, -208, -60, -208, 168)
+polygon = PackedVector2Array(176, 168, 176, 176, -224, 176, -224, -56, -208, -60, -208, 168)
 
 [node name="Spikes3" type="StaticBody2D" parent="Environment/Spikes" unique_id=1745735528]
 position = Vector2(-8, -136)
@@ -428,7 +422,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_s4mam")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes3" unique_id=1848909339]

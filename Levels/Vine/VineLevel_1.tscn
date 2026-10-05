@@ -118,7 +118,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_w445s")
 affiliation = 1
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Polygon2D" type="Polygon2D" parent="Environment/ColorBlocks/Blue" unique_id=986158425]
@@ -182,7 +181,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_w445s")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes1" unique_id=976050521]
@@ -252,7 +250,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_w445s")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes2" unique_id=1041911667]
@@ -283,7 +280,6 @@ collision_mask = 0
 script = ExtResource("1_w445s")
 affiliation = 0
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes1" unique_id=367756609]
@@ -311,7 +307,6 @@ collision_mask = 0
 script = ExtResource("1_w445s")
 affiliation = 0
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes2" unique_id=994555517]
@@ -346,7 +341,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_w445s")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/BottomKillison" unique_id=409875727]
@@ -358,7 +352,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_w445s")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes3" unique_id=874696694]
