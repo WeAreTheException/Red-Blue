@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://casqst1frm8nr"]
 
-[ext_resource type="Script" uid="uid://cm3652gohnyn1" path="res://Environment/Vine/VineSwing.gd" id="1_y0v4h"]
+[ext_resource type="Script" uid="uid://cm3652gohnyn1" path="res://Levels/Vine/VineSwing.gd" id="1_y0v4h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ofmoc"]
 size = Vector2(4, 24)

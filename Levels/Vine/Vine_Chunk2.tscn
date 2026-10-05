@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="3_fftf0"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="4_033qb"]
 [ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="5_ucxxb"]
-[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Environment/Vine/Vine.tscn" id="6_xjmyf"]
+[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="6_xjmyf"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="7_3sow6"]
 [ext_resource type="Script" uid="uid://cinnwvetldlig" path="res://Player/PlayerRoot.gd" id="8_t7cvp"]
 [ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/PlayerTrail.gd" id="9_sxo2m"]
@@ -524,7 +524,7 @@ position = Vector2(-144, -32)
 collision_mask = 2
 script = ExtResource("8_t7cvp")
 player_visual = NodePath("CharacterRect")
-MaxFall = 140.0
+MaxFall = 100.0
 JumpSpeed = -110.0
 DashTime = 0.1
 

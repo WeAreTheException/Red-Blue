@@ -24,7 +24,7 @@
 [ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="22_rkoof"]
 [ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="23_kypk3"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="24_waxww"]
-[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Environment/Vine/Vine.tscn" id="25_u6xav"]
+[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="26_fje5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhnrm"]

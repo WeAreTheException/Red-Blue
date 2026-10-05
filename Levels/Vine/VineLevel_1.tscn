@@ -1,29 +1,29 @@
 [gd_scene format=3 uid="uid://c2xcdbxvhj8nq"]
 
-[ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="1_10a1e"]
-[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Environment/Vine/Vine.tscn" id="1_fvmdg"]
-[ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="1_o5t7w"]
-[ext_resource type="Script" uid="uid://cinnwvetldlig" path="res://Player/PlayerRoot.gd" id="2_dl1ji"]
-[ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="2_fvmdg"]
-[ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/PlayerTrail.gd" id="3_ml1c0"]
-[ext_resource type="Script" uid="uid://bowyg8xpm8a5h" path="res://Player/Respawn/PlayerRespawn.gd" id="4_h0t15"]
-[ext_resource type="Script" uid="uid://bvfn3luehsnsy" path="res://Player/Death/PlayerDeath.gd" id="5_o5t7w"]
-[ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="5_ywsg6"]
-[ext_resource type="Script" uid="uid://dnnryo3gsh8pu" path="res://Player/Death/DeathFeedback.gd" id="6_fvmdg"]
-[ext_resource type="Script" uid="uid://bla5jhlpbksb4" path="res://Color/ColorChange/PlayerColorController.gd" id="7_j5lby"]
-[ext_resource type="Script" uid="uid://c0xmcdujgwai2" path="res://Color/ColorChange/PlayerColorEjectionBridge.gd" id="8_ywsg6"]
-[ext_resource type="Script" uid="uid://crongour54um4" path="res://Player/MovementSFX/PlayerMovementSFX.gd" id="9_u7m63"]
-[ext_resource type="Shader" uid="uid://dufb8e2va55dh" path="res://Shaders/Character.gdshader" id="10_fbefh"]
-[ext_resource type="AudioStream" uid="uid://b4ve7k26shd2q" path="res://Sound/Sfx/Dash.mp3" id="10_u5kaa"]
-[ext_resource type="Texture2D" uid="uid://dkphu7hbt7ujh" path="res://Combat/Bullet/Frames/Slash_color1_frame1.png" id="11_fbefh"]
-[ext_resource type="Script" uid="uid://wmagouydoylm" path="res://Player/PlayerOutline.gd" id="11_fcwwy"]
-[ext_resource type="Texture2D" uid="uid://dwbwaoimck1gc" path="res://Combat/Bullet/Frames/Slash_color1_frame2.png" id="12_fcwwy"]
-[ext_resource type="Texture2D" uid="uid://2ntjaitlghyy" path="res://Combat/Bullet/Frames/Slash_color1_frame3.png" id="13_dr5cw"]
-[ext_resource type="Texture2D" uid="uid://btj5sorkcxdyg" path="res://Combat/Bullet/Frames/Slash_color1_frame4.png" id="14_o48tg"]
-[ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="15_u8e15"]
-[ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="16_lek4v"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="17_ml1c0"]
-[ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="21_j5lby"]
+[ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="1_w445s"]
+[ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="2_se1mp"]
+[ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="3_l5div"]
+[ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="4_7qkxq"]
+[ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="5_h862e"]
+[ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="6_538df"]
+[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="7_abp2k"]
+[ext_resource type="Script" uid="uid://cinnwvetldlig" path="res://Player/PlayerRoot.gd" id="8_imx3c"]
+[ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/PlayerTrail.gd" id="9_ohfag"]
+[ext_resource type="Shader" uid="uid://dufb8e2va55dh" path="res://Shaders/Character.gdshader" id="10_nfw45"]
+[ext_resource type="Script" uid="uid://wmagouydoylm" path="res://Player/PlayerOutline.gd" id="11_uklxo"]
+[ext_resource type="Script" uid="uid://bowyg8xpm8a5h" path="res://Player/Respawn/PlayerRespawn.gd" id="12_5s2rv"]
+[ext_resource type="Script" uid="uid://bvfn3luehsnsy" path="res://Player/Death/PlayerDeath.gd" id="13_2xe2j"]
+[ext_resource type="Script" uid="uid://dnnryo3gsh8pu" path="res://Player/Death/DeathFeedback.gd" id="14_3eegw"]
+[ext_resource type="Script" uid="uid://bla5jhlpbksb4" path="res://Color/ColorChange/PlayerColorController.gd" id="15_038ng"]
+[ext_resource type="Script" uid="uid://c0xmcdujgwai2" path="res://Color/ColorChange/PlayerColorEjectionBridge.gd" id="16_nbgct"]
+[ext_resource type="Script" uid="uid://crongour54um4" path="res://Player/MovementSFX/PlayerMovementSFX.gd" id="17_m1uef"]
+[ext_resource type="AudioStream" uid="uid://b4ve7k26shd2q" path="res://Sound/Sfx/Dash.mp3" id="18_1o6gx"]
+[ext_resource type="Texture2D" uid="uid://dkphu7hbt7ujh" path="res://Combat/Bullet/Frames/Slash_color1_frame1.png" id="19_mdd30"]
+[ext_resource type="Texture2D" uid="uid://dwbwaoimck1gc" path="res://Combat/Bullet/Frames/Slash_color1_frame2.png" id="20_r18gk"]
+[ext_resource type="Texture2D" uid="uid://2ntjaitlghyy" path="res://Combat/Bullet/Frames/Slash_color1_frame3.png" id="21_1dje5"]
+[ext_resource type="Texture2D" uid="uid://btj5sorkcxdyg" path="res://Combat/Bullet/Frames/Slash_color1_frame4.png" id="22_ot5ra"]
+[ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="23_oufxf"]
+[ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="24_5vnvr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5lby"]
 radius = 8.0
@@ -35,7 +35,7 @@ size = Vector2(32, 88)
 size = Vector2(8, 11)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ml1c0"]
-shader = ExtResource("10_fbefh")
+shader = ExtResource("10_nfw45")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_size = 1.0
 shader_parameter/rect_size = Vector2(8, 11)
@@ -45,16 +45,16 @@ shader_parameter/outline_enabled = false
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("11_fbefh")
+"texture": ExtResource("19_mdd30")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_fcwwy")
+"texture": ExtResource("20_r18gk")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_dr5cw")
+"texture": ExtResource("21_1dje5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_o48tg")
+"texture": ExtResource("22_ot5ra")
 }, {
 "duration": 1.0,
 "texture": null
@@ -116,7 +116,7 @@ polygon = PackedVector2Array(-80, 24, -56, 24, -56, 8, -80, 8)
 [node name="Blue" type="StaticBody2D" parent="Environment/ColorBlocks" unique_id=1186412153]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 affiliation = 1
 hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
@@ -131,7 +131,7 @@ polygon = PackedVector2Array(-40, 56, -40, 72, -8, 72, 24, 72, 24, 56)
 [node name="Red1" type="StaticBody2D" parent="Environment/ColorBlocks" unique_id=1853591953]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 affiliation = 0
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
@@ -145,7 +145,7 @@ polygon = PackedVector2Array(-40, -48, -16, -48, -16, -8, -40, -8)
 [node name="Red2" type="StaticBody2D" parent="Environment/ColorBlocks" unique_id=1527041967]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 affiliation = 0
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
@@ -161,14 +161,14 @@ position = Vector2(-8, -72)
 scale = Vector2(1, 0.875)
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("1_o5t7w")
+script = ExtResource("2_se1mp")
 sprite = NodePath("Turnip")
 float_height = 1.0
 
 [node name="Turnip" type="Sprite2D" parent="Environment/Turnip" unique_id=600964087]
 position = Vector2(-7.6293945e-06, -3.8146973e-06)
 scale = Vector2(0.100000024, 0.100000024)
-texture = ExtResource("2_fvmdg")
+texture = ExtResource("3_l5div")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Turnip" unique_id=476195565]
@@ -180,7 +180,7 @@ metadata/_edit_lock_ = true
 [node name="Spikes1" type="StaticBody2D" parent="Environment/Spikes" unique_id=168013593]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 hostile = true
 hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
@@ -190,52 +190,52 @@ metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 [node name="NeutralSpike" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=1296167626]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike5" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=1000358664]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike2" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=2015224576]
 position = Vector2(-68, 3.999999)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike6" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=832057093]
 position = Vector2(-60, 4)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike8" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=1299619208]
 position = Vector2(-52.000004, 12.000001)
 rotation = 1.5707964
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike9" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=536025278]
 position = Vector2(-52, 20)
 rotation = 1.5707964
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike3" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=184044452]
 position = Vector2(-68, 28)
 rotation = -3.1415925
 scale = Vector2(0.1, 0.10000003)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike7" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=223309872]
 position = Vector2(-60.000008, 27.999998)
 rotation = -3.1415925
 scale = Vector2(0.1, 0.10000003)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike4" type="Sprite2D" parent="Environment/Spikes/Spikes1/Visuals" unique_id=929876695]
 position = Vector2(-76, 28)
 rotation = -3.1415925
 scale = Vector2(0.1, 0.10000003)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes1" unique_id=1775211046]
 polygon = PackedVector2Array(-60, 4, -60, 8, -76, 8, -76, 4)
@@ -250,7 +250,7 @@ polygon = PackedVector2Array(-60, 24, -60, 28, -76, 28, -76, 24)
 [node name="Spikes2" type="StaticBody2D" parent="Environment/Spikes" unique_id=2079855695]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 hostile = true
 hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
@@ -261,17 +261,17 @@ position = Vector2(64, -64)
 [node name="NeutralSpike" type="Sprite2D" parent="Environment/Spikes/Spikes2/Visuals" unique_id=1545030169]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike5" type="Sprite2D" parent="Environment/Spikes/Spikes2/Visuals" unique_id=406746826]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike2" type="Sprite2D" parent="Environment/Spikes/Spikes2/Visuals" unique_id=1779968391]
 position = Vector2(-68, 3.999999)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes2" unique_id=117686676]
 position = Vector2(64, -64)
@@ -280,7 +280,7 @@ polygon = PackedVector2Array(-68, 4, -68, 8, -76, 8, -76, 4)
 [node name="RedSpikes1" type="StaticBody2D" parent="Environment/Spikes" unique_id=737045945]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 affiliation = 0
 hostile = true
 hostile_contact_margin = 0.1
@@ -291,15 +291,15 @@ position = Vector2(40, -56)
 
 [node name="RedSpike" type="Sprite2D" parent="Environment/Spikes/RedSpikes1/Visuals" unique_id=950515590]
 position = Vector2(-76, 4)
-texture = ExtResource("5_ywsg6")
+texture = ExtResource("5_h862e")
 
 [node name="RedSpike2" type="Sprite2D" parent="Environment/Spikes/RedSpikes1/Visuals" unique_id=565234504]
 position = Vector2(-68, 4)
-texture = ExtResource("5_ywsg6")
+texture = ExtResource("5_h862e")
 
 [node name="RedSpike3" type="Sprite2D" parent="Environment/Spikes/RedSpikes1/Visuals" unique_id=980897625]
 position = Vector2(-60, 4)
-texture = ExtResource("5_ywsg6")
+texture = ExtResource("5_h862e")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/RedSpikes1" unique_id=202583782]
 position = Vector2(40, -56)
@@ -308,7 +308,7 @@ polygon = PackedVector2Array(-56, 4, -56, 8, -80, 8, -80, 4)
 [node name="RedSpikes2" type="StaticBody2D" parent="Environment/Spikes" unique_id=703805996]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 affiliation = 0
 hostile = true
 hostile_contact_margin = 0.1
@@ -320,22 +320,22 @@ position = Vector2(80, -56)
 [node name="NeutralSpike" type="Sprite2D" parent="Environment/Spikes/RedSpikes2/Visuals" unique_id=1811457228]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike3" type="Sprite2D" parent="Environment/Spikes/RedSpikes2/Visuals" unique_id=316503697]
 position = Vector2(-60, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike5" type="Sprite2D" parent="Environment/Spikes/RedSpikes2/Visuals" unique_id=1122784837]
 position = Vector2(-76, 3.9999995)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike2" type="Sprite2D" parent="Environment/Spikes/RedSpikes2/Visuals" unique_id=1539114628]
 position = Vector2(-68, 3.999999)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/RedSpikes2" unique_id=415868398]
 position = Vector2(80, -56)
@@ -344,7 +344,7 @@ polygon = PackedVector2Array(-56, 4, -56, 8, -80, 8, -80, 4)
 [node name="BottomKillison" type="StaticBody2D" parent="Environment/Spikes" unique_id=748929195]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 hostile = true
 hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
@@ -356,7 +356,7 @@ polygon = PackedVector2Array(176, 160, 176, 176, -208, 176, -208, 160)
 [node name="Spikes3" type="StaticBody2D" parent="Environment/Spikes" unique_id=1746684328]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_10a1e")
+script = ExtResource("1_w445s")
 hostile = true
 hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
@@ -368,41 +368,41 @@ polygon = PackedVector2Array(-160, 124, -160, 128, -208, 128, -208, 124)
 [node name="NeutralSpike10" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1036607387]
 position = Vector2(-124, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike11" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=32300502]
 position = Vector2(-116, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike12" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=963585602]
 position = Vector2(-108, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike13" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1132513812]
 position = Vector2(-100, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike14" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=540439970]
 position = Vector2(-92, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
 [node name="NeutralSpike15" type="Sprite2D" parent="Environment/Spikes/Spikes3" unique_id=1624334167]
 position = Vector2(-84, 68)
 scale = Vector2(0.1, 0.09999999)
-texture = ExtResource("21_j5lby")
+texture = ExtResource("4_7qkxq")
 
-[node name="Vine" parent="." unique_id=1460239558 instance=ExtResource("1_fvmdg")]
+[node name="Vine" parent="." unique_id=1460239558 instance=ExtResource("6_538df")]
 position = Vector2(72, 0)
 
 [node name="Spawn" type="Node2D" parent="." unique_id=439450257]
 position = Vector2(-144, 24)
 
 [node name="Area2D" type="Area2D" parent="Spawn" unique_id=772331787]
-script = ExtResource("17_ml1c0")
+script = ExtResource("7_abp2k")
 spawn_id = &"from_left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn/Area2D" unique_id=1229428374]
@@ -414,7 +414,7 @@ top_level = true
 z_index = 10
 position = Vector2(-136, 24)
 collision_mask = 2
-script = ExtResource("2_dl1ji")
+script = ExtResource("8_imx3c")
 player_visual = NodePath("CharacterRect")
 MaxFall = 140.0
 JumpSpeed = -110.0
@@ -424,7 +424,7 @@ DashTime = 0.1
 metadata/_edit_lock_ = true
 
 [node name="DashTrail" type="Node2D" parent="Player2" unique_id=1737749231 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
-script = ExtResource("3_ml1c0")
+script = ExtResource("9_ohfag")
 trail_template = NodePath("../Line2D")
 trail_lifetime = 1.0
 max_points = 15
@@ -452,32 +452,32 @@ offset_left = -4.0
 offset_top = -11.0
 offset_right = 4.0
 color = Color(0.8687545, 0, 0.22967622, 1)
-script = ExtResource("11_fcwwy")
+script = ExtResource("11_uklxo")
 red_outline_color = Color(0.92941177, 0.627451, 0.19215687, 1)
 blue_outline_color = Color(0.92941177, 0.41568628, 0.58431375, 1)
 metadata/_edit_lock_ = true
 
 [node name="Respawn" type="Node" parent="Player2" unique_id=2038842618]
-script = ExtResource("4_h0t15")
+script = ExtResource("12_5s2rv")
 
 [node name="Death" type="Node" parent="Player2" unique_id=1319747415]
-script = ExtResource("5_o5t7w")
+script = ExtResource("13_2xe2j")
 
 [node name="DeathFeedback" type="Node" parent="Player2/Death" unique_id=1808165866]
-script = ExtResource("6_fvmdg")
+script = ExtResource("14_3eegw")
 
 [node name="States" type="Node" parent="Player2" unique_id=431093830]
 
 [node name="Color" type="Node" parent="Player2" unique_id=432547822]
 
 [node name="PlayerColorController" type="Node" parent="Player2/Color" unique_id=561790087 node_paths=PackedStringArray("player_visual")]
-script = ExtResource("7_j5lby")
+script = ExtResource("15_038ng")
 player_visual = NodePath("../../CharacterRect")
 red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
 
 [node name="PlayerColorEjectionBridge" type="Node" parent="Player2/Color" unique_id=1648084609 node_paths=PackedStringArray("player_collision_shape")]
-script = ExtResource("8_ywsg6")
+script = ExtResource("16_nbgct")
 player_collision_shape = NodePath("../../CollisionShape2D")
 travel_acceleration = 2000.0
 exit_speed = 200.0
@@ -487,22 +487,22 @@ ejection_hazard_grace_time = 0.1
 [node name="PlayerColorEjectionFX" type="Node" parent="Player2/Color" unique_id=664906679]
 
 [node name="SFX" type="Node" parent="Player2" unique_id=1879184691 node_paths=PackedStringArray("dash_sfx")]
-script = ExtResource("9_u7m63")
+script = ExtResource("17_m1uef")
 dash_sfx = NodePath("Dash")
 
 [node name="Dash" type="AudioStreamPlayer" parent="Player2/SFX" unique_id=1584615311]
-stream = ExtResource("10_u5kaa")
+stream = ExtResource("18_1o6gx")
 volume_db = -4.0
 pitch_scale = 1.1
 
 [node name="melee" type="AnimatedSprite2D" parent="Player2" unique_id=2069115461]
 sprite_frames = SubResource("SpriteFrames_h0t15")
 animation = &"melee"
-script = ExtResource("15_u8e15")
+script = ExtResource("23_oufxf")
 metadata/_edit_lock_ = true
 
 [node name="PlayerMelee" type="Node2D" parent="Player2" unique_id=1337107258 node_paths=PackedStringArray("melee_visual")]
-script = ExtResource("16_lek4v")
+script = ExtResource("24_5vnvr")
 melee_visual = NodePath("../melee")
 metadata/_custom_type_script = "uid://dhaj2ykn3fx0h"
 metadata/_edit_lock_ = true
