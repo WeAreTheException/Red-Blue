@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dnnryo3gsh8pu" path="res://Player/Death/DeathFeedback.gd" id="3_xv7f0"]
 [ext_resource type="Script" uid="uid://bowyg8xpm8a5h" path="res://Player/Respawn/PlayerRespawn.gd" id="4_4htjr"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_6g11n"]
-[ext_resource type="Script" uid="uid://bc8ga5yqpyjpy" path="res://Color/ColorChange/ColorReactive.gd" id="6_k3vep"]
 [ext_resource type="Script" uid="uid://dtkl3wqummjce" path="res://Color/ColorChange/ColorSystemRoot.gd" id="7_8tuvi"]
 [ext_resource type="Script" uid="uid://crongour54um4" path="res://Player/MovementSFX/PlayerMovementSFX.gd" id="7_arsq6"]
 [ext_resource type="Script" uid="uid://crllsr20fv40p" path="res://Color/ColorChange/ColorState.gd" id="7_tc4kj"]
@@ -38,39 +37,6 @@ size = Vector2(160, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75r8i"]
 size = Vector2(160, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8kvk"]
-size = Vector2(32, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5dqp"]
-size = Vector2(8, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_arsq6"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3vep"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tuvi"]
-size = Vector2(16, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2a6k"]
-size = Vector2(24, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipy5m"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tc4kj"]
-size = Vector2(24, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_erifg"]
-size = Vector2(8, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6g11n"]
-size = Vector2(40, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tbh7"]
-size = Vector2(16, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhfn4"]
 size = Vector2(16, 8)
@@ -184,210 +150,6 @@ offset_right = 81.00959
 offset_bottom = 320.63965
 color = Color(0.25565878, 0.25565878, 0.25565878, 1)
 
-[node name="Red" type="Node2D" parent="Environment" unique_id=1170659750]
-
-[node name="TopLeft" type="Node2D" parent="Environment/Red" unique_id=2000817972]
-
-[node name="RedFloor8" type="StaticBody2D" parent="Environment/Red/TopLeft" unique_id=732361161]
-position = Vector2(-144, -48)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/TopLeft/RedFloor8" unique_id=532469248]
-position = Vector2(8, -4)
-shape = SubResource("RectangleShape2D_f8kvk")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/TopLeft/RedFloor8" unique_id=439628784]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 24.0
-color = Color(0.47021645, 0.124712415, 0.019922713, 1)
-metadata/_edit_lock_ = true
-
-[node name="RedFloor11" type="StaticBody2D" parent="Environment/Red/TopLeft" unique_id=2046623762]
-position = Vector2(-144, -48)
-collision_layer = 2
-collision_mask = 0
-
-[node name="ColorReactive" type="Node" parent="Environment/Red/TopLeft/RedFloor11" unique_id=1063680216]
-script = ExtResource("6_k3vep")
-affiliation = 0
-metadata/_custom_type_script = "uid://bc8ga5yqpyjpy"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/TopLeft/RedFloor11" unique_id=1888176699]
-position = Vector2(20, -20)
-shape = SubResource("RectangleShape2D_x5dqp")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/TopLeft/RedFloor11" unique_id=869207934]
-offset_left = 16.0
-offset_top = -32.0
-offset_right = 24.0
-offset_bottom = -8.0
-color = Color(0.47021645, 0.124712415, 0.019922713, 1)
-metadata/_edit_lock_ = true
-
-[node name="RedFloor" type="StaticBody2D" parent="Environment/Red" unique_id=851607752]
-position = Vector2(112, 32)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor" unique_id=1030374815]
-position = Vector2(-16, -8)
-shape = SubResource("RectangleShape2D_arsq6")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor" unique_id=1339147923]
-offset_left = -32.0
-offset_top = -16.0
-color = Color(0.47021645, 0.124712415, 0.019922713, 1)
-metadata/_edit_lock_ = true
-
-[node name="RedFloor3" type="StaticBody2D" parent="Environment/Red" unique_id=1355430479]
-position = Vector2(-120, 80)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor3" unique_id=880067978]
-position = Vector2(-24, -8)
-shape = SubResource("RectangleShape2D_k3vep")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor3" unique_id=793690039]
-offset_left = -32.0
-offset_top = -16.0
-offset_right = -16.0
-color = Color(0.25565878, 0.25565878, 0.25565878, 1)
-
-[node name="RedFloor7" type="StaticBody2D" parent="Environment/Red" unique_id=340069018]
-position = Vector2(-120, 80)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor7" unique_id=762830463]
-position = Vector2(-8, -4)
-shape = SubResource("RectangleShape2D_8tuvi")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor7" unique_id=1475194865]
-offset_left = -16.0
-offset_top = -8.0
-color = Color(0.25565878, 0.25565878, 0.25565878, 1)
-metadata/_edit_lock_ = true
-
-[node name="RedFloor4" type="StaticBody2D" parent="Environment/Red" unique_id=1001116050]
-position = Vector2(-80, 32)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor4" unique_id=98612032]
-position = Vector2(-20, -8)
-shape = SubResource("RectangleShape2D_y2a6k")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor4" unique_id=1085975968]
-offset_left = -32.0
-offset_top = -16.0
-offset_right = -8.0
-color = Color(0.6780954, 0.19751054, 0.045222007, 1)
-
-[node name="RedFloor6" type="StaticBody2D" parent="Environment/Red" unique_id=911683358]
-position = Vector2(64, 24)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor6" unique_id=1120810741]
-position = Vector2(-16, -8)
-shape = SubResource("RectangleShape2D_ipy5m")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor6" unique_id=1811261301]
-offset_left = -32.0
-offset_top = -16.0
-color = Color(0.47021645, 0.124712415, 0.019922713, 1)
-metadata/_edit_lock_ = true
-
-[node name="RedFloor2" type="StaticBody2D" parent="Environment/Red" unique_id=265678657]
-position = Vector2(152, 80)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor2" unique_id=729407158]
-position = Vector2(-12, -8)
-shape = SubResource("RectangleShape2D_tc4kj")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor2" unique_id=1202330913]
-offset_left = -24.0
-offset_top = -16.0
-color = Color(0.25565878, 0.25565878, 0.25565878, 1)
-
-[node name="RedFloor9" type="StaticBody2D" parent="Environment/Red" unique_id=1411475625]
-position = Vector2(152, 64)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Red/RedFloor9" unique_id=2108779801]
-position = Vector2(-4, -4)
-shape = SubResource("RectangleShape2D_erifg")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Red/RedFloor9" unique_id=509761125]
-offset_left = -8.0
-offset_top = -8.0
-color = Color(0.25565878, 0.25565878, 0.25565878, 1)
-
-[node name="SpawnPoint" type="Node2D" parent="Environment" unique_id=2054137764]
-position = Vector2(-136, -56)
-
-[node name="Blue" type="Node2D" parent="Environment" unique_id=133195393]
-
-[node name="RedFloor5" type="StaticBody2D" parent="Environment/Blue" unique_id=705758668]
-position = Vector2(-56, 32)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Blue/RedFloor5" unique_id=2050664135]
-position = Vector2(4, 0)
-shape = SubResource("RectangleShape2D_6g11n")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Blue/RedFloor5" unique_id=1677406565]
-offset_left = -16.0
-offset_top = -8.0
-offset_right = 24.0
-offset_bottom = 8.0
-color = Color(0.16862746, 0.23529412, 0.6039216, 1)
-metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
-
-[node name="ColorReactive" type="Node" parent="Environment/Blue/RedFloor5" unique_id=709368256]
-script = ExtResource("6_k3vep")
-metadata/_custom_type_script = "uid://bc8ga5yqpyjpy"
-
-[node name="BlueFloor" type="StaticBody2D" parent="Environment/Blue" unique_id=1434551335]
-position = Vector2(-8, 16)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Blue/BlueFloor" unique_id=90592536]
-position = Vector2(-24, -12)
-shape = SubResource("RectangleShape2D_5tbh7")
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Environment/Blue/BlueFloor" unique_id=403182071]
-offset_left = -32.0
-offset_top = -16.0
-offset_right = -16.0
-offset_bottom = -8.0
-color = Color(0.1381805, 0.23921165, 0.5199949, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="ColorReactive" type="Node" parent="Environment/Blue/BlueFloor" unique_id=968857025]
-script = ExtResource("6_k3vep")
-metadata/_custom_type_script = "uid://bc8ga5yqpyjpy"
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=828042478]
 stream = ExtResource("5_6g11n")
 volume_db = -20.558
@@ -425,8 +187,7 @@ script = ExtResource("13_x5dqp")
 position = Vector2(-112, 0)
 
 [node name="Spring" type="Area2D" parent="Node2D" unique_id=636129124 node_paths=PackedStringArray("spring_top", "spring_line")]
-position = Vector2(-32, 32)
-rotation = 1.5707964
+position = Vector2(-16, 80)
 collision_layer = 3
 script = ExtResource("16_4dq5s")
 spring_top = NodePath("..")
@@ -442,25 +203,6 @@ width = 1.0
 default_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
 
 [node name="Polygon2D" type="Polygon2D" parent="Node2D/Spring" unique_id=155170590]
-color = Color(0.5394907, 0.24205488, 0.044932455, 1)
-polygon = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
-
-[node name="Spring2" type="Area2D" parent="Node2D" unique_id=36285835 node_paths=PackedStringArray("spring_top", "spring_line")]
-position = Vector2(0, 80)
-collision_layer = 3
-script = ExtResource("16_4dq5s")
-spring_top = NodePath("..")
-spring_line = NodePath("Line2D")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Spring2" unique_id=1823658280]
-position = Vector2(0, -4)
-shape = SubResource("RectangleShape2D_uhfn4")
-
-[node name="Line2D" type="Line2D" parent="Node2D/Spring2" unique_id=274078794]
-width = 1.0
-default_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
-
-[node name="Polygon2D" type="Polygon2D" parent="Node2D/Spring2" unique_id=132337003]
 color = Color(0.5394907, 0.24205488, 0.044932455, 1)
 polygon = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
 
@@ -564,18 +306,6 @@ position = Vector2(80, 0)
 shape = SubResource("RectangleShape2D_wjnlq")
 disabled = true
 metadata/_edit_lock_ = true
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099678494]
-position = Vector2(160, -8)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1464628914]
-polygon = PackedVector2Array(-16, 32, -16, 48, 16, 48, 16, 32)
-one_way_collision = true
-
-[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=612324353]
-polygon = PackedVector2Array(-16, 32, -16, 48, 16, 48, 16, 32)
 
 [node name="Vine" parent="." unique_id=1460239558 instance=ExtResource("25_u6xav")]
 position = Vector2(240, 27)
