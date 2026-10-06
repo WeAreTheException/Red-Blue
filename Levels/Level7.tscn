@@ -77,7 +77,6 @@ polygon = PackedVector2Array(-140, -79.600006, -112.65976, -79.600006, -108, -79
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1945789105]
 script = ExtResource("11_dh6nl")
 hostile = true
-hostile_contact_margin = 0.1
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1371002943]
 position = Vector2(-97.799995, 96)
@@ -511,7 +510,6 @@ position = Vector2(-136, -12)
 collision_layer = 2
 script = ExtResource("11_dh6nl")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D22" type="CollisionPolygon2D" parent="Chunk2/Spikes" unique_id=86541421]

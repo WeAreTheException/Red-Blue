@@ -345,7 +345,7 @@ metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/BottomKillison" unique_id=409875727]
 position = Vector2(80, -56)
-polygon = PackedVector2Array(176, 160, 176, 176, -208, 176, -208, 160)
+polygon = PackedVector2Array(72, 160, 72, 176, -208, 176, -208, 160)
 
 [node name="Spikes3" type="StaticBody2D" parent="Environment/Spikes" unique_id=1746684328]
 collision_layer = 2
