@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="26_fje5o"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="26_seaed"]
+[ext_resource type="Shader" uid="uid://bn7xlckeib3kx" path="res://Shaders/HalftonesReal.gdshader" id="30_seaed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
@@ -78,36 +79,17 @@ size = Vector2(160, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uhfn4"]
 size = Vector2(16, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_seaed"]
-size = Vector2(8, 11)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1fvdo"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rci58"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("18_waxww")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_u6xav")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_fje5o")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_mtwqn")
-}, {
-"duration": 1.0,
-"texture": null
-}],
-"loop": false,
-"name": &"melee",
-"speed": 12.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wjnlq"]
 size = Vector2(480, 180)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1fvdo"]
+shader = ExtResource("30_seaed")
+shader_parameter/circle_color = Color(1, 1, 1, 1)
+shader_parameter/circle_multiplier = 2.0
+shader_parameter/circle_radius = 0.35
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 1)
+shader_parameter/rotation = Transform2D(1, -1, 1, 1, 0, 0)
 
 [node name="BirthPlace" type="Node2D" unique_id=513358353]
 
@@ -343,99 +325,6 @@ default_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
 color = Color(0.5394907, 0.24205488, 0.044932455, 1)
 polygon = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
 
-[node name="Player2" type="CharacterBody2D" parent="." unique_id=1816341858 node_paths=PackedStringArray("player_visual")]
-position = Vector2(-36, 72)
-collision_mask = 2
-script = ExtResource("1_l37n1")
-player_visual = NodePath("CharacterRect")
-MaxFall = 140.0
-JumpSpeed = -110.0
-DashTime = 0.1
-VineJumpRegrabLockTime = 1.0
-
-[node name="DashPixel" type="Sprite2D" parent="Player2" unique_id=325728935]
-position = Vector2(-128, -56)
-metadata/_edit_lock_ = true
-
-[node name="DashTrail" type="Node2D" parent="Player2" unique_id=2002450649 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
-script = ExtResource("17_wjnlq")
-trail_template = NodePath("../Line2D")
-trail_lifetime = 1.0
-max_points = 15
-minimum_point_distance = 12.0
-trail_color = Color(0.66656864, 0.6665687, 0.6665685, 0.74509805)
-pixel_template = NodePath("../DashPixel")
-pixels_per_dash = 4
-afterimage_template = NodePath("../CharacterRect")
-afterimage_lifetime = 0.2
-metadata/_edit_lock_ = true
-
-[node name="Line2D" type="Line2D" parent="Player2" unique_id=299231715]
-z_index = -1
-position = Vector2(0, -6)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1459184386]
-position = Vector2(0, -5.5)
-shape = SubResource("RectangleShape2D_seaed")
-metadata/_edit_lock_ = true
-
-[node name="CharacterRect" type="ColorRect" parent="Player2" unique_id=1057906052]
-material = SubResource("ShaderMaterial_1fvdo")
-offset_left = -4.0
-offset_top = -11.0
-offset_right = 4.0
-color = Color(0.8687545, 0, 0.22967622, 1)
-metadata/_edit_lock_ = true
-
-[node name="Respawn" type="Node" parent="Player2" unique_id=854970264]
-script = ExtResource("4_4htjr")
-
-[node name="Death" type="Node" parent="Player2" unique_id=277789962]
-script = ExtResource("2_l37n1")
-
-[node name="DeathFeedback" type="Node" parent="Player2/Death" unique_id=1008607210]
-script = ExtResource("3_xv7f0")
-
-[node name="States" type="Node" parent="Player2" unique_id=1108798397]
-
-[node name="Color" type="Node" parent="Player2" unique_id=495138835]
-
-[node name="PlayerColorController" type="Node" parent="Player2/Color" unique_id=1139390084 node_paths=PackedStringArray("player_visual")]
-script = ExtResource("9_nkd7i")
-player_visual = NodePath("../../CharacterRect")
-red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
-blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
-
-[node name="PlayerColorEjectionBridge" type="Node" parent="Player2/Color" unique_id=728181039 node_paths=PackedStringArray("player_collision_shape")]
-script = ExtResource("10_erifg")
-player_collision_shape = NodePath("../../CollisionShape2D")
-travel_acceleration = 1.0
-max_travel_speed = 1.0
-exit_speed = 1.0
-pre_ejection_pause_time = 5.0
-lift_boost_cap = 0.0
-
-[node name="SFX" type="Node" parent="Player2" unique_id=309676219 node_paths=PackedStringArray("dash_sfx")]
-script = ExtResource("7_arsq6")
-dash_sfx = NodePath("Dash")
-
-[node name="Dash" type="AudioStreamPlayer" parent="Player2/SFX" unique_id=1146045992]
-stream = ExtResource("10_arsq6")
-volume_db = -4.0
-pitch_scale = 1.1
-
-[node name="melee" type="AnimatedSprite2D" parent="Player2" unique_id=1321666194]
-sprite_frames = SubResource("SpriteFrames_rci58")
-animation = &"melee"
-script = ExtResource("22_rkoof")
-metadata/_edit_lock_ = true
-
-[node name="PlayerMelee" type="Node2D" parent="Player2" unique_id=938953812 node_paths=PackedStringArray("melee_visual")]
-script = ExtResource("23_kypk3")
-melee_visual = NodePath("../melee")
-metadata/_custom_type_script = "uid://dhaj2ykn3fx0h"
-
 [node name="CameraBounds" type="Area2D" parent="." unique_id=937693998 node_paths=PackedStringArray("bounds_shape")]
 script = ExtResource("24_waxww")
 bounds_shape = NodePath("CollisionShape2D")
@@ -484,11 +373,12 @@ script = ExtResource("26_fje5o")
 affiliation = 0
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Red1" unique_id=1220288042]
-position = Vector2(23.2, 52)
-polygon = PackedVector2Array(-39.2, -12, -15.200001, -12, -15.200001, -44, -39.2, -44)
-
 [node name="Polygon2D" type="Polygon2D" parent="Red1" unique_id=77513973]
+material = SubResource("ShaderMaterial_1fvdo")
 position = Vector2(23.2, 52)
 color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 polygon = PackedVector2Array(-39.2, -44, -15.200001, -44, -15.200001, -12, -39.2, -12)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Red1" unique_id=1220288042]
+position = Vector2(23.2, 52)
+polygon = PackedVector2Array(-39.2, -12, -15.200001, -12, -15.200001, -44, -39.2, -44)
