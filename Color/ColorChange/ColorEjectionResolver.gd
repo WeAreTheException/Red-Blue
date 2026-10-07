@@ -79,8 +79,8 @@ func resolve_escape(
 	):
 		return failed_result
 
-	# First:
-	# shallow overlap gets pushed back OUT.
+	# FIRST:
+	# shallow overlap still gets pushed OUT.
 	var side_result := _find_side_correction(
 		bridge,
 		pending_reactives
@@ -94,37 +94,22 @@ func resolve_escape(
 	):
 		return side_result
 
-	# Second:
-	# try the normal straight-up ejection.
-	var up_result := _find_up_route(
+	# SECOND:
+	# for a real ejection, make sure the
+	# player's entire collider fits horizontally
+	# inside the activating block first.
+	var ejection_result := _find_fitted_up_route(
 		bridge,
 		pending_reactives
 	)
 
 	if bool(
-		up_result.get(
+		ejection_result.get(
 			"success",
 			false
 		)
 	):
-		return up_result
-
-	# Third:
-	# if straight UP is blocked by nearby world
-	# geometry, move sideways INSIDE the pending
-	# color block and then eject upward.
-	var nudge_up_result := _find_nudge_up_route(
-		bridge,
-		pending_reactives
-	)
-
-	if bool(
-		nudge_up_result.get(
-			"success",
-			false
-		)
-	):
-		return nudge_up_result
+		return ejection_result
 
 	return failed_result
 
@@ -168,14 +153,6 @@ func _find_side_correction(
 		if direction == Vector2.ZERO:
 			continue
 
-		# Inclusive threshold.
-		#
-		# minimum_horizontal_overlap = 2:
-		#
-		# 1 px inside -> push OUT
-		# 2 px inside -> push OUT
-		# 3+ px inside -> fail this route,
-		#                 then use ejection.
 		for distance in range(
 			1,
 			minimum_horizontal_overlap + 1
@@ -208,51 +185,7 @@ func _find_side_correction(
 	return failed_result
 
 
-func _find_up_route(
-	bridge: PlayerColorEjectionBridge,
-	pending_reactives: Array[Node]
-) -> Dictionary:
-	var failed_result := {
-		"success": false,
-		"route": &"NONE",
-		"direction": Vector2.ZERO,
-		"distance": 0,
-		"offset": Vector2.ZERO,
-	}
-
-	for distance in range(
-		1,
-		max_eject_distance + 1
-	):
-		var offset := (
-			Vector2.UP
-			* float(distance)
-		)
-
-		if _overlaps_any_pending(
-			bridge,
-			pending_reactives,
-			offset
-		):
-			continue
-
-		if bridge.route_blocked_by_active_world(
-			offset
-		):
-			continue
-
-		return {
-			"success": true,
-			"route": &"UP",
-			"direction": Vector2.UP,
-			"distance": distance,
-			"offset": offset,
-		}
-
-	return failed_result
-
-
-func _find_nudge_up_route(
+func _find_fitted_up_route(
 	bridge: PlayerColorEjectionBridge,
 	pending_reactives: Array[Node]
 ) -> Dictionary:
@@ -265,36 +198,62 @@ func _find_nudge_up_route(
 		"nudge_offset": Vector2.ZERO,
 	}
 
-	if max_nudge_distance <= 0:
-		return failed_result
-
-	var directions: Array[Vector2] = [
-		Vector2.LEFT,
-		Vector2.RIGHT,
-	]
-
-	# Search the shortest sideways nudge first.
+	# Search from zero outward.
+	#
+	# Zero means:
+	# player already fits fully inside horizontally.
+	#
+	# Otherwise:
+	# find the smallest left/right nudge that
+	# places the entire player collider inside.
 	for nudge_distance in range(
-		1,
+		0,
 		max_nudge_distance + 1
 	):
-		for nudge_direction in directions:
-			var nudge_offset := (
-				nudge_direction
+		var offsets: Array[Vector2] = []
+
+		if nudge_distance == 0:
+			offsets.append(
+				Vector2.ZERO
+			)
+
+		else:
+			offsets.append(
+				Vector2.LEFT
 				* float(nudge_distance)
 			)
 
-			# Sideways movement is allowed to remain
-			# inside the activating color block,
-			# but it may NOT enter a normal solid.
-			if bridge.route_blocked_by_active_world(
+			offsets.append(
+				Vector2.RIGHT
+				* float(nudge_distance)
+			)
+
+		for nudge_offset in offsets:
+			# The sideways nudge cannot move
+			# through normal solid world geometry.
+			if (
+				nudge_offset != Vector2.ZERO
+				and bridge.route_blocked_by_active_world(
+					nudge_offset
+				)
+			):
+				continue
+
+			# This is the important new check:
+			#
+			# the player's FULL collider must be
+			# horizontally inside one of the
+			# activating color blocks.
+			if not _player_fits_horizontally_inside_pending(
+				bridge,
+				pending_reactives,
 				nudge_offset
 			):
 				continue
 
-			# From the hypothetical nudged position,
-			# search upward until completely outside
-			# the activating color block.
+			# Once fitted inside, find how far UP
+			# the player must travel to completely
+			# leave the activating block.
 			for up_distance in range(
 				1,
 				max_eject_distance + 1
@@ -316,13 +275,20 @@ func _find_nudge_up_route(
 				):
 					continue
 
-				# Check the upward leg starting from
-				# the nudged position.
 				if bridge.route_blocked_by_active_world_from(
 					nudge_offset,
 					up_offset
 				):
 					continue
+
+				if nudge_offset == Vector2.ZERO:
+					return {
+						"success": true,
+						"route": &"UP",
+						"direction": Vector2.UP,
+						"distance": up_distance,
+						"offset": up_offset,
+					}
 
 				return {
 					"success": true,
@@ -334,6 +300,141 @@ func _find_nudge_up_route(
 				}
 
 	return failed_result
+
+
+func _player_fits_horizontally_inside_pending(
+	bridge: PlayerColorEjectionBridge,
+	reactives: Array[Node],
+	offset: Vector2
+) -> bool:
+	for reactive in reactives:
+		if reactive == null:
+			continue
+
+		if not is_instance_valid(
+			reactive
+		):
+			continue
+
+		if _player_fits_horizontally_inside_reactive(
+			bridge,
+			reactive,
+			offset
+		):
+			return true
+
+	return false
+
+
+func _player_fits_horizontally_inside_reactive(
+	bridge: PlayerColorEjectionBridge,
+	reactive: Node,
+	offset: Vector2
+) -> bool:
+	var player_shape := (
+		bridge.get_player_collision_shape()
+	)
+
+	if player_shape == null:
+		return false
+
+	if player_shape.shape == null:
+		return false
+
+	var player_transform := (
+		player_shape.global_transform
+	)
+
+	player_transform.origin += offset
+
+	var player_bounds := (
+		_get_shape_world_bounds(
+			player_shape.shape,
+			player_transform
+		)
+	)
+
+	# Current EnvironmentBody.
+	if reactive.has_method(
+		"get_collision_polygons"
+	):
+		var polygon_result: Variant = (
+			reactive.call(
+				"get_collision_polygons"
+			)
+		)
+
+		if polygon_result is Array:
+			for value in polygon_result:
+				var collision_polygon := (
+					value as CollisionPolygon2D
+				)
+
+				if collision_polygon == null:
+					continue
+
+				var bounds := (
+					_get_polygon_world_bounds(
+						collision_polygon
+					)
+				)
+
+				if _bounds_fit_horizontally(
+					player_bounds,
+					bounds
+				):
+					return true
+
+	# Older ColorReactive compatibility.
+	if reactive.has_method(
+		"get_collision_shapes"
+	):
+		var shape_result: Variant = (
+			reactive.call(
+				"get_collision_shapes"
+			)
+		)
+
+		if shape_result is Array:
+			for value in shape_result:
+				var collision_shape := (
+					value as CollisionShape2D
+				)
+
+				if collision_shape == null:
+					continue
+
+				if collision_shape.shape == null:
+					continue
+
+				var bounds := (
+					_get_shape_world_bounds(
+						collision_shape.shape,
+						collision_shape.global_transform
+					)
+				)
+
+				if _bounds_fit_horizontally(
+					player_bounds,
+					bounds
+				):
+					return true
+
+	return false
+
+
+func _bounds_fit_horizontally(
+	player_bounds: Rect2,
+	block_bounds: Rect2
+) -> bool:
+	const EPSILON: float = 0.01
+
+	return (
+		player_bounds.position.x
+		>= block_bounds.position.x - EPSILON
+		and player_bounds.end.x
+		<= block_bounds.end.x + EPSILON
+	)
 
 
 func _get_side_direction(
@@ -358,7 +459,6 @@ func _get_side_direction(
 		player_transform.origin.x
 	)
 
-	# Current EnvironmentBody.
 	if reactive.has_method(
 		"get_collision_polygons"
 	):
@@ -400,7 +500,6 @@ func _get_side_direction(
 
 				return Vector2.RIGHT
 
-	# Compatibility with older ColorReactive scenes.
 	if reactive.has_method(
 		"get_collision_shapes"
 	):
@@ -494,7 +593,6 @@ func _player_overlaps_reactive(
 
 	player_transform.origin += offset
 
-	# Current EnvironmentBody.
 	if reactive.has_method(
 		"get_collision_polygons"
 	):
@@ -520,7 +618,6 @@ func _player_overlaps_reactive(
 				):
 					return true
 
-	# Older ColorReactive compatibility.
 	if reactive.has_method(
 		"get_collision_shapes"
 	):

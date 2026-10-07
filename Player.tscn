@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cwfelfeptw3w8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rwas"]
+size = Vector2(10, 15)
+
+[node name="Player" type="CharacterBody2D" unique_id=471174791]
+
+[node name="Collider" type="CollisionPolygon2D" parent="." unique_id=735710057]
+polygon = PackedVector2Array(-8, 0, -8, -24, 8, -24, 8, 0)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=24776860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1880366637]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_0rwas")

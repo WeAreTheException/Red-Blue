@@ -2,6 +2,9 @@ extends Node
 class_name PlayerColorEjectionBridge
 
 
+const ACTION_JUMP: StringName = &"JUMP"
+
+
 signal ejection_debug_changed(
 	is_ejecting: bool,
 	direction_name: StringName,
@@ -23,10 +26,24 @@ signal ejection_debug_changed(
 @export var max_travel_speed: float = 300.0
 @export var exit_speed: float = 0.0
 
+@export_range(
+	0.0,
+	0.5,
+	0.01
+)
+var pre_ejection_pause_time: float = 0.06
+
 
 @export_group("Ejection Jump Boost")
 
 @export var lift_boost_cap: float = 130.0
+
+@export_range(
+	0.0,
+	0.5,
+	0.01
+)
+var ejection_jump_window: float = 0.10
 
 
 @export_group("Ejection Hazard Protection")
@@ -47,6 +64,8 @@ var _pre_lift_boost: Vector2 = Vector2.ZERO
 
 var _last_ejection_result: Dictionary = {}
 var _last_travel_speed: float = 0.0
+
+var _ejection_jump_buffer_timer: float = 0.0
 
 var _ejection_lift_active: bool = false
 var _ejection_lift_timer: float = 0.0
@@ -91,9 +110,31 @@ func _ready() -> void:
 		)
 
 
+func _input(
+	event: InputEvent
+) -> void:
+	if not is_color_transaction_active:
+		return
+
+	if not event.is_action_pressed(
+		ACTION_JUMP
+	):
+		return
+
+	_ejection_jump_buffer_timer = (
+		ejection_jump_window
+	)
+
+
 func _process(
 	delta: float
 ) -> void:
+	if _ejection_jump_buffer_timer > 0.0:
+		_ejection_jump_buffer_timer = maxf(
+			0.0,
+			_ejection_jump_buffer_timer - delta
+		)
+
 	if _ejection_lift_active:
 		_ejection_lift_timer -= delta
 
@@ -119,6 +160,8 @@ func begin_color_transaction() -> void:
 
 	_last_ejection_result.clear()
 	_last_travel_speed = 0.0
+
+	_ejection_jump_buffer_timer = 0.0
 
 	var state := (
 		player.movement.movement_state
@@ -170,6 +213,10 @@ func cancel_color_transaction() -> void:
 			_pre_lift_boost
 		)
 
+		_refresh_jump_input_memory()
+
+	_ejection_jump_buffer_timer = 0.0
+
 	_clear_ejection_hazard_protection()
 
 	_restore_player_physics()
@@ -215,6 +262,7 @@ func apply_position_correction(
 	)
 
 	# Tiny side correction only.
+	# No pause or ejection jump behavior.
 	if route == &"SIDE_CORRECTION":
 		var offset: Vector2 = (
 			result.get(
@@ -249,9 +297,7 @@ func apply_position_correction(
 
 		return
 
-	# New route:
-	# move sideways while still inside the
-	# activating color block, then eject UP.
+	# Existing inward nudge behavior.
 	if route == &"NUDGE_UP":
 		var nudge_offset: Vector2 = (
 			result.get(
@@ -280,6 +326,15 @@ func apply_position_correction(
 	if distance <= 0.0:
 		await get_tree().process_frame
 		return
+
+	# Anticipation pause.
+	if pre_ejection_pause_time > 0.0:
+		await get_tree().create_timer(
+			pre_ejection_pause_time
+		).timeout
+
+		if player == null:
+			return
 
 	_ejection_hazard_protected = true
 	_ejection_hazard_grace_timer = 0.0
@@ -355,6 +410,8 @@ func finish_color_transaction(
 		player_death != null
 		and player_death.is_dead
 	):
+		_ejection_jump_buffer_timer = 0.0
+
 		_clear_ejection_hazard_protection()
 
 		_restore_player_physics()
@@ -392,20 +449,11 @@ func finish_color_transaction(
 			player.StNormal
 		)
 
-		# Successful upward color ejection
-		# refills the player's dash.
 		state.Dashes = (
 			player.MaxDashes
 		)
 
 		state.Speed.x = 0.0
-
-		state.Speed.y = (
-			-maxf(
-				0.0,
-				exit_speed
-			)
-		)
 
 		state.DashDir = (
 			Vector2.ZERO
@@ -415,13 +463,52 @@ func finish_color_transaction(
 		state.StartedDashing = false
 		state.Ducking = false
 
+		# Give the player the same jump grace
+		# they would have from a launch surface.
 		state.jumpGraceTimer = (
 			player.JumpGraceTime
 		)
 
+		# Store the upward motion of the ejection
+		# as LiftBoost.
 		_arm_ejection_lift_boost(
 			_last_travel_speed
 		)
+
+		var used_buffered_jump: bool = false
+
+		# JUMP was pressed shortly before exit.
+		#
+		# Use the player's REAL Jump mechanic.
+		# PlayerJump.Jump() will apply:
+		#
+		# JumpSpeed + LiftBoost
+		if _ejection_jump_buffer_timer > 0.0:
+			state.jump_pressed = true
+
+			state.jump_check = (
+				Input.is_action_pressed(
+					ACTION_JUMP
+				)
+			)
+
+			used_buffered_jump = (
+				player.movement.player_jump.update(
+					0.0
+				)
+			)
+
+			state.jump_pressed = false
+
+		# No timed jump:
+		# use the normal automatic ejection pop.
+		if not used_buffered_jump:
+			state.Speed.y = (
+				-maxf(
+					0.0,
+					exit_speed
+				)
+			)
 
 		_start_ejection_hazard_grace()
 
@@ -440,6 +527,10 @@ func finish_color_transaction(
 		)
 
 		_clear_ejection_hazard_protection()
+
+	_refresh_jump_input_memory()
+
+	_ejection_jump_buffer_timer = 0.0
 
 	_restore_player_physics()
 
@@ -582,12 +673,30 @@ func _clear_ejection_lift_boost() -> void:
 			)
 
 	_ejection_lift_active = false
-
 	_ejection_lift_timer = 0.0
 
 	_ejection_lift_value = (
 		Vector2.ZERO
 	)
+
+
+func _refresh_jump_input_memory() -> void:
+	if player == null:
+		return
+
+	var state := (
+		player.movement.movement_state
+	)
+
+	var jump_down := (
+		Input.is_action_pressed(
+			ACTION_JUMP
+		)
+	)
+
+	state.jump_pressed = false
+	state.jump_check = jump_down
+	state._jump_was_down = jump_down
 
 
 func _on_movement_state_changed(
