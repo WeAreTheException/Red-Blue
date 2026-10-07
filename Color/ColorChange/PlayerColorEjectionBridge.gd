@@ -2,6 +2,8 @@ extends Node
 class_name PlayerColorEjectionBridge
 
 
+const ACTION_LEFT: StringName = &"LEFT"
+const ACTION_RIGHT: StringName = &"RIGHT"
 const ACTION_JUMP: StringName = &"JUMP"
 
 
@@ -28,10 +30,15 @@ signal ejection_debug_changed(
 
 @export_range(
 	0.0,
-	0.5,
+	5.0,
 	0.01
 )
-var pre_ejection_pause_time: float = 0.06
+var pre_ejection_pause_time: float = 0.5
+
+
+@export_group("Inside Block Control")
+
+@export var horizontal_travel_speed: float = 60.0
 
 
 @export_group("Ejection Jump Boost")
@@ -261,8 +268,7 @@ func apply_position_correction(
 		)
 	)
 
-	# Tiny side correction only.
-	# No pause or ejection jump behavior.
+	# Shallow side correction.
 	if route == &"SIDE_CORRECTION":
 		var offset: Vector2 = (
 			result.get(
@@ -297,7 +303,7 @@ func apply_position_correction(
 
 		return
 
-	# Existing inward nudge behavior.
+	# Fit fully inside before travelling upward.
 	if route == &"NUDGE_UP":
 		var nudge_offset: Vector2 = (
 			result.get(
@@ -347,15 +353,25 @@ func apply_position_correction(
 		false
 	)
 
-	var start_x := (
-		player.global_position.x
-	)
-
 	var remaining := (
 		distance
 	)
 
 	var travel_speed := 0.0
+
+	var horizontal_min_x := float(
+		result.get(
+			"horizontal_min_x",
+			player.global_position.x
+		)
+	)
+
+	var horizontal_max_x := float(
+		result.get(
+			"horizontal_max_x",
+			player.global_position.x
+		)
+	)
 
 	while remaining > 0.0:
 		await get_tree().physics_frame
@@ -382,8 +398,52 @@ func apply_position_correction(
 			remaining
 		)
 
+		var horizontal_input := (
+			Input.get_axis(
+				ACTION_LEFT,
+				ACTION_RIGHT
+			)
+		)
+
+		var desired_x := (
+			player.global_position.x
+			+ (
+				horizontal_input
+				* horizontal_travel_speed
+				* delta
+			)
+		)
+
+		desired_x = clampf(
+			desired_x,
+			horizontal_min_x,
+			horizontal_max_x
+		)
+
+		var horizontal_delta := (
+			desired_x
+			- player.global_position.x
+		)
+
+		# Do not steer through normal active world.
+		if not is_zero_approx(
+			horizontal_delta
+		):
+			var horizontal_offset := Vector2(
+				horizontal_delta,
+				0.0
+			)
+
+			if bridge_horizontal_move_blocked(
+				horizontal_offset,
+				remaining
+			):
+				desired_x = (
+					player.global_position.x
+				)
+
 		player.global_position = Vector2(
-			start_x,
+			desired_x,
 			player.global_position.y
 			- movement_amount
 		)
@@ -395,6 +455,31 @@ func apply_position_correction(
 	_last_travel_speed = (
 		travel_speed
 	)
+
+
+func bridge_horizontal_move_blocked(
+	horizontal_offset: Vector2,
+	remaining_up_distance: float
+) -> bool:
+	if player == null:
+		return true
+
+	if route_blocked_by_active_world(
+		horizontal_offset
+	):
+		return true
+
+	# Only allow steering to an X position
+	# where the rest of the upward route
+	# is still clear.
+	if route_blocked_by_active_world_from(
+		horizontal_offset,
+		Vector2.UP
+		* remaining_up_distance
+	):
+		return true
+
+	return false
 
 
 func finish_color_transaction(
@@ -463,26 +548,16 @@ func finish_color_transaction(
 		state.StartedDashing = false
 		state.Ducking = false
 
-		# Give the player the same jump grace
-		# they would have from a launch surface.
 		state.jumpGraceTimer = (
 			player.JumpGraceTime
 		)
 
-		# Store the upward motion of the ejection
-		# as LiftBoost.
 		_arm_ejection_lift_boost(
 			_last_travel_speed
 		)
 
 		var used_buffered_jump: bool = false
 
-		# JUMP was pressed shortly before exit.
-		#
-		# Use the player's REAL Jump mechanic.
-		# PlayerJump.Jump() will apply:
-		#
-		# JumpSpeed + LiftBoost
 		if _ejection_jump_buffer_timer > 0.0:
 			state.jump_pressed = true
 
@@ -500,8 +575,6 @@ func finish_color_transaction(
 
 			state.jump_pressed = false
 
-		# No timed jump:
-		# use the normal automatic ejection pop.
 		if not used_buffered_jump:
 			state.Speed.y = (
 				-maxf(
@@ -513,7 +586,6 @@ func finish_color_transaction(
 		_start_ejection_hazard_grace()
 
 	else:
-		# Normal color change or side correction.
 		state.Speed = (
 			_pre_speed
 		)

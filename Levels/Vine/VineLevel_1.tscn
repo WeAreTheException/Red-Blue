@@ -31,17 +31,17 @@ radius = 8.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h0t15"]
 size = Vector2(32, 88)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl1ji"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q47xm"]
 size = Vector2(8, 11)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ml1c0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0vni"]
 shader = ExtResource("10_nfw45")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_size = 1.0
 shader_parameter/rect_size = Vector2(8, 11)
 shader_parameter/outline_enabled = false
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_h0t15"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwllj"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -402,21 +402,21 @@ spawn_id = &"from_left"
 position = Vector2(0, -44)
 shape = SubResource("RectangleShape2D_h0t15")
 
-[node name="Player2" type="CharacterBody2D" parent="." unique_id=191367582 node_paths=PackedStringArray("player_visual")]
+[node name="Player3" type="CharacterBody2D" parent="." unique_id=390477394 node_paths=PackedStringArray("player_visual")]
 top_level = true
 z_index = 10
-position = Vector2(-136, 24)
+position = Vector2(-128, 24)
 collision_mask = 2
 script = ExtResource("8_imx3c")
 player_visual = NodePath("CharacterRect")
-MaxFall = 140.0
+MaxFall = 120.0
 JumpSpeed = -110.0
 DashTime = 0.1
 
-[node name="DashPixel" type="Sprite2D" parent="Player2" unique_id=493132882]
+[node name="DashPixel" type="Sprite2D" parent="Player3" unique_id=1073893180]
 metadata/_edit_lock_ = true
 
-[node name="DashTrail" type="Node2D" parent="Player2" unique_id=1737749231 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
+[node name="DashTrail" type="Node2D" parent="Player3" unique_id=1861248307 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
 script = ExtResource("9_ohfag")
 trail_template = NodePath("../Line2D")
 trail_lifetime = 1.0
@@ -429,18 +429,18 @@ afterimage_template = NodePath("../CharacterRect")
 afterimage_lifetime = 0.2
 metadata/_edit_lock_ = true
 
-[node name="Line2D" type="Line2D" parent="Player2" unique_id=1269910743]
+[node name="Line2D" type="Line2D" parent="Player3" unique_id=1635138675]
 z_index = -1
 position = Vector2(0, -6)
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1017595100]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player3" unique_id=982196740]
 position = Vector2(0, -5.5)
-shape = SubResource("RectangleShape2D_dl1ji")
+shape = SubResource("RectangleShape2D_q47xm")
 metadata/_edit_lock_ = true
 
-[node name="CharacterRect" type="ColorRect" parent="Player2" unique_id=1181629547]
-material = SubResource("ShaderMaterial_ml1c0")
+[node name="CharacterRect" type="ColorRect" parent="Player3" unique_id=330675666]
+material = SubResource("ShaderMaterial_d0vni")
 offset_left = -4.0
 offset_top = -11.0
 offset_right = 4.0
@@ -450,51 +450,53 @@ red_outline_color = Color(0.92941177, 0.627451, 0.19215687, 1)
 blue_outline_color = Color(0.92941177, 0.41568628, 0.58431375, 1)
 metadata/_edit_lock_ = true
 
-[node name="Respawn" type="Node" parent="Player2" unique_id=2038842618]
+[node name="Respawn" type="Node" parent="Player3" unique_id=1773047809]
 script = ExtResource("12_5s2rv")
 
-[node name="Death" type="Node" parent="Player2" unique_id=1319747415]
+[node name="Death" type="Node" parent="Player3" unique_id=1783223792]
 script = ExtResource("13_2xe2j")
 
-[node name="DeathFeedback" type="Node" parent="Player2/Death" unique_id=1808165866]
+[node name="DeathFeedback" type="Node" parent="Player3/Death" unique_id=1784549225]
 script = ExtResource("14_3eegw")
 
-[node name="States" type="Node" parent="Player2" unique_id=431093830]
+[node name="States" type="Node" parent="Player3" unique_id=81974248]
 
-[node name="Color" type="Node" parent="Player2" unique_id=432547822]
+[node name="Color" type="Node" parent="Player3" unique_id=2069975035]
 
-[node name="PlayerColorController" type="Node" parent="Player2/Color" unique_id=561790087 node_paths=PackedStringArray("player_visual")]
+[node name="PlayerColorController" type="Node" parent="Player3/Color" unique_id=248704383 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("15_038ng")
 player_visual = NodePath("../../CharacterRect")
 red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
 
-[node name="PlayerColorEjectionBridge" type="Node" parent="Player2/Color" unique_id=1648084609 node_paths=PackedStringArray("player_collision_shape")]
+[node name="PlayerColorEjectionBridge" type="Node" parent="Player3/Color" unique_id=924424256 node_paths=PackedStringArray("player_collision_shape")]
 script = ExtResource("16_nbgct")
 player_collision_shape = NodePath("../../CollisionShape2D")
-travel_acceleration = 2000.0
-exit_speed = 200.0
-lift_boost_cap = 20.0
+travel_acceleration = 750.0
+max_travel_speed = 1000.0
+exit_speed = 150.0
+pre_ejection_pause_time = 0.05
+lift_boost_cap = 50.0
 ejection_hazard_grace_time = 0.1
 
-[node name="PlayerColorEjectionFX" type="Node" parent="Player2/Color" unique_id=664906679]
+[node name="PlayerColorEjectionFX" type="Node" parent="Player3/Color" unique_id=851728963]
 
-[node name="SFX" type="Node" parent="Player2" unique_id=1879184691 node_paths=PackedStringArray("dash_sfx")]
+[node name="SFX" type="Node" parent="Player3" unique_id=1601326202 node_paths=PackedStringArray("dash_sfx")]
 script = ExtResource("17_m1uef")
 dash_sfx = NodePath("Dash")
 
-[node name="Dash" type="AudioStreamPlayer" parent="Player2/SFX" unique_id=1584615311]
+[node name="Dash" type="AudioStreamPlayer" parent="Player3/SFX" unique_id=1349658479]
 stream = ExtResource("18_1o6gx")
 volume_db = -4.0
 pitch_scale = 1.1
 
-[node name="melee" type="AnimatedSprite2D" parent="Player2" unique_id=2069115461]
-sprite_frames = SubResource("SpriteFrames_h0t15")
+[node name="melee" type="AnimatedSprite2D" parent="Player3" unique_id=904188747]
+sprite_frames = SubResource("SpriteFrames_jwllj")
 animation = &"melee"
 script = ExtResource("23_oufxf")
 metadata/_edit_lock_ = true
 
-[node name="PlayerMelee" type="Node2D" parent="Player2" unique_id=1337107258 node_paths=PackedStringArray("melee_visual")]
+[node name="PlayerMelee" type="Node2D" parent="Player3" unique_id=564283233 node_paths=PackedStringArray("melee_visual")]
 script = ExtResource("24_5vnvr")
 melee_visual = NodePath("../melee")
 metadata/_custom_type_script = "uid://dhaj2ykn3fx0h"
