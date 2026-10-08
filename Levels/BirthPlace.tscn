@@ -33,6 +33,7 @@
 [ext_resource type="Shader" uid="uid://bwj8veoue03i3" path="res://Levels/Border.gdshader" id="31_1fvdo"]
 [ext_resource type="Shader" uid="uid://dm2rh7fp1ytea" path="res://Levels/ColorBlock.gdshader" id="31_rci58"]
 [ext_resource type="Shader" uid="uid://dodwixx1bgfrb" path="res://Levels/DiamondsMoving.gdshader" id="32_l15m5"]
+[ext_resource type="Shader" uid="uid://oqb5nxm3obm6" path="res://Levels/Snow.gdshader" id="34_0fyv5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
@@ -96,7 +97,7 @@ shader_parameter/border_color = Color(1, 1, 1, 1)
 shader = ExtResource("31_rci58")
 shader_parameter/content_size = Vector2(24, 36)
 shader_parameter/outline_size = 1.0
-shader_parameter/outline_color = Color(0, 0, 0, 0.58431375)
+shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
 shader_parameter/corner_radius = 4.0
 shader_parameter/corner_pixel_size = 1.0
 shader_parameter/side_distortion_amount = 1.5
@@ -118,9 +119,26 @@ shader_parameter/bottom_dot_strength = 0.249999994412
 shader_parameter/halftone_curve = 0.90000001341108
 shader_parameter/band_width = 0.1
 shader_parameter/band_softness = 0.3
-shader_parameter/band_dot_color = Color(0.45, 0.02, 0.04, 1)
+shader_parameter/band_dot_color = Color(0.4509804, 0.019607844, 0.039215688, 1)
 shader_parameter/band_color_strength = 0.8
 shader_parameter/band_motion_amount = 0.4
+shader_parameter/diamond_color = Color(1, 0.54901963, 0.54901963, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.45
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.39999999105921
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.90000001341108
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.10999999754128
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
+shader_parameter/inner_border_gap = 2.0
+shader_parameter/inner_border_size = 1.0
+shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/inner_border_corner_radius = 3.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l15m5"]
 shader = ExtResource("32_l15m5")
@@ -128,7 +146,7 @@ shader_parameter/rect_size = Vector2(24, 32)
 shader_parameter/diamond_color = Color(1, 0.55, 0.55, 1)
 shader_parameter/diamond_spacing = 2.0
 shader_parameter/diamond_softness = 0.20000000298023
-shader_parameter/diamond_opacity = 0.749999983236
+shader_parameter/diamond_opacity = 0.4499999899416
 shader_parameter/min_diamond_size = 0.18
 shader_parameter/max_diamond_size = 0.33999999240033
 shader_parameter/diamond_size_speed = 0.3
@@ -152,7 +170,7 @@ shader_parameter/corner_pixel_size = 1.0
 shader = ExtResource("31_rci58")
 shader_parameter/content_size = Vector2(24, 36)
 shader_parameter/outline_size = 1.0
-shader_parameter/outline_color = Color(0, 0, 0, 0.58431375)
+shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
 shader_parameter/corner_radius = 4.0
 shader_parameter/corner_pixel_size = 1.0
 shader_parameter/side_distortion_amount = 1.5
@@ -177,23 +195,39 @@ shader_parameter/band_softness = 0.3
 shader_parameter/band_dot_color = Color(0, 0.22352941, 0.45490196, 1)
 shader_parameter/band_color_strength = 0.8
 shader_parameter/band_motion_amount = 0.4
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvh8h"]
-shader = ExtResource("32_l15m5")
-shader_parameter/rect_size = Vector2(24, 32)
 shader_parameter/diamond_color = Color(0.44705883, 0.972549, 1, 1)
 shader_parameter/diamond_spacing = 2.0
 shader_parameter/diamond_softness = 0.20000000298023
-shader_parameter/diamond_opacity = 0.749999983236
+shader_parameter/diamond_opacity = 0.45
 shader_parameter/min_diamond_size = 0.18
-shader_parameter/max_diamond_size = 0.33999999240033
+shader_parameter/max_diamond_size = 0.39999999105921
 shader_parameter/diamond_size_speed = 0.3
-shader_parameter/stagger_speed = 0.4
+shader_parameter/stagger_speed = 0.90000001341108
 shader_parameter/rise_speed = 4.0
 shader_parameter/life_speed = 0.35
-shader_parameter/spawn_chance = 0.11999999731776
+shader_parameter/spawn_chance = 0.10999999754128
 shader_parameter/fade_amount = 0.17999999597664
 shader_parameter/opacity_randomness = 0.3
+shader_parameter/inner_border_gap = 2.0
+shader_parameter/inner_border_size = 1.0
+shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/inner_border_corner_radius = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvh8h"]
+shader = ExtResource("34_0fyv5")
+shader_parameter/snow_density = 0.75
+shader_parameter/fall_speed = 1.0
+shader_parameter/wind = -1.000000044704
+shader_parameter/horizontal_drift = 0.15
+shader_parameter/tiny_weight = 0.65
+shader_parameter/plus_weight = 0.18
+shader_parameter/small_weight = 0.12
+shader_parameter/large_weight = 0.05
+shader_parameter/size_variation = 0.15
+shader_parameter/speed_variation = 0.15
+shader_parameter/pixel_size = 3.0
+shader_parameter/cell_size = 92.0
+shader_parameter/snow_color = Color(1, 1, 1, 0.5411765)
 
 [node name="BirthPlace" type="Node2D" unique_id=513358353]
 
@@ -501,6 +535,7 @@ offset_right = -32.0
 offset_bottom = 32.0
 
 [node name="ColorRect2" type="ColorRect" parent="RedBlock" unique_id=778946250]
+visible = false
 material = SubResource("ShaderMaterial_l15m5")
 layout_mode = 0
 offset_right = 24.0
@@ -512,20 +547,28 @@ layout_mode = 0
 offset_right = 24.0
 offset_bottom = 32.0
 
-[node name="BlueBlock" type="ColorRect" parent="." unique_id=546494022]
+[node name="RedBlock2" type="ColorRect" parent="." unique_id=1462661143]
 material = SubResource("ShaderMaterial_vchah")
 offset_left = -88.0
 offset_right = -64.0
 offset_bottom = 32.0
 
-[node name="ColorRect2" type="ColorRect" parent="BlueBlock" unique_id=715777150]
-material = SubResource("ShaderMaterial_jvh8h")
+[node name="ColorRect2" type="ColorRect" parent="RedBlock2" unique_id=1046180577]
+visible = false
+material = SubResource("ShaderMaterial_l15m5")
 layout_mode = 0
 offset_right = 24.0
 offset_bottom = 32.0
 
-[node name="ColorRect3" type="ColorRect" parent="BlueBlock" unique_id=143890779]
+[node name="ColorRect3" type="ColorRect" parent="RedBlock2" unique_id=874208319]
 material = SubResource("ShaderMaterial_0fyv5")
 layout_mode = 0
 offset_right = 24.0
 offset_bottom = 32.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1754159509]
+material = SubResource("ShaderMaterial_jvh8h")
+offset_left = -168.0
+offset_top = -184.0
+offset_right = 328.0
+offset_bottom = 88.0

@@ -65,8 +65,7 @@ group_uniforms;
 group_uniforms Organic_Distortion;
 
 
-// Maximum inward movement of
-// LEFT and RIGHT edges.
+// LEFT / RIGHT movement.
 uniform float side_distortion_amount : hint_range(
 	0.0,
 	8.0,
@@ -74,8 +73,7 @@ uniform float side_distortion_amount : hint_range(
 ) = 1.5;
 
 
-// Maximum inward movement of
-// TOP and BOTTOM edges.
+// TOP / BOTTOM movement.
 uniform float vertical_distortion_amount : hint_range(
 	0.0,
 	8.0,
@@ -83,7 +81,6 @@ uniform float vertical_distortion_amount : hint_range(
 ) = 0.8;
 
 
-// Overall animation speed.
 uniform float distortion_speed : hint_range(
 	0.0,
 	5.0,
@@ -91,8 +88,6 @@ uniform float distortion_speed : hint_range(
 ) = 0.65;
 
 
-// Controls how much variation exists
-// across each edge.
 uniform float distortion_frequency : hint_range(
 	0.1,
 	4.0,
@@ -100,10 +95,6 @@ uniform float distortion_frequency : hint_range(
 ) = 1.0;
 
 
-// Keeps a little bit of permanent squeeze.
-//
-// 0 = edge can return completely normal
-// 1 = always fully squeezed
 uniform float minimum_squeeze : hint_range(
 	0.0,
 	1.0,
@@ -111,10 +102,6 @@ uniform float minimum_squeeze : hint_range(
 ) = 0.15;
 
 
-// Protects the corners from moving too much.
-//
-// 0 = edges distort equally everywhere
-// 1 = corners are much more stable
 uniform float corner_stability : hint_range(
 	0.0,
 	1.0,
@@ -122,10 +109,6 @@ uniform float corner_stability : hint_range(
 ) = 0.55;
 
 
-// Quantizes the deformation.
-//
-// 1.0 = whole-pixel movement
-// 0.5 = subtler half-pixel stepping
 uniform float distortion_pixel_step : hint_range(
 	0.25,
 	2.0,
@@ -133,7 +116,6 @@ uniform float distortion_pixel_step : hint_range(
 ) = 0.5;
 
 
-// Changes the animation pattern.
 uniform float distortion_seed : hint_range(
 	0.0,
 	100.0,
@@ -259,6 +241,168 @@ group_uniforms;
 
 
 // ====================================================
+// FLOATING DIAMONDS
+// ====================================================
+
+group_uniforms Floating_Diamonds;
+
+
+uniform vec4 diamond_color : source_color = vec4(
+	1.0,
+	0.55,
+	0.55,
+	1.0
+);
+
+
+uniform float diamond_spacing : hint_range(
+	2.0,
+	32.0,
+	1.0
+) = 8.0;
+
+
+uniform float diamond_softness : hint_range(
+	0.001,
+	0.2,
+	0.005
+) = 0.025;
+
+
+uniform float diamond_opacity : hint_range(
+	0.0,
+	1.0,
+	0.01
+) = 0.45;
+
+
+// --------------------
+// SIZE OSCILLATION
+// --------------------
+
+uniform float min_diamond_size : hint_range(
+	0.02,
+	0.5,
+	0.01
+) = 0.18;
+
+
+uniform float max_diamond_size : hint_range(
+	0.02,
+	0.5,
+	0.01
+) = 0.30;
+
+
+uniform float diamond_size_speed : hint_range(
+	0.0,
+	5.0,
+	0.05
+) = 0.30;
+
+
+// --------------------
+// ROW STAGGER
+// --------------------
+
+uniform float stagger_speed : hint_range(
+	0.0,
+	5.0,
+	0.05
+) = 0.40;
+
+
+// --------------------
+// UPWARD MOTION
+// --------------------
+
+uniform float rise_speed : hint_range(
+	0.0,
+	32.0,
+	0.25
+) = 4.0;
+
+
+// --------------------
+// APPEAR / DISAPPEAR
+// --------------------
+
+uniform float life_speed : hint_range(
+	0.05,
+	3.0,
+	0.05
+) = 0.35;
+
+
+uniform float spawn_chance : hint_range(
+	0.0,
+	1.0,
+	0.01
+) = 0.45;
+
+
+uniform float fade_amount : hint_range(
+	0.01,
+	0.45,
+	0.01
+) = 0.20;
+
+
+uniform float opacity_randomness : hint_range(
+	0.0,
+	1.0,
+	0.01
+) = 0.30;
+
+
+group_uniforms;
+
+
+// ====================================================
+// INNER BORDER
+// ====================================================
+
+group_uniforms Inner_Border;
+
+
+// Gap between the visible outer block edge
+// and the inner border.
+uniform float inner_border_gap : hint_range(
+	0.0,
+	32.0,
+	1.0
+) = 4.0;
+
+
+// Thickness of the inner border.
+uniform float inner_border_size : hint_range(
+	1.0,
+	16.0,
+	1.0
+) = 1.0;
+
+
+uniform vec4 inner_border_color : source_color = vec4(
+	1.0,
+	0.55,
+	0.55,
+	1.0
+);
+
+
+// Lets the inner border have its own
+// corner rounding.
+uniform float inner_border_corner_radius : hint_range(
+	0.0,
+	16.0,
+	1.0
+) = 3.0;
+
+
+group_uniforms;
+
+
+// ====================================================
 // HELPERS
 // ====================================================
 
@@ -294,10 +438,10 @@ float rounded_rect_distance(
 }
 
 
-// Mix several waves together.
-//
-// This gives us smooth unpredictable-looking
-// motion without actual random flickering.
+// ----------------------------------------------------
+// ORGANIC WAVE
+// ----------------------------------------------------
+
 float organic_wave(
 	float coordinate,
 	float time_value,
@@ -340,6 +484,10 @@ float organic_wave(
 }
 
 
+// ----------------------------------------------------
+// PIXEL QUANTIZATION
+// ----------------------------------------------------
+
 float quantize_value(
 	float value,
 	float step_size
@@ -350,6 +498,28 @@ float quantize_value(
 			+ 0.5
 		)
 		* step_size
+	);
+}
+
+
+// ----------------------------------------------------
+// RANDOM
+// ----------------------------------------------------
+
+float random_2d(
+	vec2 position
+) {
+	return fract(
+		sin(
+			dot(
+				position,
+				vec2(
+					127.1,
+					311.7
+				)
+			)
+		)
+		* 43758.5453
 	);
 }
 
@@ -445,7 +615,7 @@ void fragment() {
 
 
 	// ==================================================
-	// ORGANIC EDGE MOTION
+	// ORGANIC DISTORTION
 	// ==================================================
 
 	float distortion_time = (
@@ -453,10 +623,6 @@ void fragment() {
 		* distortion_speed
 	);
 
-
-	// ------------------------------------------------
-	// LEFT
-	// ------------------------------------------------
 
 	float left_wave = organic_wave(
 		normalized_y
@@ -467,10 +633,6 @@ void fragment() {
 	);
 
 
-	// ------------------------------------------------
-	// RIGHT
-	// ------------------------------------------------
-
 	float right_wave = organic_wave(
 		normalized_y
 		* distortion_frequency,
@@ -480,10 +642,6 @@ void fragment() {
 	);
 
 
-	// ------------------------------------------------
-	// TOP
-	// ------------------------------------------------
-
 	float top_wave = organic_wave(
 		normalized_x
 		* distortion_frequency,
@@ -492,10 +650,6 @@ void fragment() {
 		+ 6.43
 	);
 
-
-	// ------------------------------------------------
-	// BOTTOM
-	// ------------------------------------------------
 
 	float bottom_wave = organic_wave(
 		normalized_x
@@ -619,7 +773,7 @@ void fragment() {
 
 
 	// ==================================================
-	// DISTORTED SILHOUETTE POSITION
+	// DISTORTED POSITION
 	// ==================================================
 
 	vec2 distorted_position = (
@@ -652,7 +806,7 @@ void fragment() {
 
 
 	// ==================================================
-	// ORIGINAL BLOCK MASK
+	// CONTENT MASK
 	// ==================================================
 
 	float content_radius = min(
@@ -775,7 +929,7 @@ void fragment() {
 
 
 	// ==================================================
-	// PERMANENT BOTTOM BAND
+	// STATIC BOTTOM BAND
 	// ==================================================
 
 	float distance_from_bottom = (
@@ -796,7 +950,7 @@ void fragment() {
 
 
 	// ==================================================
-	// KEEP DOTS CIRCULAR
+	// HALFTONE UV
 	// ==================================================
 
 	vec2 uv_derivative = fwidth(
@@ -822,7 +976,7 @@ void fragment() {
 
 
 	// ==================================================
-	// DOT GRID
+	// HALFTONE GRID
 	// ==================================================
 
 	vec2 tiled_uv = (
@@ -830,10 +984,6 @@ void fragment() {
 		* dot_density
 	);
 
-
-	// ==================================================
-	// STATIC BAND DOT OFFSET
-	// ==================================================
 
 	float motion_mask = sin(
 		band_mask
@@ -847,10 +997,6 @@ void fragment() {
 	);
 
 
-	// ==================================================
-	// DOT CELL
-	// ==================================================
-
 	vec2 cell_uv = fract(
 		tiled_uv
 	);
@@ -863,7 +1009,7 @@ void fragment() {
 
 
 	// ==================================================
-	// DOT SIZE
+	// HALFTONE SIZE
 	// ==================================================
 
 	float dot_radius = mix(
@@ -872,10 +1018,6 @@ void fragment() {
 		halftone_gradient
 	);
 
-
-	// ==================================================
-	// DOT MASK
-	// ==================================================
 
 	float dot_edge_softness = max(
 		fwidth(
@@ -896,10 +1038,6 @@ void fragment() {
 		)
 	);
 
-
-	// ==================================================
-	// DOT STRENGTH
-	// ==================================================
 
 	float dot_strength = mix(
 		top_dot_strength,
@@ -926,7 +1064,7 @@ void fragment() {
 
 
 	// ==================================================
-	// HALFTONE RESULT
+	// BASE + HALFTONE RESULT
 	// ==================================================
 
 	vec3 content_rgb = mix(
@@ -937,7 +1075,366 @@ void fragment() {
 
 
 	// ==================================================
-	// COMBINE CONTENT + OUTLINE
+	// FLOATING DIAMONDS
+	// ==================================================
+
+	// ------------------------------------------------
+	// STAGGER OSCILLATION
+	// ------------------------------------------------
+
+	float stagger_phase = (
+		sin(
+			TIME
+			* stagger_speed
+		)
+		* 0.5
+		+ 0.5
+	);
+
+
+	float current_row_stagger = mix(
+		0.0,
+		0.5,
+		stagger_phase
+	);
+
+
+	// ------------------------------------------------
+	// SIZE OSCILLATION
+	// ------------------------------------------------
+
+	float size_phase = (
+		sin(
+			TIME
+			* diamond_size_speed
+		)
+		* 0.5
+		+ 0.5
+	);
+
+
+	float current_diamond_size = mix(
+		min_diamond_size,
+		max_diamond_size,
+		size_phase
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND PIXEL POSITION
+	// ------------------------------------------------
+
+	vec2 diamond_pixel_position = (
+		content_pixel_position
+	);
+
+
+	diamond_pixel_position.y += (
+		TIME
+		* rise_speed
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND GRID
+	// ------------------------------------------------
+
+	vec2 diamond_grid_position = (
+		diamond_pixel_position
+		/ diamond_spacing
+	);
+
+
+	float diamond_row_id = floor(
+		diamond_grid_position.y
+	);
+
+
+	diamond_grid_position.x += (
+		mod(
+			diamond_row_id,
+			2.0
+		)
+		* current_row_stagger
+	);
+
+
+	vec2 diamond_cell_id = floor(
+		diamond_grid_position
+	);
+
+
+	vec2 diamond_cell_position = (
+		fract(
+			diamond_grid_position
+		)
+		- vec2(0.5)
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND SHAPE
+	// ------------------------------------------------
+
+	float diamond_distance = (
+		abs(
+			diamond_cell_position.x
+		)
+		+ abs(
+			diamond_cell_position.y
+		)
+	);
+
+
+	float diamond_mask = (
+		1.0
+		- smoothstep(
+			current_diamond_size,
+			current_diamond_size
+			+ diamond_softness,
+			diamond_distance
+		)
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND RANDOM VALUE
+	// ------------------------------------------------
+
+	float diamond_random_phase = random_2d(
+		diamond_cell_id
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND LIFE
+	// ------------------------------------------------
+
+	float diamond_life_time = (
+		TIME
+		* life_speed
+		+ diamond_random_phase
+	);
+
+
+	float diamond_life_progress = fract(
+		diamond_life_time
+	);
+
+
+	float diamond_life_cycle = floor(
+		diamond_life_time
+	);
+
+
+	float diamond_cycle_random = random_2d(
+		diamond_cell_id
+		+ vec2(
+			diamond_life_cycle
+			* 17.31,
+			diamond_life_cycle
+			* 9.17
+		)
+	);
+
+
+	float diamond_active = step(
+		1.0
+		- spawn_chance,
+		diamond_cycle_random
+	);
+
+
+	// ------------------------------------------------
+	// DIAMOND FADE
+	// ------------------------------------------------
+
+	float diamond_fade_in = smoothstep(
+		0.0,
+		fade_amount,
+		diamond_life_progress
+	);
+
+
+	float diamond_fade_out = (
+		1.0
+		- smoothstep(
+			1.0
+			- fade_amount,
+			1.0,
+			diamond_life_progress
+		)
+	);
+
+
+	float diamond_life_visibility = (
+		diamond_fade_in
+		* diamond_fade_out
+		* diamond_active
+	);
+
+
+	// ------------------------------------------------
+	// RANDOM DIAMOND BRIGHTNESS
+	// ------------------------------------------------
+
+	float diamond_random_opacity = mix(
+		1.0,
+		diamond_random_phase,
+		opacity_randomness
+	);
+
+
+	// ------------------------------------------------
+	// FINAL DIAMOND OPACITY
+	// ------------------------------------------------
+
+	float diamond_alpha = (
+		diamond_mask
+		* diamond_life_visibility
+		* diamond_opacity
+		* diamond_random_opacity
+		* diamond_color.a
+	);
+
+
+	// ------------------------------------------------
+	// APPLY DIAMONDS
+	// ------------------------------------------------
+
+	content_rgb = mix(
+		content_rgb,
+		diamond_color.rgb,
+		diamond_alpha
+	);
+
+
+	// ==================================================
+	// INNER BORDER
+	// ==================================================
+
+	// ------------------------------------------------
+	// OUTSIDE OF INNER BORDER
+	// ------------------------------------------------
+
+	vec2 inner_border_outer_half = max(
+		content_half_size
+		- vec2(
+			inner_border_gap
+		),
+		vec2(0.001)
+	);
+
+
+	float inner_border_outer_radius = min(
+		inner_border_corner_radius,
+		min(
+			inner_border_outer_half.x,
+			inner_border_outer_half.y
+		)
+	);
+
+
+	float inner_border_outer_distance = rounded_rect_distance(
+		distorted_position,
+		inner_border_outer_half,
+		inner_border_outer_radius
+	);
+
+
+	float inner_border_outer_mask = (
+		1.0
+		- step(
+			0.0,
+			inner_border_outer_distance
+		)
+	);
+
+
+	// ------------------------------------------------
+	// INSIDE OF INNER BORDER
+	// ------------------------------------------------
+
+	float inner_border_total_gap = (
+		inner_border_gap
+		+ inner_border_size
+	);
+
+
+	vec2 inner_border_inner_half = max(
+		content_half_size
+		- vec2(
+			inner_border_total_gap
+		),
+		vec2(0.001)
+	);
+
+
+	float inner_border_inner_radius = max(
+		inner_border_outer_radius
+		- inner_border_size,
+		0.0
+	);
+
+
+	inner_border_inner_radius = min(
+		inner_border_inner_radius,
+		min(
+			inner_border_inner_half.x,
+			inner_border_inner_half.y
+		)
+	);
+
+
+	float inner_border_inner_distance = rounded_rect_distance(
+		distorted_position,
+		inner_border_inner_half,
+		inner_border_inner_radius
+	);
+
+
+	float inner_border_inner_mask = (
+		1.0
+		- step(
+			0.0,
+			inner_border_inner_distance
+		)
+	);
+
+
+	// ------------------------------------------------
+	// BORDER RING
+	// ------------------------------------------------
+
+	float inner_border_mask = (
+		inner_border_outer_mask
+		* (
+			1.0
+			- inner_border_inner_mask
+		)
+	);
+
+
+	// Keep it inside the actual block.
+	inner_border_mask *= (
+		content_mask
+	);
+
+
+	// ------------------------------------------------
+	// APPLY INNER BORDER OVER EVERYTHING
+	// ------------------------------------------------
+
+	content_rgb = mix(
+		content_rgb,
+		inner_border_color.rgb,
+		inner_border_mask
+		* inner_border_color.a
+	);
+
+
+	// ==================================================
+	// CONTENT + EXTERIOR OUTLINE
 	// ==================================================
 
 	vec3 final_rgb = (
