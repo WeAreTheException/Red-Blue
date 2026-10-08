@@ -95,30 +95,29 @@ shader_parameter/border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rci58"]
 shader = ExtResource("31_rci58")
-shader_parameter/content_size = Vector2(24, 36)
 shader_parameter/outline_size = 1.0
 shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
 shader_parameter/corner_radius = 4.0
 shader_parameter/corner_pixel_size = 1.0
-shader_parameter/side_distortion_amount = 1.5
+shader_parameter/side_distortion_amount = 0.0
 shader_parameter/vertical_distortion_amount = 0.8
 shader_parameter/distortion_speed = 0.65
 shader_parameter/distortion_frequency = 1.0
 shader_parameter/minimum_squeeze = 0.15
 shader_parameter/corner_stability = 0.55
 shader_parameter/distortion_pixel_step = 0.5
-shader_parameter/distortion_seed = 1.0
+shader_parameter/distortion_seed = 3.0000000447036
 shader_parameter/top_color = Color(0.99996454, 0.47343045, 0.4453941, 1)
 shader_parameter/bottom_color = Color(0.7254902, 0, 0.24313726, 1)
 shader_parameter/dot_color = Color(1, 1, 1, 1)
-shader_parameter/dot_density = 24.0
+shader_parameter/dot_spacing_px = 2.0
 shader_parameter/top_dot_radius = 0.02999999932944
 shader_parameter/bottom_dot_radius = 0.1999999955296
 shader_parameter/top_dot_strength = 0.499999988824
 shader_parameter/bottom_dot_strength = 0.249999994412
 shader_parameter/halftone_curve = 0.90000001341108
-shader_parameter/band_width = 0.1
-shader_parameter/band_softness = 0.3
+shader_parameter/band_height_px = 3.0
+shader_parameter/band_softness_px = 6.0
 shader_parameter/band_dot_color = Color(0.4509804, 0.019607844, 0.039215688, 1)
 shader_parameter/band_color_strength = 0.8
 shader_parameter/band_motion_amount = 0.4
@@ -168,7 +167,6 @@ shader_parameter/corner_pixel_size = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vchah"]
 shader = ExtResource("31_rci58")
-shader_parameter/content_size = Vector2(24, 36)
 shader_parameter/outline_size = 1.0
 shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
 shader_parameter/corner_radius = 4.0
@@ -184,14 +182,14 @@ shader_parameter/distortion_seed = 1.0
 shader_parameter/top_color = Color(0.44705883, 0.972549, 1, 1)
 shader_parameter/bottom_color = Color(0, 0.59607846, 0.7254902, 1)
 shader_parameter/dot_color = Color(1, 1, 1, 1)
-shader_parameter/dot_density = 24.0
+shader_parameter/dot_spacing_px = 2.0
 shader_parameter/top_dot_radius = 0.02999999932944
 shader_parameter/bottom_dot_radius = 0.1999999955296
 shader_parameter/top_dot_strength = 0.499999988824
 shader_parameter/bottom_dot_strength = 0.249999994412
 shader_parameter/halftone_curve = 0.90000001341108
-shader_parameter/band_width = 0.1
-shader_parameter/band_softness = 0.3
+shader_parameter/band_height_px = 3.0
+shader_parameter/band_softness_px = 6.0
 shader_parameter/band_dot_color = Color(0, 0.22352941, 0.45490196, 1)
 shader_parameter/band_color_strength = 0.8
 shader_parameter/band_motion_amount = 0.4
@@ -542,6 +540,7 @@ offset_right = 24.0
 offset_bottom = 32.0
 
 [node name="ColorRect3" type="ColorRect" parent="RedBlock" unique_id=896222442]
+visible = false
 material = SubResource("ShaderMaterial_0fyv5")
 layout_mode = 0
 offset_right = 24.0
@@ -561,12 +560,14 @@ offset_right = 24.0
 offset_bottom = 32.0
 
 [node name="ColorRect3" type="ColorRect" parent="RedBlock2" unique_id=874208319]
+visible = false
 material = SubResource("ShaderMaterial_0fyv5")
 layout_mode = 0
 offset_right = 24.0
 offset_bottom = 32.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1754159509]
+visible = false
 material = SubResource("ShaderMaterial_jvh8h")
 offset_left = -168.0
 offset_top = -184.0
