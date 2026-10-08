@@ -7,14 +7,10 @@ shader_type canvas_item;
 
 group_uniforms Block_Size;
 
-
-// Size of the actual gameplay block.
-// Does NOT include exterior outline.
 uniform vec2 content_size = vec2(
 	32.0,
 	24.0
 );
-
 
 group_uniforms;
 
@@ -25,13 +21,11 @@ group_uniforms;
 
 group_uniforms Exterior_Outline;
 
-
 uniform float outline_size : hint_range(
 	0.0,
 	12.0,
 	1.0
 ) = 2.0;
-
 
 uniform vec4 outline_color : source_color = vec4(
 	0.08,
@@ -39,7 +33,6 @@ uniform vec4 outline_color : source_color = vec4(
 	0.02,
 	1.0
 );
-
 
 group_uniforms;
 
@@ -50,13 +43,11 @@ group_uniforms;
 
 group_uniforms Pixel_Corners;
 
-
 uniform float corner_radius : hint_range(
 	0.0,
 	16.0,
 	1.0
 ) = 3.0;
-
 
 uniform float corner_pixel_size : hint_range(
 	1.0,
@@ -64,6 +55,90 @@ uniform float corner_pixel_size : hint_range(
 	1.0
 ) = 1.0;
 
+group_uniforms;
+
+
+// ====================================================
+// ORGANIC DISTORTION
+// ====================================================
+
+group_uniforms Organic_Distortion;
+
+
+// Maximum inward movement of
+// LEFT and RIGHT edges.
+uniform float side_distortion_amount : hint_range(
+	0.0,
+	8.0,
+	0.1
+) = 1.5;
+
+
+// Maximum inward movement of
+// TOP and BOTTOM edges.
+uniform float vertical_distortion_amount : hint_range(
+	0.0,
+	8.0,
+	0.1
+) = 0.8;
+
+
+// Overall animation speed.
+uniform float distortion_speed : hint_range(
+	0.0,
+	5.0,
+	0.05
+) = 0.65;
+
+
+// Controls how much variation exists
+// across each edge.
+uniform float distortion_frequency : hint_range(
+	0.1,
+	4.0,
+	0.05
+) = 1.0;
+
+
+// Keeps a little bit of permanent squeeze.
+//
+// 0 = edge can return completely normal
+// 1 = always fully squeezed
+uniform float minimum_squeeze : hint_range(
+	0.0,
+	1.0,
+	0.01
+) = 0.15;
+
+
+// Protects the corners from moving too much.
+//
+// 0 = edges distort equally everywhere
+// 1 = corners are much more stable
+uniform float corner_stability : hint_range(
+	0.0,
+	1.0,
+	0.01
+) = 0.55;
+
+
+// Quantizes the deformation.
+//
+// 1.0 = whole-pixel movement
+// 0.5 = subtler half-pixel stepping
+uniform float distortion_pixel_step : hint_range(
+	0.25,
+	2.0,
+	0.25
+) = 0.5;
+
+
+// Changes the animation pattern.
+uniform float distortion_seed : hint_range(
+	0.0,
+	100.0,
+	0.1
+) = 1.0;
 
 group_uniforms;
 
@@ -74,7 +149,6 @@ group_uniforms;
 
 group_uniforms Base_Gradient;
 
-
 uniform vec4 top_color : source_color = vec4(
 	1.0,
 	0.30,
@@ -82,14 +156,12 @@ uniform vec4 top_color : source_color = vec4(
 	1.0
 );
 
-
 uniform vec4 bottom_color : source_color = vec4(
 	0.65,
 	0.05,
 	0.05,
 	1.0
 );
-
 
 group_uniforms;
 
@@ -100,7 +172,6 @@ group_uniforms;
 
 group_uniforms Halftone;
 
-
 uniform vec4 dot_color : source_color = vec4(
 	0.35,
 	0.02,
@@ -108,13 +179,11 @@ uniform vec4 dot_color : source_color = vec4(
 	1.0
 );
 
-
 uniform float dot_density : hint_range(
 	1.0,
 	50.0,
 	1.0
 ) = 8.0;
-
 
 uniform float top_dot_radius : hint_range(
 	0.0,
@@ -122,13 +191,11 @@ uniform float top_dot_radius : hint_range(
 	0.01
 ) = 0.04;
 
-
 uniform float bottom_dot_radius : hint_range(
 	0.0,
 	0.49,
 	0.01
 ) = 0.30;
-
 
 uniform float top_dot_strength : hint_range(
 	0.0,
@@ -136,20 +203,17 @@ uniform float top_dot_strength : hint_range(
 	0.01
 ) = 0.0;
 
-
 uniform float bottom_dot_strength : hint_range(
 	0.0,
 	1.0,
 	0.01
 ) = 0.45;
 
-
 uniform float halftone_curve : hint_range(
 	0.1,
 	4.0,
 	0.1
 ) = 1.0;
-
 
 group_uniforms;
 
@@ -160,25 +224,18 @@ group_uniforms;
 
 group_uniforms Bottom_Band;
 
-
-// How far upward the band reaches.
 uniform float band_width : hint_range(
 	0.01,
 	0.5,
 	0.01
 ) = 0.10;
 
-
-// How gradually it blends back into
-// the normal halftone.
 uniform float band_softness : hint_range(
 	0.001,
 	0.5,
 	0.01
 ) = 0.30;
 
-
-// Dot color inside the bottom band.
 uniform vec4 band_dot_color : source_color = vec4(
 	0.45,
 	0.02,
@@ -186,33 +243,23 @@ uniform vec4 band_dot_color : source_color = vec4(
 	1.0
 );
 
-
-// How strongly the bottom-band color
-// replaces the normal dot color.
 uniform float band_color_strength : hint_range(
 	0.0,
 	1.0,
 	0.01
 ) = 0.80;
 
-
-// Keeps the little upward displacement
-// that you liked from the old wave.
-//
-// This is STATIC now.
-// Nothing actually travels.
 uniform float band_motion_amount : hint_range(
 	0.0,
 	1.0,
 	0.01
 ) = 0.40;
 
-
 group_uniforms;
 
 
 // ====================================================
-// ROUNDED RECT DISTANCE
+// HELPERS
 // ====================================================
 
 float rounded_rect_distance(
@@ -243,6 +290,66 @@ float rounded_rect_distance(
 			0.0
 		)
 		- radius
+	);
+}
+
+
+// Mix several waves together.
+//
+// This gives us smooth unpredictable-looking
+// motion without actual random flickering.
+float organic_wave(
+	float coordinate,
+	float time_value,
+	float phase
+) {
+	float wave_a = sin(
+		coordinate * 3.1
+		+ time_value * 0.93
+		+ phase
+	);
+
+	float wave_b = sin(
+		coordinate * 6.7
+		- time_value * 0.57
+		+ phase * 1.73
+	);
+
+	float wave_c = sin(
+		coordinate * 1.9
+		+ time_value * 0.37
+		+ phase * 2.41
+	);
+
+	float result = (
+		wave_a * 0.50
+		+ wave_b * 0.30
+		+ wave_c * 0.20
+	);
+
+	result = (
+		result * 0.5
+		+ 0.5
+	);
+
+	return clamp(
+		result,
+		0.0,
+		1.0
+	);
+}
+
+
+float quantize_value(
+	float value,
+	float step_size
+) {
+	return (
+		floor(
+			value / step_size
+			+ 0.5
+		)
+		* step_size
 	);
 }
 
@@ -302,7 +409,7 @@ void fragment() {
 
 
 	// ==================================================
-	// ORIGINAL BLOCK MASK
+	// ORIGINAL BLOCK SIZE
 	// ==================================================
 
 	vec2 content_half_size = (
@@ -310,6 +417,243 @@ void fragment() {
 		* 0.5
 	);
 
+
+	// ==================================================
+	// NORMALIZED POSITION
+	// ==================================================
+
+	float normalized_x = clamp(
+		snapped_position.x
+		/ max(
+			content_half_size.x,
+			0.001
+		),
+		-1.0,
+		1.0
+	);
+
+
+	float normalized_y = clamp(
+		snapped_position.y
+		/ max(
+			content_half_size.y,
+			0.001
+		),
+		-1.0,
+		1.0
+	);
+
+
+	// ==================================================
+	// ORGANIC EDGE MOTION
+	// ==================================================
+
+	float distortion_time = (
+		TIME
+		* distortion_speed
+	);
+
+
+	// ------------------------------------------------
+	// LEFT
+	// ------------------------------------------------
+
+	float left_wave = organic_wave(
+		normalized_y
+		* distortion_frequency,
+		distortion_time,
+		distortion_seed
+		+ 0.73
+	);
+
+
+	// ------------------------------------------------
+	// RIGHT
+	// ------------------------------------------------
+
+	float right_wave = organic_wave(
+		normalized_y
+		* distortion_frequency,
+		distortion_time,
+		distortion_seed
+		+ 3.17
+	);
+
+
+	// ------------------------------------------------
+	// TOP
+	// ------------------------------------------------
+
+	float top_wave = organic_wave(
+		normalized_x
+		* distortion_frequency,
+		distortion_time,
+		distortion_seed
+		+ 6.43
+	);
+
+
+	// ------------------------------------------------
+	// BOTTOM
+	// ------------------------------------------------
+
+	float bottom_wave = organic_wave(
+		normalized_x
+		* distortion_frequency,
+		distortion_time,
+		distortion_seed
+		+ 9.81
+	);
+
+
+	// ==================================================
+	// CORNER STABILITY
+	// ==================================================
+
+	float side_center_weight = (
+		1.0
+		- pow(
+			abs(normalized_y),
+			2.0
+		)
+	);
+
+
+	float vertical_center_weight = (
+		1.0
+		- pow(
+			abs(normalized_x),
+			2.0
+		)
+	);
+
+
+	float side_weight = mix(
+		1.0,
+		side_center_weight,
+		corner_stability
+	);
+
+
+	float vertical_weight = mix(
+		1.0,
+		vertical_center_weight,
+		corner_stability
+	);
+
+
+	// ==================================================
+	// EDGE INSETS
+	// ==================================================
+
+	float left_inset = (
+		side_distortion_amount
+		* mix(
+			minimum_squeeze,
+			1.0,
+			left_wave
+		)
+		* side_weight
+	);
+
+
+	float right_inset = (
+		side_distortion_amount
+		* mix(
+			minimum_squeeze,
+			1.0,
+			right_wave
+		)
+		* side_weight
+	);
+
+
+	float top_inset = (
+		vertical_distortion_amount
+		* mix(
+			minimum_squeeze,
+			1.0,
+			top_wave
+		)
+		* vertical_weight
+	);
+
+
+	float bottom_inset = (
+		vertical_distortion_amount
+		* mix(
+			minimum_squeeze,
+			1.0,
+			bottom_wave
+		)
+		* vertical_weight
+	);
+
+
+	// ==================================================
+	// PIXELATE DISTORTION
+	// ==================================================
+
+	left_inset = quantize_value(
+		left_inset,
+		distortion_pixel_step
+	);
+
+
+	right_inset = quantize_value(
+		right_inset,
+		distortion_pixel_step
+	);
+
+
+	top_inset = quantize_value(
+		top_inset,
+		distortion_pixel_step
+	);
+
+
+	bottom_inset = quantize_value(
+		bottom_inset,
+		distortion_pixel_step
+	);
+
+
+	// ==================================================
+	// DISTORTED SILHOUETTE POSITION
+	// ==================================================
+
+	vec2 distorted_position = (
+		snapped_position
+	);
+
+
+	if (distorted_position.x < 0.0) {
+		distorted_position.x -= (
+			left_inset
+		);
+	}
+	else if (distorted_position.x > 0.0) {
+		distorted_position.x += (
+			right_inset
+		);
+	}
+
+
+	if (distorted_position.y < 0.0) {
+		distorted_position.y -= (
+			top_inset
+		);
+	}
+	else if (distorted_position.y > 0.0) {
+		distorted_position.y += (
+			bottom_inset
+		);
+	}
+
+
+	// ==================================================
+	// ORIGINAL BLOCK MASK
+	// ==================================================
 
 	float content_radius = min(
 		corner_radius,
@@ -321,7 +665,7 @@ void fragment() {
 
 
 	float content_distance = rounded_rect_distance(
-		snapped_position,
+		distorted_position,
 		content_half_size,
 		content_radius
 	);
@@ -362,7 +706,7 @@ void fragment() {
 
 
 	float outer_distance = rounded_rect_distance(
-		snapped_position,
+		distorted_position,
 		outer_half_size,
 		outer_radius
 	);
@@ -434,7 +778,6 @@ void fragment() {
 	// PERMANENT BOTTOM BAND
 	// ==================================================
 
-	// Bottom of the block is UV y = 1.
 	float distance_from_bottom = (
 		1.0
 		- uv.y
