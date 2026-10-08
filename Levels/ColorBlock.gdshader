@@ -2,15 +2,17 @@ shader_type canvas_item;
 
 
 // ====================================================
-// READ ACTUAL COLORRECT SIZE
+// BLOCK SIZE
 // ====================================================
 
-varying vec2 local_position;
+group_uniforms Block_Size;
 
+uniform vec2 content_size = vec2(
+	32.0,
+	24.0
+);
 
-void vertex() {
-	local_position = VERTEX;
-}
+group_uniforms;
 
 
 // ====================================================
@@ -19,13 +21,11 @@ void vertex() {
 
 group_uniforms Exterior_Outline;
 
-
 uniform float outline_size : hint_range(
 	0.0,
 	12.0,
 	1.0
-) = 1.0;
-
+) = 2.0;
 
 uniform vec4 outline_color : source_color = vec4(
 	0.08,
@@ -33,7 +33,6 @@ uniform vec4 outline_color : source_color = vec4(
 	0.02,
 	1.0
 );
-
 
 group_uniforms;
 
@@ -44,20 +43,17 @@ group_uniforms;
 
 group_uniforms Pixel_Corners;
 
-
 uniform float corner_radius : hint_range(
 	0.0,
 	16.0,
 	1.0
-) = 4.0;
-
+) = 3.0;
 
 uniform float corner_pixel_size : hint_range(
 	1.0,
 	4.0,
 	1.0
 ) = 1.0;
-
 
 group_uniforms;
 
@@ -69,6 +65,7 @@ group_uniforms;
 group_uniforms Organic_Distortion;
 
 
+// LEFT / RIGHT movement.
 uniform float side_distortion_amount : hint_range(
 	0.0,
 	8.0,
@@ -76,6 +73,7 @@ uniform float side_distortion_amount : hint_range(
 ) = 1.5;
 
 
+// TOP / BOTTOM movement.
 uniform float vertical_distortion_amount : hint_range(
 	0.0,
 	8.0,
@@ -124,7 +122,6 @@ uniform float distortion_seed : hint_range(
 	0.1
 ) = 1.0;
 
-
 group_uniforms;
 
 
@@ -134,7 +131,6 @@ group_uniforms;
 
 group_uniforms Base_Gradient;
 
-
 uniform vec4 top_color : source_color = vec4(
 	1.0,
 	0.30,
@@ -142,14 +138,12 @@ uniform vec4 top_color : source_color = vec4(
 	1.0
 );
 
-
 uniform vec4 bottom_color : source_color = vec4(
 	0.65,
 	0.05,
 	0.05,
 	1.0
 );
-
 
 group_uniforms;
 
@@ -160,7 +154,6 @@ group_uniforms;
 
 group_uniforms Halftone;
 
-
 uniform vec4 dot_color : source_color = vec4(
 	0.35,
 	0.02,
@@ -168,49 +161,41 @@ uniform vec4 dot_color : source_color = vec4(
 	1.0
 );
 
-
-// ACTUAL PIXELS between dots.
-uniform float dot_spacing_px : hint_range(
+uniform float dot_density : hint_range(
 	1.0,
-	16.0,
-	0.25
-) = 2.0;
-
+	50.0,
+	1.0
+) = 8.0;
 
 uniform float top_dot_radius : hint_range(
 	0.0,
 	0.49,
 	0.01
-) = 0.03;
-
+) = 0.04;
 
 uniform float bottom_dot_radius : hint_range(
 	0.0,
 	0.49,
 	0.01
-) = 0.20;
-
+) = 0.30;
 
 uniform float top_dot_strength : hint_range(
 	0.0,
 	1.0,
 	0.01
-) = 0.50;
-
+) = 0.0;
 
 uniform float bottom_dot_strength : hint_range(
 	0.0,
 	1.0,
 	0.01
-) = 0.25;
-
+) = 0.45;
 
 uniform float halftone_curve : hint_range(
 	0.1,
 	4.0,
 	0.1
-) = 0.9;
-
+) = 1.0;
 
 group_uniforms;
 
@@ -221,22 +206,17 @@ group_uniforms;
 
 group_uniforms Bottom_Band;
 
+uniform float band_width : hint_range(
+	0.01,
+	0.5,
+	0.01
+) = 0.10;
 
-// Actual pixels.
-uniform float band_height_px : hint_range(
-	0.0,
-	32.0,
-	0.5
-) = 3.0;
-
-
-// Actual pixels.
-uniform float band_softness_px : hint_range(
-	0.0,
-	32.0,
-	0.5
-) = 6.0;
-
+uniform float band_softness : hint_range(
+	0.001,
+	0.5,
+	0.01
+) = 0.30;
 
 uniform vec4 band_dot_color : source_color = vec4(
 	0.45,
@@ -245,20 +225,17 @@ uniform vec4 band_dot_color : source_color = vec4(
 	1.0
 );
 
-
 uniform float band_color_strength : hint_range(
 	0.0,
 	1.0,
 	0.01
 ) = 0.80;
 
-
 uniform float band_motion_amount : hint_range(
 	0.0,
 	1.0,
 	0.01
 ) = 0.40;
-
 
 group_uniforms;
 
@@ -278,7 +255,6 @@ uniform vec4 diamond_color : source_color = vec4(
 );
 
 
-// ACTUAL PIXELS between diamonds.
 uniform float diamond_spacing : hint_range(
 	2.0,
 	32.0,
@@ -300,9 +276,9 @@ uniform float diamond_opacity : hint_range(
 ) = 0.45;
 
 
-// ----------------------------------------------------
-// DIAMOND SIZE
-// ----------------------------------------------------
+// --------------------
+// SIZE OSCILLATION
+// --------------------
 
 uniform float min_diamond_size : hint_range(
 	0.02,
@@ -325,9 +301,9 @@ uniform float diamond_size_speed : hint_range(
 ) = 0.30;
 
 
-// ----------------------------------------------------
+// --------------------
 // ROW STAGGER
-// ----------------------------------------------------
+// --------------------
 
 uniform float stagger_speed : hint_range(
 	0.0,
@@ -336,11 +312,10 @@ uniform float stagger_speed : hint_range(
 ) = 0.40;
 
 
-// ----------------------------------------------------
+// --------------------
 // UPWARD MOTION
-// ----------------------------------------------------
+// --------------------
 
-// ACTUAL pixels per second.
 uniform float rise_speed : hint_range(
 	0.0,
 	32.0,
@@ -348,9 +323,9 @@ uniform float rise_speed : hint_range(
 ) = 4.0;
 
 
-// ----------------------------------------------------
+// --------------------
 // APPEAR / DISAPPEAR
-// ----------------------------------------------------
+// --------------------
 
 uniform float life_speed : hint_range(
 	0.05,
@@ -390,7 +365,8 @@ group_uniforms;
 group_uniforms Inner_Border;
 
 
-// ACTUAL pixels.
+// Gap between the visible outer block edge
+// and the inner border.
 uniform float inner_border_gap : hint_range(
 	0.0,
 	32.0,
@@ -398,7 +374,7 @@ uniform float inner_border_gap : hint_range(
 ) = 4.0;
 
 
-// ACTUAL pixels.
+// Thickness of the inner border.
 uniform float inner_border_size : hint_range(
 	1.0,
 	16.0,
@@ -414,6 +390,8 @@ uniform vec4 inner_border_color : source_color = vec4(
 );
 
 
+// Lets the inner border have its own
+// corner rounding.
 uniform float inner_border_corner_radius : hint_range(
 	0.0,
 	16.0,
@@ -460,9 +438,9 @@ float rounded_rect_distance(
 }
 
 
-// ====================================================
+// ----------------------------------------------------
 // ORGANIC WAVE
-// ====================================================
+// ----------------------------------------------------
 
 float organic_wave(
 	float coordinate,
@@ -506,9 +484,9 @@ float organic_wave(
 }
 
 
-// ====================================================
+// ----------------------------------------------------
 // PIXEL QUANTIZATION
-// ====================================================
+// ----------------------------------------------------
 
 float quantize_value(
 	float value,
@@ -524,9 +502,9 @@ float quantize_value(
 }
 
 
-// ====================================================
+// ----------------------------------------------------
 // RANDOM
-// ====================================================
+// ----------------------------------------------------
 
 float random_2d(
 	vec2 position
@@ -553,104 +531,32 @@ float random_2d(
 void fragment() {
 
 	// ==================================================
-	// DETECT REAL CURRENT COLORRECT SIZE
+	// TOTAL COLORRECT SIZE
 	// ==================================================
 
-	vec2 uv_x_gradient = vec2(
-		dFdx(UV.x),
-		dFdy(UV.x)
-	);
-
-
-	vec2 uv_y_gradient = vec2(
-		dFdx(UV.y),
-		dFdy(UV.y)
-	);
-
-
-	vec2 pos_x_gradient = vec2(
-		dFdx(local_position.x),
-		dFdy(local_position.x)
-	);
-
-
-	vec2 pos_y_gradient = vec2(
-		dFdx(local_position.y),
-		dFdy(local_position.y)
-	);
-
-
-	float actual_width = abs(
-		dot(
-			pos_x_gradient,
-			uv_x_gradient
-		)
-		/ max(
-			dot(
-				uv_x_gradient,
-				uv_x_gradient
-			),
-			0.000001
-		)
-	);
-
-
-	float actual_height = abs(
-		dot(
-			pos_y_gradient,
-			uv_y_gradient
-		)
-		/ max(
-			dot(
-				uv_y_gradient,
-				uv_y_gradient
-			),
-			0.000001
-		)
-	);
-
-
-	vec2 actual_rect_size = vec2(
-		actual_width,
-		actual_height
-	);
-
-
-	// ==================================================
-	// CONTENT SIZE
-	// ==================================================
-
-	// The ColorRect includes room for the exterior
-	// outline on every side.
-
-	vec2 content_size = max(
-		actual_rect_size
-		- vec2(
+	vec2 total_size = (
+		content_size
+		+ vec2(
 			outline_size
 			* 2.0
-		),
-		vec2(1.0)
+		)
 	);
 
-
-	// ==================================================
-	// LOCAL PIXEL POSITION
-	// ==================================================
 
 	vec2 pixel_position = (
 		UV
-		* actual_rect_size
+		* total_size
 	);
 
 
 	vec2 center = (
-		actual_rect_size
+		total_size
 		* 0.5
 	);
 
 
 	// ==================================================
-	// PIXEL-SNAPPED SILHOUETTE
+	// PIXEL-SNAPPED SHAPE
 	// ==================================================
 
 	vec2 centered_position = (
@@ -672,6 +578,10 @@ void fragment() {
 	);
 
 
+	// ==================================================
+	// ORIGINAL BLOCK SIZE
+	// ==================================================
+
 	vec2 content_half_size = (
 		content_size
 		* 0.5
@@ -679,7 +589,7 @@ void fragment() {
 
 
 	// ==================================================
-	// NORMALIZED SILHOUETTE POSITION
+	// NORMALIZED POSITION
 	// ==================================================
 
 	float normalized_x = clamp(
@@ -714,23 +624,9 @@ void fragment() {
 	);
 
 
-	// One distortion unit every 8 local pixels.
-	float distortion_x = (
-		snapped_position.x
-		/ 8.0
-		* distortion_frequency
-	);
-
-
-	float distortion_y = (
-		snapped_position.y
-		/ 8.0
-		* distortion_frequency
-	);
-
-
 	float left_wave = organic_wave(
-		distortion_y,
+		normalized_y
+		* distortion_frequency,
 		distortion_time,
 		distortion_seed
 		+ 0.73
@@ -738,7 +634,8 @@ void fragment() {
 
 
 	float right_wave = organic_wave(
-		distortion_y,
+		normalized_y
+		* distortion_frequency,
 		distortion_time,
 		distortion_seed
 		+ 3.17
@@ -746,7 +643,8 @@ void fragment() {
 
 
 	float top_wave = organic_wave(
-		distortion_x,
+		normalized_x
+		* distortion_frequency,
 		distortion_time,
 		distortion_seed
 		+ 6.43
@@ -754,7 +652,8 @@ void fragment() {
 
 
 	float bottom_wave = organic_wave(
-		distortion_x,
+		normalized_x
+		* distortion_frequency,
 		distortion_time,
 		distortion_seed
 		+ 9.81
@@ -798,7 +697,7 @@ void fragment() {
 
 
 	// ==================================================
-	// DISTORTION AMOUNTS
+	// EDGE INSETS
 	// ==================================================
 
 	float left_inset = (
@@ -844,6 +743,10 @@ void fragment() {
 		* vertical_weight
 	);
 
+
+	// ==================================================
+	// PIXELATE DISTORTION
+	// ==================================================
 
 	left_inset = quantize_value(
 		left_inset,
@@ -903,7 +806,7 @@ void fragment() {
 
 
 	// ==================================================
-	// BLOCK MASK
+	// CONTENT MASK
 	// ==================================================
 
 	float content_radius = min(
@@ -932,7 +835,7 @@ void fragment() {
 
 
 	// ==================================================
-	// EXTERIOR COMIC OUTLINE
+	// EXTERIOR OUTLINE MASK
 	// ==================================================
 
 	vec2 outer_half_size = (
@@ -941,9 +844,14 @@ void fragment() {
 	);
 
 
-	float outer_radius = min(
+	float outer_radius = (
 		corner_radius
-		+ outline_size,
+		+ outline_size
+	);
+
+
+	outer_radius = min(
+		outer_radius,
 		min(
 			outer_half_size.x,
 			outer_half_size.y
@@ -977,7 +885,7 @@ void fragment() {
 
 
 	// ==================================================
-	// ACTUAL CONTENT PIXELS
+	// CONTENT UV
 	// ==================================================
 
 	vec2 content_pixel_position = (
@@ -986,9 +894,7 @@ void fragment() {
 	);
 
 
-	// Only use this normalized coordinate for effects
-	// which SHOULD span the entire block.
-	vec2 content_uv = (
+	vec2 uv = (
 		content_pixel_position
 		/ content_size
 	);
@@ -999,7 +905,7 @@ void fragment() {
 	// ==================================================
 
 	float gradient_y = clamp(
-		content_uv.y,
+		uv.y,
 		0.0,
 		1.0
 	);
@@ -1012,6 +918,10 @@ void fragment() {
 	);
 
 
+	// ==================================================
+	// HALFTONE GRADIENT
+	// ==================================================
+
 	float halftone_gradient = pow(
 		gradient_y,
 		halftone_curve
@@ -1019,38 +929,59 @@ void fragment() {
 
 
 	// ==================================================
-	// BOTTOM BAND
-	// ACTUAL PIXELS
+	// STATIC BOTTOM BAND
 	// ==================================================
 
-	float distance_from_bottom_px = (
-		content_size.y
-		- content_pixel_position.y
+	float distance_from_bottom = (
+		1.0
+		- uv.y
 	);
 
 
 	float band_mask = (
 		1.0
 		- smoothstep(
-			band_height_px,
-			band_height_px
-			+ band_softness_px,
-			distance_from_bottom_px
+			band_width,
+			band_width
+			+ band_softness,
+			distance_from_bottom
 		)
 	);
 
 
 	// ==================================================
-	// HALFTONE GRID
-	// ACTUAL PIXELS
+	// HALFTONE UV
 	// ==================================================
 
-	vec2 tiled_dot_position = (
-		content_pixel_position
+	vec2 uv_derivative = fwidth(
+		uv
+	);
+
+
+	float aspect_ratio = (
+		uv_derivative.y
 		/ max(
-			dot_spacing_px,
-			0.001
+			uv_derivative.x,
+			0.00001
 		)
+	);
+
+
+	vec2 dot_uv = uv;
+
+
+	dot_uv.x *= (
+		aspect_ratio
+	);
+
+
+	// ==================================================
+	// HALFTONE GRID
+	// ==================================================
+
+	vec2 tiled_uv = (
+		dot_uv
+		* dot_density
 	);
 
 
@@ -1060,22 +991,26 @@ void fragment() {
 	);
 
 
-	tiled_dot_position.y += (
+	tiled_uv.y += (
 		motion_mask
 		* band_motion_amount
 	);
 
 
-	vec2 dot_cell = fract(
-		tiled_dot_position
+	vec2 cell_uv = fract(
+		tiled_uv
 	);
 
 
 	float distance_to_dot = distance(
-		dot_cell,
+		cell_uv,
 		vec2(0.5)
 	);
 
+
+	// ==================================================
+	// HALFTONE SIZE
+	// ==================================================
 
 	float dot_radius = mix(
 		top_dot_radius,
@@ -1116,6 +1051,10 @@ void fragment() {
 	);
 
 
+	// ==================================================
+	// BOTTOM BAND DOT COLOR
+	// ==================================================
+
 	vec3 current_dot_color = mix(
 		dot_color.rgb,
 		band_dot_color.rgb,
@@ -1123,6 +1062,10 @@ void fragment() {
 		* band_color_strength
 	);
 
+
+	// ==================================================
+	// BASE + HALFTONE RESULT
+	// ==================================================
 
 	vec3 content_rgb = mix(
 		base_color.rgb,
@@ -1133,8 +1076,11 @@ void fragment() {
 
 	// ==================================================
 	// FLOATING DIAMONDS
-	// ACTUAL PIXELS
 	// ==================================================
+
+	// ------------------------------------------------
+	// STAGGER OSCILLATION
+	// ------------------------------------------------
 
 	float stagger_phase = (
 		sin(
@@ -1153,6 +1099,10 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// SIZE OSCILLATION
+	// ------------------------------------------------
+
 	float size_phase = (
 		sin(
 			TIME
@@ -1170,6 +1120,10 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// DIAMOND PIXEL POSITION
+	// ------------------------------------------------
+
 	vec2 diamond_pixel_position = (
 		content_pixel_position
 	);
@@ -1181,12 +1135,13 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// DIAMOND GRID
+	// ------------------------------------------------
+
 	vec2 diamond_grid_position = (
 		diamond_pixel_position
-		/ max(
-			diamond_spacing,
-			0.001
-		)
+		/ diamond_spacing
 	);
 
 
@@ -1217,6 +1172,10 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// DIAMOND SHAPE
+	// ------------------------------------------------
+
 	float diamond_distance = (
 		abs(
 			diamond_cell_position.x
@@ -1238,10 +1197,18 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// DIAMOND RANDOM VALUE
+	// ------------------------------------------------
+
 	float diamond_random_phase = random_2d(
 		diamond_cell_id
 	);
 
+
+	// ------------------------------------------------
+	// DIAMOND LIFE
+	// ------------------------------------------------
 
 	float diamond_life_time = (
 		TIME
@@ -1278,6 +1245,10 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// DIAMOND FADE
+	// ------------------------------------------------
+
 	float diamond_fade_in = smoothstep(
 		0.0,
 		fade_amount,
@@ -1303,12 +1274,20 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// RANDOM DIAMOND BRIGHTNESS
+	// ------------------------------------------------
+
 	float diamond_random_opacity = mix(
 		1.0,
 		diamond_random_phase,
 		opacity_randomness
 	);
 
+
+	// ------------------------------------------------
+	// FINAL DIAMOND OPACITY
+	// ------------------------------------------------
 
 	float diamond_alpha = (
 		diamond_mask
@@ -1319,6 +1298,10 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// APPLY DIAMONDS
+	// ------------------------------------------------
+
 	content_rgb = mix(
 		content_rgb,
 		diamond_color.rgb,
@@ -1328,8 +1311,11 @@ void fragment() {
 
 	// ==================================================
 	// INNER BORDER
-	// ACTUAL PIXELS
 	// ==================================================
+
+	// ------------------------------------------------
+	// OUTSIDE OF INNER BORDER
+	// ------------------------------------------------
 
 	vec2 inner_border_outer_half = max(
 		content_half_size
@@ -1364,6 +1350,10 @@ void fragment() {
 		)
 	);
 
+
+	// ------------------------------------------------
+	// INSIDE OF INNER BORDER
+	// ------------------------------------------------
 
 	float inner_border_total_gap = (
 		inner_border_gap
@@ -1412,15 +1402,28 @@ void fragment() {
 	);
 
 
+	// ------------------------------------------------
+	// BORDER RING
+	// ------------------------------------------------
+
 	float inner_border_mask = (
 		inner_border_outer_mask
 		* (
 			1.0
 			- inner_border_inner_mask
 		)
-		* content_mask
 	);
 
+
+	// Keep it inside the actual block.
+	inner_border_mask *= (
+		content_mask
+	);
+
+
+	// ------------------------------------------------
+	// APPLY INNER BORDER OVER EVERYTHING
+	// ------------------------------------------------
 
 	content_rgb = mix(
 		content_rgb,
@@ -1431,7 +1434,7 @@ void fragment() {
 
 
 	// ==================================================
-	// CONTENT + OUTER OUTLINE
+	// CONTENT + EXTERIOR OUTLINE
 	// ==================================================
 
 	vec3 final_rgb = (
