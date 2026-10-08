@@ -29,7 +29,10 @@
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="26_fje5o"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="26_seaed"]
-[ext_resource type="Shader" uid="uid://bn7xlckeib3kx" path="res://Shaders/HalftonesReal.gdshader" id="30_seaed"]
+[ext_resource type="Shader" uid="uid://d3c2dgk2l2g8h" path="res://Shaders/Subpixilizer.gdshader" id="29_seaed"]
+[ext_resource type="Shader" uid="uid://bwj8veoue03i3" path="res://Levels/Border.gdshader" id="31_1fvdo"]
+[ext_resource type="Shader" uid="uid://dm2rh7fp1ytea" path="res://Levels/ColorBlock.gdshader" id="31_rci58"]
+[ext_resource type="Shader" uid="uid://dodwixx1bgfrb" path="res://Levels/DiamondsMoving.gdshader" id="32_l15m5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
@@ -83,332 +86,98 @@ size = Vector2(16, 8)
 size = Vector2(480, 180)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1fvdo"]
-shader = ExtResource("30_seaed")
-shader_parameter/dot_color = Color(0.9856394, 0.43738085, 0.39124852, 1)
-shader_parameter/dot_spacing = 2.0
-shader_parameter/dot_radius = 0.15000000037252
-shader_parameter/dot_offset = Vector2(0, 0)
-
-[sub_resource type="Shader" id="Shader_seaed"]
-code = "shader_type canvas_item;
-
-
-// ====================================================
-// BASE GRADIENT
-// ====================================================
-
-uniform vec4 top_color : source_color = vec4(
-	1.0,
-	0.30,
-	0.30,
-	1.0
-);
-
-uniform vec4 bottom_color : source_color = vec4(
-	0.65,
-	0.05,
-	0.05,
-	1.0
-);
-
-
-// ====================================================
-// NORMAL HALFTONE
-// ====================================================
-
-uniform vec4 dot_color : source_color = vec4(
-	0.35,
-	0.02,
-	0.02,
-	1.0
-);
-
-uniform float dot_density : hint_range(
-	1.0,
-	50.0,
-	1.0
-) = 8.0;
-
-uniform float top_dot_radius : hint_range(
-	0.0,
-	0.49,
-	0.01
-) = 0.04;
-
-uniform float bottom_dot_radius : hint_range(
-	0.0,
-	0.49,
-	0.01
-) = 0.30;
-
-uniform float top_dot_strength : hint_range(
-	0.0,
-	1.0,
-	0.01
-) = 0.0;
-
-uniform float bottom_dot_strength : hint_range(
-	0.0,
-	1.0,
-	0.01
-) = 0.45;
-
-uniform float halftone_curve : hint_range(
-	0.1,
-	4.0,
-	0.1
-) = 1.0;
-
-
-// ====================================================
-// EJECTION WAVE
-// ====================================================
-
-uniform float ejection_amount : hint_range(
-	0.0,
-	1.0,
-	0.01
-) = 0.0;
-
-
-// 0 = bottom
-// 1 = top
-uniform float ejection_progress : hint_range(
-	0.0,
-	1.0,
-	0.01
-) = 0.0;
-
-
-uniform float wave_width : hint_range(
-	0.01,
-	0.5,
-	0.01
-) = 0.15;
-
-uniform float wave_softness : hint_range(
-	0.001,
-	0.3,
-	0.005
-) = 0.06;
-
-
-// ====================================================
-// WAVE DOT COLOR
-// ====================================================
-
-uniform vec4 wave_dot_color : source_color = vec4(
-	1.0,
-	0.65,
-	0.65,
-	1.0
-);
-
-uniform float wave_color_strength : hint_range(
-	0.0,
-	1.0,
-	0.01
-) = 0.75;
-
-
-// ====================================================
-// FRAGMENT
-// ====================================================
-
-void fragment() {
-	vec2 uv = UV;
-
-
-	// ------------------------------------------------
-	// STATIC BACKGROUND GRADIENT
-	// ------------------------------------------------
-
-	float gradient_y = clamp(
-		uv.y,
-		0.0,
-		1.0
-	);
-
-	vec4 base_color = mix(
-		top_color,
-		bottom_color,
-		gradient_y
-	);
-
-
-	// ------------------------------------------------
-	// NORMAL HALFTONE GRADIENT
-	// ------------------------------------------------
-
-	float halftone_gradient = pow(
-		gradient_y,
-		halftone_curve
-	);
-
-
-	// ------------------------------------------------
-	// INVISIBLE WAVE
-	// ------------------------------------------------
-
-	float wave_y = (
-		1.0
-		- ejection_progress
-	);
-
-	float wave_distance = abs(
-		uv.y
-		- wave_y
-	);
-
-	float wave_mask = (
-		1.0
-		- smoothstep(
-			wave_width,
-			wave_width
-			+ wave_softness,
-			wave_distance
-		)
-	);
-
-	wave_mask *= (
-		ejection_amount
-	);
-
-
-	// ------------------------------------------------
-	// KEEP DOTS CIRCULAR
-	// ------------------------------------------------
-
-	vec2 uv_derivative = fwidth(
-		uv
-	);
-
-	float aspect_ratio = (
-		uv_derivative.y
-		/ max(
-			uv_derivative.x,
-			0.00001
-		)
-	);
-
-	vec2 dot_uv = uv;
-
-	dot_uv.x *= (
-		aspect_ratio
-	);
-
-
-	// ------------------------------------------------
-	// DOT GRID
-	// ------------------------------------------------
-
-	vec2 tiled_uv = (
-		dot_uv
-		* dot_density
-	);
-
-	vec2 cell_uv = fract(
-		tiled_uv
-	);
-
-	float distance_to_dot = distance(
-		cell_uv,
-		vec2(0.5)
-	);
-
-
-	// ------------------------------------------------
-	// DOT SIZE
-	// ------------------------------------------------
-
-	float dot_radius = mix(
-		top_dot_radius,
-		bottom_dot_radius,
-		halftone_gradient
-	);
-
-
-	// ------------------------------------------------
-	// DOT MASK
-	// ------------------------------------------------
-
-	float edge_softness = max(
-		fwidth(
-			distance_to_dot
-		),
-		0.001
-	);
-
-	float dot_mask = (
-		1.0
-		- smoothstep(
-			dot_radius - edge_softness,
-			dot_radius + edge_softness,
-			distance_to_dot
-		)
-	);
-
-
-	// ------------------------------------------------
-	// DOT STRENGTH
-	// ------------------------------------------------
-
-	float dot_strength = mix(
-		top_dot_strength,
-		bottom_dot_strength,
-		halftone_gradient
-	);
-
-	dot_mask *= (
-		dot_strength
-	);
-
-
-	// ------------------------------------------------
-	// WAVE ONLY CHANGES DOT COLOR
-	// ------------------------------------------------
-
-	vec3 current_dot_color = mix(
-		dot_color.rgb,
-		wave_dot_color.rgb,
-		wave_mask
-		* wave_color_strength
-	);
-
-
-	// ------------------------------------------------
-	// FINAL
-	// ------------------------------------------------
-
-	vec3 final_rgb = mix(
-		base_color.rgb,
-		current_dot_color,
-		dot_mask
-	);
-
-	COLOR = vec4(
-		final_rgb,
-		base_color.a
-	);
-}"
+shader = ExtResource("29_seaed")
+shader_parameter/rect_size = Vector2(32, 24)
+shader_parameter/border_gap = 4.0
+shader_parameter/border_size = 1.0
+shader_parameter/border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rci58"]
-shader = SubResource("Shader_seaed")
-shader_parameter/top_color = Color(1, 0.3, 0.3, 1)
-shader_parameter/bottom_color = Color(0.65, 0.05, 0.05, 1)
-shader_parameter/dot_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
-shader_parameter/dot_density = 8.0
-shader_parameter/top_dot_radius = 0.0
-shader_parameter/bottom_dot_radius = 0.249999994412
-shader_parameter/top_dot_strength = 0.05
-shader_parameter/bottom_dot_strength = 0.55
-shader_parameter/halftone_curve = 1.0
-shader_parameter/ejection_amount = 1.0
-shader_parameter/ejection_progress = 0.749999983236
-shader_parameter/wave_width = 0.0999999977648
-shader_parameter/wave_softness = 0.30000001192093
-shader_parameter/wave_dot_color = Color(0.27842864, 0, 0.04811824, 1)
-shader_parameter/wave_color_strength = 0.7999999821184
+shader = ExtResource("31_rci58")
+shader_parameter/content_size = Vector2(24, 36)
+shader_parameter/outline_size = 1.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.58431375)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/top_color = Color(0.99996454, 0.47343045, 0.4453941, 1)
+shader_parameter/bottom_color = Color(0.7254902, 0, 0.24313726, 1)
+shader_parameter/dot_color = Color(1, 1, 1, 1)
+shader_parameter/dot_density = 24.0
+shader_parameter/top_dot_radius = 0.02999999932944
+shader_parameter/bottom_dot_radius = 0.1999999955296
+shader_parameter/top_dot_strength = 0.499999988824
+shader_parameter/bottom_dot_strength = 0.249999994412
+shader_parameter/halftone_curve = 0.90000001341108
+shader_parameter/band_width = 0.1
+shader_parameter/band_softness = 0.3
+shader_parameter/band_dot_color = Color(0.45, 0.02, 0.04, 1)
+shader_parameter/band_color_strength = 0.8
+shader_parameter/band_motion_amount = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l15m5"]
+shader = ExtResource("32_l15m5")
+shader_parameter/rect_size = Vector2(24, 32)
+shader_parameter/diamond_color = Color(1, 0.55, 0.55, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.749999983236
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.33999999240033
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.90000001341108
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.10999999754128
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fyv5"]
+shader = ExtResource("31_1fvdo")
+shader_parameter/rect_size = Vector2(24, 36)
+shader_parameter/border_gap = 2.0
+shader_parameter/border_size = 1.0
+shader_parameter/border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/corner_radius = 3.0
+shader_parameter/corner_pixel_size = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vchah"]
+shader = ExtResource("31_rci58")
+shader_parameter/content_size = Vector2(24, 36)
+shader_parameter/outline_size = 1.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.58431375)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/top_color = Color(0.44705883, 0.972549, 1, 1)
+shader_parameter/bottom_color = Color(0, 0.59607846, 0.7254902, 1)
+shader_parameter/dot_color = Color(1, 1, 1, 1)
+shader_parameter/dot_density = 24.0
+shader_parameter/top_dot_radius = 0.02999999932944
+shader_parameter/bottom_dot_radius = 0.1999999955296
+shader_parameter/top_dot_strength = 0.499999988824
+shader_parameter/bottom_dot_strength = 0.249999994412
+shader_parameter/halftone_curve = 0.90000001341108
+shader_parameter/band_width = 0.1
+shader_parameter/band_softness = 0.3
+shader_parameter/band_dot_color = Color(0, 0.22352941, 0.45490196, 1)
+shader_parameter/band_color_strength = 0.8
+shader_parameter/band_motion_amount = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvh8h"]
+shader = ExtResource("32_l15m5")
+shader_parameter/rect_size = Vector2(24, 32)
+shader_parameter/diamond_color = Color(0.44705883, 0.972549, 1, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.749999983236
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.33999999240033
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.4
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.11999999731776
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
 
 [node name="BirthPlace" type="Node2D" unique_id=513358353]
 
@@ -478,6 +247,7 @@ script = ExtResource("9_nkd7i")
 player_visual = NodePath("../../CharacterRect")
 red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
+inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
 
 [node name="PlayerColorEjectionBridge" type="Node" parent="Player3/Color" unique_id=674978463 node_paths=PackedStringArray("player_collision_shape")]
 script = ExtResource("10_erifg")
@@ -691,13 +461,6 @@ position = Vector2(80, 48)
 color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 polygon = PackedVector2Array(-48, -40, -24, -40, -24, -8, -48, -8)
 
-[node name="ColorRect" type="ColorRect" parent="Polygon2D2" unique_id=1201693739]
-material = SubResource("ShaderMaterial_rci58")
-offset_left = -136.0
-offset_top = -48.0
-offset_right = -112.0
-offset_bottom = -16.0
-
 [node name="Red1" type="StaticBody2D" parent="." unique_id=649524806]
 collision_layer = 2
 collision_mask = 0
@@ -714,3 +477,39 @@ polygon = PackedVector2Array(-39.2, -44, -15.200001, -44, -15.200001, -12, -39.2
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Red1" unique_id=1220288042]
 position = Vector2(23.2, 52)
 polygon = PackedVector2Array(-39.2, -12, -15.200001, -12, -15.200001, -44, -39.2, -44)
+
+[node name="RedBlock" type="ColorRect" parent="." unique_id=1201693739]
+material = SubResource("ShaderMaterial_rci58")
+offset_left = -56.0
+offset_right = -32.0
+offset_bottom = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="RedBlock" unique_id=778946250]
+material = SubResource("ShaderMaterial_l15m5")
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 32.0
+
+[node name="ColorRect3" type="ColorRect" parent="RedBlock" unique_id=896222442]
+material = SubResource("ShaderMaterial_0fyv5")
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 32.0
+
+[node name="BlueBlock" type="ColorRect" parent="." unique_id=546494022]
+material = SubResource("ShaderMaterial_vchah")
+offset_left = -88.0
+offset_right = -64.0
+offset_bottom = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="BlueBlock" unique_id=715777150]
+material = SubResource("ShaderMaterial_jvh8h")
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 32.0
+
+[node name="ColorRect3" type="ColorRect" parent="BlueBlock" unique_id=143890779]
+material = SubResource("ShaderMaterial_0fyv5")
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 32.0
