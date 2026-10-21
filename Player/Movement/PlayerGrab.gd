@@ -299,11 +299,14 @@ func _climb_hop() -> void:
 	ClimbEnd()
 	state.StateMachineState = player.StNormal
 	state.Speed.y = minf(state.Speed.y, player.ClimbHopY)
-	if is_instance_valid(wall):
+	# TileMapLayer contacts have no PhysicsBody2D to track. Body clearance
+	# still matters; only moving-wall compensation needs a tracked body.
+	if collision.wall_contact(facing, player.ClimbCheckDist):
 		_hop_wait_direction = facing
 		_hop_wait_speed = float(facing) * player.ClimbHopX
 		_hop_solid = wall
-		_hop_solid_position = wall.global_position
+		if is_instance_valid(wall):
+			_hop_solid_position = wall.global_position
 		state.Speed.x = 0.0
 	else:
 		state.Speed.x = float(facing) * player.ClimbHopX

@@ -96,7 +96,6 @@ polygon = PackedVector2Array(144, 88, -144, 88, -144, 96, 144, 96)
 collision_layer = 2
 script = ExtResource("17_7fqjt")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="Spikes" unique_id=1027570557]

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Environment/Tiles/SolidTerrain.svg" id="1_ktwk3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_031a7"]
+texture = ExtResource("1_ktwk3")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSet" id="TileSet_nbm74"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_031a7")
+
+[node name="SolidTerrain" type="TileMapLayer" unique_id=1711023106]
+texture_filter = 1
+tile_set = SubResource("TileSet_nbm74")

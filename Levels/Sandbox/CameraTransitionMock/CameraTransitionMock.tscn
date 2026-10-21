@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://djkidvs81k7bn"]
+
+[ext_resource type="Script" uid="uid://cb86lxje5x0ld" path="res://Levels/Sandbox/CameraTransitionMock/MockChapter.gd" id="Controller"]
+[ext_resource type="PackedScene" path="res://Levels/Sandbox/CameraTransitionMock/FixedRoom.tscn" id="Fixed"]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="Player"]
+[ext_resource type="PackedScene" uid="uid://bh67yklxsw2xe" path="res://Levels/Sandbox/CameraTransitionMock/TallRoom.tscn" id="Tall"]
+[ext_resource type="PackedScene" path="res://Levels/Sandbox/CameraTransitionMock/WideRoom.tscn" id="Wide"]
+
+[node name="CameraTransitionMock" type="Node2D" unique_id=675111901]
+process_mode = 3
+script = ExtResource("Controller")
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=1538064921]
+process_mode = 1
+
+[node name="Rooms" type="Node2D" parent="Gameplay" unique_id=31412172]
+
+[node name="FixedRoom" parent="Gameplay/Rooms" unique_id=1692334721 instance=ExtResource("Fixed")]
+
+[node name="WideRoom" parent="Gameplay/Rooms" unique_id=1112477962 instance=ExtResource("Wide")]
+position = Vector2(320, 0)
+
+[node name="TallRoom" parent="Gameplay/Rooms" unique_id=1110112860 instance=ExtResource("Tall")]
+position = Vector2(960, -180)
+
+[node name="Player" parent="Gameplay" unique_id=1553416318 instance=ExtResource("Player")]
+position = Vector2(48, 152)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=90382408]
+process_mode = 3
+position = Vector2(160, 90)
+zoom = Vector2(6, 6)
+process_callback = 0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1618239766]
+layer = 100
+visible = false
+
+[node name="Panel" type="Panel" parent="HUD" unique_id=188388422]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1110.0
+offset_bottom = 124.0
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="HUD/Panel" unique_id=1354177479]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 1080.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 22
+text = "CAMERA MOCK"
