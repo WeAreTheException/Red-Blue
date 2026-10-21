@@ -75,6 +75,26 @@ func run() -> void:
 	system = ColorSystemRoot.instance
 	var initial_reactives := system._reactives.size()
 	room = load("res://Levels/Sandbox/ColorBlocksTest.tscn").instantiate()
+	# Own the fixture cells so editing the playable sandbox cannot invalidate tests.
+	var yellow_fixture := room.get_node("YellowBlocks") as PaintedColorLayer
+	var blue_fixture := room.get_node("BlueBlocks") as PaintedColorLayer
+	yellow_fixture.clear()
+	blue_fixture.clear()
+	for x in range(-15, -11):
+		for y in range(3, 9):
+			yellow_fixture.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	for y in range(3, 9):
+		yellow_fixture.set_cell(Vector2i(1, y), 0, Vector2i.ZERO)
+	for x in range(1, 6):
+		yellow_fixture.set_cell(Vector2i(x, 8), 0, Vector2i.ZERO)
+	for x in range(-8, -4):
+		for y in range(3, 9):
+			blue_fixture.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	for x in range(8, 14):
+		blue_fixture.set_cell(Vector2i(x, 4), 0, Vector2i.ZERO)
+	for y in range(5, 9):
+		blue_fixture.set_cell(Vector2i(8, y), 0, Vector2i.ZERO)
+		blue_fixture.set_cell(Vector2i(13, y), 0, Vector2i.ZERO)
 	add_child(room)
 	player = room.get_node("Player") as PlayerRoot
 	player.set_physics_process(false)

@@ -963,38 +963,11 @@ void fragment() {
 	// HALFTONE UV
 	// ==================================================
 
-	vec2 uv_derivative = fwidth(
-		uv
-	);
-
-
-	float aspect_ratio = (
-		uv_derivative.y
-		/ max(
-			uv_derivative.x,
-			0.00001
-		)
-	);
-
-
-	vec2 dot_uv = uv;
-
-
-	dot_uv.x *= (
-		aspect_ratio
-	);
-
-
-	// ==================================================
-	// HALFTONE GRID
-	// ==================================================
-
-	vec2 tiled_uv = (
-		dot_uv
-		* dot_density
-	);
-
-
+	// Screen-anchored pattern, measured in logical 320 x 180 display units.
+	// At density 24 the pitch is two logical pixels, regardless of island size.
+	vec2 screen_pixels = SCREEN_UV / SCREEN_PIXEL_SIZE;
+	vec2 logical_screen = screen_pixels * (180.0 * SCREEN_PIXEL_SIZE.y);
+	vec2 tiled_uv = logical_screen * (dot_density / 48.0);
 	float motion_mask = sin(
 		band_mask
 		* 1.5707963
