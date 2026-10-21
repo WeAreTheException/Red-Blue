@@ -1,0 +1,3 @@
+Sweat animation sprites: Celeste, EXOK / Extremely OK Games.
+Source: user-provided Madeline sprite archive (player_sweat).
+Death and respawn particles are drawn procedurally.

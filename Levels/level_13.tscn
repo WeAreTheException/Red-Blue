@@ -1,53 +1,13 @@
 [gd_scene format=3 uid="uid://bl6p3718hkj0l"]
 
-[ext_resource type="Script" uid="uid://cinnwvetldlig" path="res://Player/PlayerRoot.gd" id="2_bftdo"]
+[ext_resource type="PackedScene" path="res://Player/Player.tscn" id="PlayerScene"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="2_sw3n2"]
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="3_deks5"]
-[ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/PlayerTrail.gd" id="3_vkhdr"]
-[ext_resource type="Script" uid="uid://bowyg8xpm8a5h" path="res://Player/Respawn/PlayerRespawn.gd" id="4_2onyt"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="4_qnt5d"]
-[ext_resource type="Script" uid="uid://bvfn3luehsnsy" path="res://Player/Death/PlayerDeath.gd" id="5_asgju"]
-[ext_resource type="Script" uid="uid://dnnryo3gsh8pu" path="res://Player/Death/DeathFeedback.gd" id="6_gwmeb"]
-[ext_resource type="Script" uid="uid://bla5jhlpbksb4" path="res://Color/ColorChange/PlayerColorController.gd" id="7_7tdy0"]
-[ext_resource type="Script" uid="uid://c0xmcdujgwai2" path="res://Color/ColorChange/PlayerColorEjectionBridge.gd" id="8_no5be"]
-[ext_resource type="Script" uid="uid://crongour54um4" path="res://Player/MovementSFX/PlayerMovementSFX.gd" id="9_a6ogu"]
-[ext_resource type="AudioStream" uid="uid://b4ve7k26shd2q" path="res://Sound/Sfx/Dash.mp3" id="10_l3e2e"]
-[ext_resource type="Texture2D" uid="uid://dkphu7hbt7ujh" path="res://Combat/Bullet/Frames/Slash_color1_frame1.png" id="11_2pqar"]
-[ext_resource type="Texture2D" uid="uid://dwbwaoimck1gc" path="res://Combat/Bullet/Frames/Slash_color1_frame2.png" id="12_xwjhl"]
-[ext_resource type="Texture2D" uid="uid://2ntjaitlghyy" path="res://Combat/Bullet/Frames/Slash_color1_frame3.png" id="13_ol700"]
-[ext_resource type="Texture2D" uid="uid://btj5sorkcxdyg" path="res://Combat/Bullet/Frames/Slash_color1_frame4.png" id="14_6pw23"]
-[ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="15_speed"]
-[ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="16_cucgj"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="17_3137x"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="17_bftdo"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmciu"]
-size = Vector2(8, 11)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0w4mp"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_p1k3d"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_2pqar")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_xwjhl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_ol700")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_6pw23")
-}, {
-"duration": 1.0,
-"texture": null
-}],
-"loop": false,
-"name": &"melee",
-"speed": 12.0
-}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85tw7"]
 
@@ -62,102 +22,21 @@ size = Vector2(8, 4)
 [node name="Spawn" type="Node2D" parent="." unique_id=114705131]
 position = Vector2(-144, 64)
 
-[node name="Player2" type="CharacterBody2D" parent="." unique_id=1505753523 node_paths=PackedStringArray("player_visual", "respawn_point")]
+[node name="Player2" parent="." unique_id=1505753523 node_paths=PackedStringArray("respawn_point") instance=ExtResource("PlayerScene")]
 position = Vector2(-144, 64)
 collision_mask = 2
-script = ExtResource("2_bftdo")
-player_visual = NodePath("CharacterRect")
 respawn_point = NodePath("../Spawn")
-MaxFall = 140.0
-JumpSpeed = -110.0
-BounceSpeed = -230.0
-SuperBounceSpeed = -250.0
-ClimbInfiniteStamina = false
-ClimbMaxStamina = 80.0
-ClimbTiredThreshold = 10.0
-DashTime = 0.1
 
-[node name="DashPixel" type="Sprite2D" parent="Player2" unique_id=1778373810]
+[node name="DashPixel" parent="Player2"]
 position = Vector2(-128, -56)
-metadata/_edit_lock_ = true
 
-[node name="DashTrail" type="Node2D" parent="Player2" unique_id=1124656135 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
-script = ExtResource("3_vkhdr")
-trail_template = NodePath("../Line2D")
-trail_lifetime = 1.0
-max_points = 15
-minimum_point_distance = 12.0
-trail_color = Color(0.66656864, 0.6665687, 0.6665685, 0.74509805)
-pixel_template = NodePath("../DashPixel")
-pixels_per_dash = 4
-afterimage_template = NodePath("../CharacterRect")
-afterimage_lifetime = 0.2
-metadata/_edit_lock_ = true
-
-[node name="Line2D" type="Line2D" parent="Player2" unique_id=825810757]
-z_index = -1
-position = Vector2(0, -6)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=468007195]
-position = Vector2(0, -5.5)
-shape = SubResource("RectangleShape2D_hmciu")
-metadata/_edit_lock_ = true
-
-[node name="CharacterRect" type="ColorRect" parent="Player2" unique_id=1214781118]
+[node name="CharacterRect" parent="Player2"]
 material = SubResource("ShaderMaterial_0w4mp")
-offset_left = -4.0
-offset_top = -11.0
-offset_right = 4.0
-color = Color(0.8687545, 0, 0.22967622, 1)
-metadata/_edit_lock_ = true
 
-[node name="Respawn" type="Node" parent="Player2" unique_id=206967107]
-script = ExtResource("4_2onyt")
-
-[node name="Death" type="Node" parent="Player2" unique_id=899441676]
-script = ExtResource("5_asgju")
-
-[node name="DeathFeedback" type="Node" parent="Player2/Death" unique_id=154458815]
-script = ExtResource("6_gwmeb")
-
-[node name="States" type="Node" parent="Player2" unique_id=2112224376]
-
-[node name="Color" type="Node" parent="Player2" unique_id=1655440510]
-
-[node name="PlayerColorController" type="Node" parent="Player2/Color" unique_id=310024033 node_paths=PackedStringArray("player_visual")]
-script = ExtResource("7_7tdy0")
-player_visual = NodePath("../../CharacterRect")
-red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
-blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
-
-[node name="PlayerColorEjectionBridge" type="Node" parent="Player2/Color" unique_id=1825726619 node_paths=PackedStringArray("player_collision_shape")]
-script = ExtResource("8_no5be")
-player_collision_shape = NodePath("../../CollisionShape2D")
+[node name="PlayerColorEjectionBridge" parent="Player2/Color"]
 travel_acceleration = 2000.0
 exit_speed = 200.0
 lift_boost_cap = 20.0
-
-[node name="SFX" type="Node" parent="Player2" unique_id=551513105 node_paths=PackedStringArray("dash_sfx")]
-script = ExtResource("9_a6ogu")
-dash_sfx = NodePath("Dash")
-
-[node name="Dash" type="AudioStreamPlayer" parent="Player2/SFX" unique_id=273956069]
-stream = ExtResource("10_l3e2e")
-volume_db = -4.0
-pitch_scale = 1.1
-
-[node name="melee" type="AnimatedSprite2D" parent="Player2" unique_id=1227710703]
-sprite_frames = SubResource("SpriteFrames_p1k3d")
-animation = &"melee"
-script = ExtResource("15_speed")
-metadata/_edit_lock_ = true
-
-[node name="PlayerMelee" type="Node2D" parent="Player2" unique_id=1725550373 node_paths=PackedStringArray("melee_visual")]
-script = ExtResource("16_cucgj")
-melee_visual = NodePath("../melee")
-metadata/_custom_type_script = "uid://dhaj2ykn3fx0h"
-metadata/_edit_lock_ = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1324450890]
 

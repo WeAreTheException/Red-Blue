@@ -1,31 +1,21 @@
 extends AnimatableBody2D
 class_name TemporaryPlatform
 
-
-enum PlatformType {
-	VANISHING,
-	FALLING
-}
-
+enum PlatformType { VANISHING, FALLING }
 
 @export_group("Type")
 
-@export var platform_type: PlatformType = (
-	PlatformType.VANISHING
-)
-
+@export var platform_type: PlatformType = PlatformType.VANISHING
 
 @export_group("References")
 
 @export var visual: Node2D
 @export var trigger_area: Area2D
 
-
 @export_group("Vanishing")
 
 @export var vanish_delay: float = 0.5
 @export var respawn_delay: float = 1.5
-
 
 @export_group("Falling")
 
@@ -37,12 +27,10 @@ enum PlatformType {
 
 @export var despawn_after_falling: float = 10.0
 
-
 @export_group("Feedback")
 
 @export var shake_amount: float = 1.0
 @export var shake_speed: float = 35.0
-
 
 var _triggered: bool = false
 var _vanished: bool = false
@@ -60,30 +48,20 @@ var _original_collision_layer: int = 0
 func _ready() -> void:
 	sync_to_physics = false
 
-	_original_collision_layer = (
-		collision_layer
-	)
+	_original_collision_layer = (collision_layer)
 
 	if visual != null:
-		_visual_start_position = (
-			visual.position
-		)
+		_visual_start_position = (visual.position)
 
 	if trigger_area == null:
-		push_error(
-			"TemporaryPlatform: Trigger Area is not assigned."
-		)
+		push_error("TemporaryPlatform: Trigger Area is not assigned.")
 
 		return
 
-	trigger_area.body_entered.connect(
-		_on_trigger_body_entered
-	)
+	trigger_area.body_entered.connect(_on_trigger_body_entered)
 
 
-func _process(
-	delta: float
-) -> void:
+func _process(delta: float) -> void:
 	if not _triggered:
 		return
 
@@ -98,26 +76,12 @@ func _process(
 
 	_shake_time += delta
 
-	var shake_x: float = (
-		sin(
-			_shake_time
-			* shake_speed
-		)
-		* shake_amount
-	)
+	var shake_x: float = sin(_shake_time * shake_speed) * shake_amount
 
-	visual.position = (
-		_visual_start_position
-		+ Vector2(
-			shake_x,
-			0.0
-		)
-	)
+	visual.position = (_visual_start_position + Vector2(shake_x, 0.0))
 
 
-func _physics_process(
-	delta: float
-) -> void:
+func _physics_process(delta: float) -> void:
 	if platform_type != PlatformType.FALLING:
 		return
 
@@ -126,48 +90,27 @@ func _physics_process(
 
 	_fall_time += delta
 
-	_fall_velocity += (
-		fall_gravity
-		* delta
-	)
+	_fall_velocity += (fall_gravity * delta)
 
-	_fall_velocity = min(
-		_fall_velocity,
-		max_fall_speed
-	)
+	_fall_velocity = min(_fall_velocity, max_fall_speed)
 
-	var motion: Vector2 = Vector2(
-		0.0,
-		_fall_velocity * delta
-	)
+	var motion: Vector2 = Vector2(0.0, _fall_velocity * delta)
 
-	var collision: KinematicCollision2D = (
-		move_and_collide(
-			motion
-		)
-	)
+	var collision: KinematicCollision2D = move_and_collide(motion)
 
 	if collision != null:
-		var collision_normal: Vector2 = (
-			collision.get_normal()
-		)
+		var collision_normal: Vector2 = collision.get_normal()
 
 		if collision_normal.y < -0.5:
 			_land()
 
 			return
 
-	if (
-		despawn_after_falling > 0.0
-		and
-		_fall_time >= despawn_after_falling
-	):
+	if despawn_after_falling > 0.0 and _fall_time >= despawn_after_falling:
 		_despawn()
 
 
-func _on_trigger_body_entered(
-	body: Node2D
-) -> void:
+func _on_trigger_body_entered(body: Node2D) -> void:
 	if _triggered:
 		return
 
@@ -187,23 +130,16 @@ func _start_vanish_cycle() -> void:
 	_shake_time = 0.0
 
 	if trigger_area != null:
-		trigger_area.set_deferred(
-			"monitoring",
-			false
-		)
+		trigger_area.set_deferred("monitoring", false)
 
-	await get_tree().create_timer(
-		vanish_delay
-	).timeout
+	await get_tree().create_timer(vanish_delay).timeout
 
 	if not is_inside_tree():
 		return
 
 	_vanish()
 
-	await get_tree().create_timer(
-		respawn_delay
-	).timeout
+	await get_tree().create_timer(respawn_delay).timeout
 
 	if not is_inside_tree():
 		return
@@ -216,14 +152,9 @@ func _start_fall_cycle() -> void:
 	_shake_time = 0.0
 
 	if trigger_area != null:
-		trigger_area.set_deferred(
-			"monitoring",
-			false
-		)
+		trigger_area.set_deferred("monitoring", false)
 
-	await get_tree().create_timer(
-		fall_delay
-	).timeout
+	await get_tree().create_timer(fall_delay).timeout
 
 	if not is_inside_tree():
 		return
@@ -262,9 +193,7 @@ func _vanish() -> void:
 func _respawn() -> void:
 	_vanished = false
 
-	collision_layer = (
-		_original_collision_layer
-	)
+	collision_layer = (_original_collision_layer)
 
 	if visual != null:
 		visual.visible = true
@@ -274,10 +203,7 @@ func _respawn() -> void:
 	_triggered = false
 
 	if trigger_area != null:
-		trigger_area.set_deferred(
-			"monitoring",
-			true
-		)
+		trigger_area.set_deferred("monitoring", true)
 
 
 func _despawn() -> void:
@@ -290,6 +216,4 @@ func _reset_visual() -> void:
 	if visual == null:
 		return
 
-	visual.position = (
-		_visual_start_position
-	)
+	visual.position = (_visual_start_position)

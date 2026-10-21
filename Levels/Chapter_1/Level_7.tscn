@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://5ldj0fhhwgdy" path="res://Shaders/8PixelCircle.png" id="5_y120k"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="6_nkdwm"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="7_ca2cu"]
-[ext_resource type="Script" uid="uid://c2djyy8t3xtdi" path="res://animations/Scripts/PlayerDashVisual.gd" id="8_22ctg"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="9_0jddu"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="10_4h741"]
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="11_23jjg"]
@@ -290,7 +289,7 @@ material = SubResource("ShaderMaterial_oil7k")
 position = Vector2(0, 11)
 polygon = PackedVector2Array(-160, 69, -160, -96, -144, -96, -144, 61, 88, 61, 88, -80, -144, -80, -144, -96, 96, -96, 96, 69)
 
-[node name="Vanishin2" type="StaticBody2D" parent="." unique_id=1770356453 node_paths=PackedStringArray("visual", "trigger_area")]
+[node name="Vanishin2" type="AnimatableBody2D" parent="." unique_id=1770356453 node_paths=PackedStringArray("visual", "trigger_area")]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("6_nkdwm")
@@ -329,10 +328,6 @@ visible = false
 points = PackedVector2Array(168, -80, 92, -80, 92, -40, 168, -40)
 width = 1.0
 default_color = Color(0, 0, 0, 1)
-
-[node name="PlayerDashVisual" type="Node2D" parent="." unique_id=1056257063]
-script = ExtResource("8_22ctg")
-metadata/_custom_type_script = "uid://c2djyy8t3xtdi"
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=446453632 node_paths=PackedStringArray("bounds_shape")]
 script = ExtResource("9_0jddu")

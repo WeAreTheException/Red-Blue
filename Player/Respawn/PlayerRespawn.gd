@@ -1,26 +1,29 @@
 extends Node
 class_name PlayerRespawn
 
-
 var player: PlayerRoot
+var _initial_position: Vector2
 
 
 func _ready() -> void:
 	player = get_parent() as PlayerRoot
+	if player != null:
+		_initial_position = player.global_position
 
 
 func respawn() -> bool:
-	if player == null:
+	if not is_instance_valid(player):
 		return false
 
-	if player.respawn_point == null:
-		print("RESPAWN POINT MISSING")
-		return false
+	# Standalone player instances can respawn before touching a checkpoint.
+	if is_instance_valid(player.respawn_point):
+		player.global_position = player.respawn_point.global_position
+	else:
+		player.global_position = _initial_position
 
-	player.global_position = (
-		player.respawn_point.global_position
-	)
-
+	player.velocity = Vector2.ZERO
 	player.movement.reset_movement()
-
+	for node in get_tree().get_nodes_in_group(CameraFollow.CAMERA_FOLLOW_GROUP):
+		if node is CameraFollow:
+			node.snap_to_player()
 	return true

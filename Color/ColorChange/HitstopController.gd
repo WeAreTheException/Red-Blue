@@ -8,6 +8,7 @@ var is_hitstop_active: bool = false
 var _hitstop_end_msec: int = 0
 var _previous_time_scale: float = 1.0
 
+
 func play_hitstop(duration: float) -> void:
 	if duration <= 0.0:
 		return
@@ -31,10 +32,12 @@ func play_hitstop(duration: float) -> void:
 
 	_finish_hitstop()
 
+
 func force_finish_hitstop() -> void:
 	if not is_hitstop_active:
 		return
 	_finish_hitstop()
+
 
 func _finish_hitstop() -> void:
 	if not is_hitstop_active:
@@ -43,6 +46,7 @@ func _finish_hitstop() -> void:
 	is_hitstop_active = false
 	Engine.time_scale = _previous_time_scale
 	hitstop_finished.emit()
+
 
 func _exit_tree() -> void:
 	if is_hitstop_active:

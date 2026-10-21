@@ -1,11 +1,9 @@
 extends Area2D
 class_name RespawnMarker
 
-
 @export_group("Room Spawn")
 
 @export var spawn_id: StringName = &"default"
-
 
 @export_group("Debug")
 
@@ -13,17 +11,11 @@ class_name RespawnMarker
 
 
 func _ready() -> void:
-	body_entered.connect(
-		_on_body_entered
-	)
+	body_entered.connect(_on_body_entered)
 
 
-func _on_body_entered(
-	body: Node2D
-) -> void:
-	var player := (
-		body as PlayerRoot
-	)
+func _on_body_entered(body: Node2D) -> void:
+	var player := body as PlayerRoot
 
 	if player == null:
 		return
@@ -31,9 +23,4 @@ func _on_body_entered(
 	player.respawn_point = self
 
 	if print_debug:
-		print(
-			"RESPAWN POINT SET -> ",
-			name,
-			" | ",
-			global_position
-		)
+		print("RESPAWN POINT SET -> ", name, " | ", global_position)

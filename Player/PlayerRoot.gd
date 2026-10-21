@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name PlayerRoot
 
+const PLAYER_GROUP: StringName = &"players"
 
 #region State IDs
 
@@ -11,7 +12,6 @@ const StVine: int = 3
 
 #endregion
 
-
 #region References
 
 @export_group("References")
@@ -20,7 +20,6 @@ const StVine: int = 3
 @export var respawn_point: Node2D
 
 #endregion
-
 
 #region Run
 
@@ -33,12 +32,11 @@ const StVine: int = 3
 
 #endregion
 
-
 #region Fall
 
 @export_group("Fall")
 
-@export var MaxFall: float = 160.0
+@export var MaxFall: float = 120.0
 @export var Gravity: float = 900.0
 @export var HalfGravThreshold: float = 40.0
 
@@ -47,20 +45,18 @@ const StVine: int = 3
 
 #endregion
 
-
 #region Jump
 
 @export_group("Jump")
 
 @export var JumpGraceTime: float = 0.1
-@export var JumpSpeed: float = -105.0
+@export var JumpSpeed: float = -110.0
 @export var JumpHBoost: float = 40.0
 @export var VarJumpTime: float = 0.2
 @export var CeilingVarJumpGrace: float = 0.05
 @export var UpwardCornerCorrection: int = 4
 
 #endregion
-
 
 #region Bounce
 
@@ -70,13 +66,11 @@ const StVine: int = 3
 @export var BounceVarJumpTime: float = 0.2
 @export var BounceAutoJumpTime: float = 0.1
 
-
 @export_subgroup("Super Bounce")
 
 @export var SuperBounceSpeed: float = -185.0
 @export var SuperBounceVarJumpTime: float = 0.2
 @export var SuperBounceAutoJumpTime: float = 0.0
-
 
 @export_subgroup("Side Bounce")
 
@@ -88,7 +82,6 @@ const StVine: int = 3
 
 #endregion
 
-
 #region Super Jump
 
 @export_group("Super Jump")
@@ -99,7 +92,6 @@ const StVine: int = 3
 
 #endregion
 
-
 #region Wall Jump
 
 @export_group("Wall Jump")
@@ -109,12 +101,10 @@ const StVine: int = 3
 @export var WallJumpHSpeed: float = 130.0
 @export var WallSpeedRetentionTime: float = 0.06
 
-
 @export_subgroup("Wall Slide")
 
 @export var WallSlideStartMax: float = 20.0
 @export var WallSlideTime: float = 1.2
-
 
 @export_subgroup("Super Wall Jump")
 
@@ -124,7 +114,6 @@ const StVine: int = 3
 @export var SuperWallJumpH: float = 170.0
 
 #endregion
-
 
 #region Climb
 
@@ -146,23 +135,15 @@ const StVine: int = 3
 
 @export var ClimbGrabYMult: float = 0.2
 
-@export var ClimbUpCost: float = (
-	100.0 / 2.2
-)
+@export var ClimbUpCost: float = 100.0 / 2.2
 
-@export var ClimbStillCost: float = (
-	100.0 / 10.0
-)
+@export var ClimbStillCost: float = 100.0 / 10.0
 
-@export var ClimbJumpCost: float = (
-	110.0 / 4.0
-)
-
+@export var ClimbJumpCost: float = 110.0 / 4.0
 
 @export_subgroup("Climb Jump")
 
 @export var ClimbJumpBoostTime: float = 0.2
-
 
 @export_subgroup("Ledge Hop")
 
@@ -172,7 +153,6 @@ const StVine: int = 3
 
 #endregion
 
-
 #region Dash
 
 @export_group("Dash")
@@ -181,7 +161,7 @@ const StVine: int = 3
 @export var DashSpeed: float = 240.0
 @export var EndDashSpeed: float = 160.0
 @export var EndDashUpMult: float = 0.75
-@export var DashTime: float = 0.15
+@export var DashTime: float = 0.1
 @export var DashCooldown: float = 0.2
 @export var DashRefillCooldown: float = 0.1
 @export var DashCornerCorrection: int = 4
@@ -189,15 +169,9 @@ const StVine: int = 3
 @export var DashAttackTime: float = 0.3
 @export var DodgeSlideSpeedMult: float = 1.2
 
-@export_range(
-	0.0,
-	0.2,
-	0.005
-)
-var DashHitstopTime: float = 0.05
+@export_range(0.0, 0.2, 0.005) var DashHitstopTime: float = 0.05
 
 #endregion
-
 
 #region Vine
 
@@ -217,23 +191,15 @@ var DashHitstopTime: float = 0.05
 
 #endregion
 
-
 #region Launch
 
 @export_group("Launch")
 
-@export var LaunchedBoostCheckSpeedSq: float = (
-	100.0
-	* 100.0
-)
+@export var LaunchedBoostCheckSpeedSq: float = 100.0 * 100.0
 
-@export var LaunchedJumpCheckSpeedSq: float = (
-	220.0
-	* 220.0
-)
+@export var LaunchedJumpCheckSpeedSq: float = 220.0 * 220.0
 
 #endregion
-
 
 #region Environment
 
@@ -248,25 +214,53 @@ var DashHitstopTime: float = 0.05
 
 #endregion
 
+@export_group("Forgiveness")
+@export_range(0.0, 0.25, 0.005) var JumpBufferTime: float = 0.1
+@export_range(0.0, 0.25, 0.005) var DashBufferTime: float = 0.1
+@export_range(1, 4, 1) var WallSlideCheckDist: int = 1
+
+@export_group("Ducking")
+@export_range(1.0, 11.0, 1.0) var DuckHeight: float = 6.0
+@export var DuckFriction: float = 500.0
+
+@export_group("Platform Momentum")
+@export var LiftXCap: float = 250.0
+@export var LiftYCap: float = -130.0
+@export_range(0.0, 0.25, 0.005) var LiftSpeedGraceTime: float = 0.1
 
 #region Runtime
 
-var movement: PlayerMovement = (
-	PlayerMovement.new()
-)
+var movement: PlayerMovement = PlayerMovement.new()
 
 #endregion
 
 
 func _ready() -> void:
-	movement.setup(
-		self
-	)
+	movement.setup(self)
 
 
-func _physics_process(
-	delta: float
-) -> void:
-	movement.update(
-		delta
-	)
+func _physics_process(delta: float) -> void:
+	movement.update(delta)
+	velocity = movement.movement_state.Speed
+
+
+func _enter_tree() -> void:
+	add_to_group(PLAYER_GROUP)
+
+
+func get_death() -> PlayerDeath:
+	return get_node_or_null("Death") as PlayerDeath
+
+
+func get_ejection_bridge() -> PlayerColorEjectionBridge:
+	return get_node_or_null("Color/PlayerColorEjectionBridge") as PlayerColorEjectionBridge
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		movement.dispose()
+
+
+func _input(event: InputEvent) -> void:
+	if movement.player_input != null and movement.movement_enabled:
+		movement.player_input.capture_event(event)

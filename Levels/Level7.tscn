@@ -173,7 +173,7 @@ polygon = PackedVector2Array(101.79999, -35.999992, 101.79999, -31.999992, 141.7
 position = Vector2(-264, 22)
 polygon = PackedVector2Array(96, -38, 96, -30, 184, -30, 184, -38)
 
-[node name="Vanishin2" type="StaticBody2D" parent="StaticBody2D/CollisionPolygon2D10" unique_id=1285648541 node_paths=PackedStringArray("visual", "trigger_area")]
+[node name="Vanishin2" type="AnimatableBody2D" parent="StaticBody2D/CollisionPolygon2D10" unique_id=1285648541 node_paths=PackedStringArray("visual", "trigger_area")]
 position = Vector2(144, -78)
 collision_layer = 2
 collision_mask = 0
@@ -459,7 +459,7 @@ metadata/_edit_lock_ = true
 position = Vector2(-320, -8)
 scale = Vector2(-1, 1)
 
-[node name="Vanishin2" type="StaticBody2D" parent="Chunk2" unique_id=134663829 node_paths=PackedStringArray("visual", "trigger_area")]
+[node name="Vanishin2" type="AnimatableBody2D" parent="Chunk2" unique_id=134663829 node_paths=PackedStringArray("visual", "trigger_area")]
 position = Vector2(-8, -32)
 collision_layer = 2
 collision_mask = 0

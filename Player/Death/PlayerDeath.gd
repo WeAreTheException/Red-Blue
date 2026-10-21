@@ -1,13 +1,11 @@
 extends Node
 class_name PlayerDeath
 
-
 signal death_started
 signal death_finished
 
 signal respawn_started
 signal respawn_finished
-
 
 var player: PlayerRoot
 var respawn: PlayerRespawn
@@ -21,19 +19,11 @@ func _ready() -> void:
 
 	player = parent_node as PlayerRoot
 
-	if (
-		player == null
-		and parent_node != null
-	):
-		player = (
-			parent_node.get_parent()
-			as PlayerRoot
-		)
+	if player == null and parent_node != null:
+		player = (parent_node.get_parent() as PlayerRoot)
 
 	if player == null:
-		print(
-			"PLAYER DEATH ERROR: PLAYERROOT MISSING"
-		)
+		print("PLAYER DEATH ERROR: PLAYERROOT MISSING")
 		return
 
 	# Respawn can either be beside Death under
@@ -56,9 +46,7 @@ func _ready() -> void:
 			break
 
 
-func _input(
-	event: InputEvent
-) -> void:
+func _input(event: InputEvent) -> void:
 	if not event is InputEventKey:
 		return
 
@@ -84,9 +72,7 @@ func die() -> void:
 		return
 
 	if player == null:
-		print(
-			"PLAYER DIE BLOCKED: PLAYER MISSING"
-		)
+		print("PLAYER DIE BLOCKED: PLAYER MISSING")
 		return
 
 	is_dead = true
@@ -95,9 +81,7 @@ func die() -> void:
 
 	death_started.emit()
 
-	_broadcast_state(
-		&"DEAD"
-	)
+	_broadcast_state(&"DEAD")
 
 	_broadcast_death()
 
@@ -107,9 +91,7 @@ func die() -> void:
 	death_finished.emit()
 
 	if respawn == null:
-		print(
-			"PLAYER RESPAWN COMPONENT MISSING"
-		)
+		print("PLAYER RESPAWN COMPONENT MISSING")
 
 		player.movement.enable_movement()
 		is_dead = false
@@ -122,9 +104,7 @@ func die() -> void:
 		is_dead = false
 		return
 
-	_broadcast_state(
-		&"RESPAWN"
-	)
+	_broadcast_state(&"RESPAWN")
 
 	if feedback != null:
 		await feedback.play_respawn()
@@ -138,43 +118,28 @@ func die() -> void:
 	respawn_finished.emit()
 
 
-func _broadcast_state(
-	state_name: StringName
-) -> void:
-	var player_events := get_node_or_null(
-		"/root/PlayerEvents"
-	)
+func _broadcast_state(state_name: StringName) -> void:
+	var player_events := get_node_or_null("/root/PlayerEvents")
 
 	if player_events == null:
 		return
 
-	player_events.broadcast_movement_state(
-		player,
-		state_name
-	)
+	player_events.broadcast_movement_state(player, state_name)
 
 
 func _broadcast_death() -> void:
-	var player_events := get_node_or_null(
-		"/root/PlayerEvents"
-	)
+	var player_events := get_node_or_null("/root/PlayerEvents")
 
 	if player_events == null:
 		return
 
-	player_events.broadcast_player_died(
-		player
-	)
+	player_events.broadcast_player_died(player)
 
 
 func _broadcast_respawn() -> void:
-	var player_events := get_node_or_null(
-		"/root/PlayerEvents"
-	)
+	var player_events := get_node_or_null("/root/PlayerEvents")
 
 	if player_events == null:
 		return
 
-	player_events.broadcast_player_respawned(
-		player
-	)
+	player_events.broadcast_player_respawned(player)

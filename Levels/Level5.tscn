@@ -275,7 +275,7 @@ position = Vector2(140, 47.999996)
 color = Color(0.0627451, 0.05882353, 0.10980392, 1)
 polygon = PackedVector2Array(-76, -144, -76, -63.759193, -76, -55.999996, -68, -55.999996, -68, -47.999996, -60, -47.999996, -60, -31.999996, -60, 48.000004, -12, 48.000004, -12, -144)
 
-[node name="Vanishin2" type="StaticBody2D" parent="Chunk1" unique_id=1736691187 node_paths=PackedStringArray("visual", "trigger_area")]
+[node name="Vanishin2" type="AnimatableBody2D" parent="Chunk1" unique_id=1736691187 node_paths=PackedStringArray("visual", "trigger_area")]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("6_a4tlq")

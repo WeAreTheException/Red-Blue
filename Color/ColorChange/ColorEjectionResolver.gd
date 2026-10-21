@@ -1,11 +1,9 @@
 extends Node
 class_name ColorEjectionResolver
 
-
 @export_group("Search")
 
 @export var max_eject_distance: int = 96
-
 
 @export_group("Side Correction")
 
@@ -21,7 +19,6 @@ class_name ColorEjectionResolver
 # -> real ejection
 @export var side_correction_margin: int = 4
 
-
 @export_group("Nudge Up")
 
 # Maximum distance the resolver may move the player
@@ -31,8 +28,7 @@ class_name ColorEjectionResolver
 
 
 func get_overlapping_reactives(
-	bridge: PlayerColorEjectionBridge,
-	reactives: Array[Node]
+	bridge: PlayerColorEjectionBridge, reactives: Array[Node]
 ) -> Array[Node]:
 	var overlapping: Array[Node] = []
 
@@ -43,73 +39,42 @@ func get_overlapping_reactives(
 		if reactive == null:
 			continue
 
-		if not is_instance_valid(
-			reactive
-		):
+		if not is_instance_valid(reactive):
 			continue
 
-		if _player_overlaps_reactive(
-			bridge,
-			reactive,
-			Vector2.ZERO
-		):
-			overlapping.append(
-				reactive
-			)
+		if _player_overlaps_reactive(bridge, reactive, Vector2.ZERO):
+			overlapping.append(reactive)
 
 	return overlapping
 
 
 func resolve_escape(
-	bridge: PlayerColorEjectionBridge,
-	pending_reactives: Array[Node]
+	bridge: PlayerColorEjectionBridge, pending_reactives: Array[Node]
 ) -> Dictionary:
-	var failed_result := (
-		_failed_result()
-	)
+	var failed_result := _failed_result()
 
 	if bridge == null:
 		return failed_result
 
-	if not _overlaps_any_pending(
-		bridge,
-		pending_reactives,
-		Vector2.ZERO
-	):
+	if not _overlaps_any_pending(bridge, pending_reactives, Vector2.ZERO):
 		return failed_result
 
 	# Shallow overlap:
 	# push the player back OUT.
-	var side_result := (
-		_find_side_correction(
-			bridge,
-			pending_reactives
-		)
-	)
+	var side_result := _find_side_correction(bridge, pending_reactives)
 
-	if bool(
-		side_result.get(
-			"success",
-			false
-		)
-	):
+	if bool(side_result.get("success", false)):
 		return side_result
 
 	# Deep overlap:
 	# fit fully inside, then eject UP.
-	return _find_fitted_up_route(
-		bridge,
-		pending_reactives
-	)
+	return _find_fitted_up_route(bridge, pending_reactives)
 
 
 func _find_side_correction(
-	bridge: PlayerColorEjectionBridge,
-	pending_reactives: Array[Node]
+	bridge: PlayerColorEjectionBridge, pending_reactives: Array[Node]
 ) -> Dictionary:
-	var failed_result := (
-		_failed_result()
-	)
+	var failed_result := _failed_result()
 
 	if side_correction_margin <= 0:
 		return failed_result
@@ -118,91 +83,45 @@ func _find_side_correction(
 		if reactive == null:
 			continue
 
-		if not is_instance_valid(
-			reactive
-		):
+		if not is_instance_valid(reactive):
 			continue
 
-		if not _player_overlaps_reactive(
-			bridge,
-			reactive,
-			Vector2.ZERO
-		):
+		if not _player_overlaps_reactive(bridge, reactive, Vector2.ZERO):
 			continue
 
-		var outward_direction := (
-			_get_side_direction(
-				bridge,
-				reactive
-			)
-		)
+		var outward_direction := _get_side_direction(bridge, reactive)
 
 		if outward_direction == Vector2.ZERO:
 			continue
 
-		var outward_result := (
-			_find_outward_escape(
-				bridge,
-				pending_reactives,
-				outward_direction
-			)
-		)
+		var outward_result := _find_outward_escape(bridge, pending_reactives, outward_direction)
 
-		if not bool(
-			outward_result.get(
-				"success",
-				false
-			)
-		):
+		if not bool(outward_result.get("success", false)):
 			continue
 
-		var required_distance := int(
-			outward_result.get(
-				"distance",
-				0
-			)
-		)
+		var required_distance := int(outward_result.get("distance", 0))
 
-		if (
-			required_distance
-			<= side_correction_margin
-		):
+		if required_distance <= side_correction_margin:
 			return outward_result
 
 	return failed_result
 
 
 func _find_outward_escape(
-	bridge: PlayerColorEjectionBridge,
-	pending_reactives: Array[Node],
-	direction: Vector2
+	bridge: PlayerColorEjectionBridge, pending_reactives: Array[Node], direction: Vector2
 ) -> Dictionary:
-	var failed_result := (
-		_failed_result()
-	)
+	var failed_result := _failed_result()
 
 	if direction == Vector2.ZERO:
 		return failed_result
 
-	for distance in range(
-		1,
-		max_eject_distance + 1
-	):
-		var offset := (
-			direction
-			* float(distance)
-		)
+	for distance in range(1, max_eject_distance + 1):
+		var offset := direction * float(distance)
 
-		if _overlaps_any_pending(
-			bridge,
-			pending_reactives,
-			offset
-		):
+		if _overlaps_any_pending(bridge, pending_reactives, offset):
 			continue
 
-		if bridge.route_blocked_by_active_world(
-			offset
-		):
+		if bridge.route_blocked_by_active_world(offset):
 			continue
 
 		return {
@@ -217,8 +136,7 @@ func _find_outward_escape(
 
 
 func _find_fitted_up_route(
-	bridge: PlayerColorEjectionBridge,
-	pending_reactives: Array[Node]
+	bridge: PlayerColorEjectionBridge, pending_reactives: Array[Node]
 ) -> Dictionary:
 	var failed_result := {
 		"success": false,
@@ -229,78 +147,35 @@ func _find_fitted_up_route(
 		"nudge_offset": Vector2.ZERO,
 	}
 
-	for nudge_distance in range(
-		0,
-		max_nudge_distance + 1
-	):
+	for nudge_distance in range(0, max_nudge_distance + 1):
 		var offsets: Array[Vector2] = []
 
 		if nudge_distance == 0:
-			offsets.append(
-				Vector2.ZERO
-			)
+			offsets.append(Vector2.ZERO)
 
 		else:
-			offsets.append(
-				Vector2.LEFT
-				* float(nudge_distance)
-			)
+			offsets.append(Vector2.LEFT * float(nudge_distance))
 
-			offsets.append(
-				Vector2.RIGHT
-				* float(nudge_distance)
-			)
+			offsets.append(Vector2.RIGHT * float(nudge_distance))
 
 		for nudge_offset in offsets:
-			if (
-				nudge_offset != Vector2.ZERO
-				and bridge.route_blocked_by_active_world(
-					nudge_offset
-				)
-			):
+			if nudge_offset != Vector2.ZERO and bridge.route_blocked_by_active_world(nudge_offset):
 				continue
 
-			var fit_result := (
-				_get_horizontal_fit_range(
-					bridge,
-					pending_reactives,
-					nudge_offset
-				)
-			)
+			var fit_result := _get_horizontal_fit_range(bridge, pending_reactives, nudge_offset)
 
-			if not bool(
-				fit_result.get(
-					"success",
-					false
-				)
-			):
+			if not bool(fit_result.get("success", false)):
 				continue
 
-			for up_distance in range(
-				1,
-				max_eject_distance + 1
-			):
-				var up_offset := (
-					Vector2.UP
-					* float(up_distance)
-				)
+			for up_distance in range(1, max_eject_distance + 1):
+				var up_offset := Vector2.UP * float(up_distance)
 
-				var final_offset := (
-					nudge_offset
-					+ up_offset
-				)
+				var final_offset := nudge_offset + up_offset
 
-				if _overlaps_any_pending(
-					bridge,
-					pending_reactives,
-					final_offset
-				):
+				if _overlaps_any_pending(bridge, pending_reactives, final_offset):
 					continue
 
-				if bridge.route_blocked_by_active_world_from(
-					nudge_offset,
-					up_offset
-				):
+				if bridge.route_blocked_by_active_world_from(nudge_offset, up_offset):
 					continue
 
 				if nudge_offset == Vector2.ZERO:
@@ -310,14 +185,10 @@ func _find_fitted_up_route(
 						"direction": Vector2.UP,
 						"distance": up_distance,
 						"offset": up_offset,
-						"horizontal_min_x": fit_result.get(
-							"horizontal_min_x",
-							bridge.player.global_position.x
-						),
-						"horizontal_max_x": fit_result.get(
-							"horizontal_max_x",
-							bridge.player.global_position.x
-						),
+						"horizontal_min_x":
+						fit_result.get("horizontal_min_x", bridge.player.global_position.x),
+						"horizontal_max_x":
+						fit_result.get("horizontal_max_x", bridge.player.global_position.x),
 					}
 
 				return {
@@ -327,15 +198,13 @@ func _find_fitted_up_route(
 					"distance": up_distance,
 					"offset": final_offset,
 					"nudge_offset": nudge_offset,
-					"horizontal_min_x": fit_result.get(
-						"horizontal_min_x",
-						bridge.player.global_position.x
-						+ nudge_offset.x
+					"horizontal_min_x":
+					fit_result.get(
+						"horizontal_min_x", bridge.player.global_position.x + nudge_offset.x
 					),
-					"horizontal_max_x": fit_result.get(
-						"horizontal_max_x",
-						bridge.player.global_position.x
-						+ nudge_offset.x
+					"horizontal_max_x":
+					fit_result.get(
+						"horizontal_max_x", bridge.player.global_position.x + nudge_offset.x
 					),
 				}
 
@@ -343,33 +212,18 @@ func _find_fitted_up_route(
 
 
 func _get_horizontal_fit_range(
-	bridge: PlayerColorEjectionBridge,
-	reactives: Array[Node],
-	offset: Vector2
+	bridge: PlayerColorEjectionBridge, reactives: Array[Node], offset: Vector2
 ) -> Dictionary:
 	for reactive in reactives:
 		if reactive == null:
 			continue
 
-		if not is_instance_valid(
-			reactive
-		):
+		if not is_instance_valid(reactive):
 			continue
 
-		var result := (
-			_get_horizontal_fit_range_for_reactive(
-				bridge,
-				reactive,
-				offset
-			)
-		)
+		var result := _get_horizontal_fit_range_for_reactive(bridge, reactive, offset)
 
-		if bool(
-			result.get(
-				"success",
-				false
-			)
-		):
+		if bool(result.get("success", false)):
 			return result
 
 	return {
@@ -378,13 +232,9 @@ func _get_horizontal_fit_range(
 
 
 func _get_horizontal_fit_range_for_reactive(
-	bridge: PlayerColorEjectionBridge,
-	reactive: Node,
-	offset: Vector2
+	bridge: PlayerColorEjectionBridge, reactive: Node, offset: Vector2
 ) -> Dictionary:
-	var player_shape := (
-		bridge.get_player_collision_shape()
-	)
+	var player_shape := bridge.get_player_collision_shape()
 
 	if player_shape == null:
 		return {
@@ -401,98 +251,48 @@ func _get_horizontal_fit_range_for_reactive(
 			"success": false,
 		}
 
-	var player_transform := (
-		player_shape.global_transform
-	)
+	var player_transform := player_shape.global_transform
 
-	player_transform.origin += (
-		offset
-	)
+	player_transform.origin += (offset)
 
-	var player_bounds := (
-		_get_shape_world_bounds(
-			player_shape.shape,
-			player_transform
-		)
-	)
+	var player_bounds := _get_shape_world_bounds(player_shape.shape, player_transform)
 
-	var candidate_player_x := (
-		bridge.player.global_position.x
-		+ offset.x
-	)
+	var candidate_player_x := bridge.player.global_position.x + offset.x
 
-	var player_left_offset := (
-		player_bounds.position.x
-		- candidate_player_x
-	)
+	var player_left_offset := player_bounds.position.x - candidate_player_x
 
-	var player_right_offset := (
-		player_bounds.end.x
-		- candidate_player_x
-	)
+	var player_right_offset := player_bounds.end.x - candidate_player_x
 
-	if reactive.has_method(
-		"get_collision_polygons"
-	):
-		var polygon_result: Variant = (
-			reactive.call(
-				"get_collision_polygons"
-			)
-		)
+	if reactive.has_method("get_collision_polygons"):
+		var polygon_result: Variant = reactive.call("get_collision_polygons")
 
 		if polygon_result is Array:
 			for value in polygon_result:
-				var collision_polygon := (
-					value as CollisionPolygon2D
-				)
+				var collision_polygon := value as CollisionPolygon2D
 
 				if collision_polygon == null:
 					continue
 
-				if (
-					collision_polygon.polygon.size()
-					< 3
-				):
+				if collision_polygon.polygon.size() < 3:
 					continue
 
-				var bounds := (
-					_get_polygon_world_bounds(
-						collision_polygon
-					)
-				)
+				var bounds := _get_polygon_world_bounds(collision_polygon)
 
-				if not _bounds_fit_horizontally(
-					player_bounds,
-					bounds
-				):
+				if not _bounds_fit_horizontally(player_bounds, bounds):
 					continue
 
 				return {
 					"success": true,
-					"horizontal_min_x": (
-						bounds.position.x
-						- player_left_offset
-					),
-					"horizontal_max_x": (
-						bounds.end.x
-						- player_right_offset
-					),
+					"horizontal_min_x": bounds.position.x - player_left_offset,
+					"horizontal_max_x": bounds.end.x - player_right_offset,
 				}
 
-	if reactive.has_method(
-		"get_collision_shapes"
-	):
-		var shape_result: Variant = (
-			reactive.call(
-				"get_collision_shapes"
-			)
-		)
+	if reactive.has_method("get_collision_shapes"):
+		var shape_result: Variant = reactive.call("get_collision_shapes")
 
 		if shape_result is Array:
 			for value in shape_result:
-				var collision_shape := (
-					value as CollisionShape2D
-				)
+				var collision_shape := value as CollisionShape2D
 
 				if collision_shape == null:
 					continue
@@ -500,29 +300,17 @@ func _get_horizontal_fit_range_for_reactive(
 				if collision_shape.shape == null:
 					continue
 
-				var bounds := (
-					_get_shape_world_bounds(
-						collision_shape.shape,
-						collision_shape.global_transform
-					)
+				var bounds := _get_shape_world_bounds(
+					collision_shape.shape, collision_shape.global_transform
 				)
 
-				if not _bounds_fit_horizontally(
-					player_bounds,
-					bounds
-				):
+				if not _bounds_fit_horizontally(player_bounds, bounds):
 					continue
 
 				return {
 					"success": true,
-					"horizontal_min_x": (
-						bounds.position.x
-						- player_left_offset
-					),
-					"horizontal_max_x": (
-						bounds.end.x
-						- player_right_offset
-					),
+					"horizontal_min_x": bounds.position.x - player_left_offset,
+					"horizontal_max_x": bounds.end.x - player_right_offset,
 				}
 
 	return {
@@ -530,27 +318,17 @@ func _get_horizontal_fit_range_for_reactive(
 	}
 
 
-func _bounds_fit_horizontally(
-	player_bounds: Rect2,
-	block_bounds: Rect2
-) -> bool:
+func _bounds_fit_horizontally(player_bounds: Rect2, block_bounds: Rect2) -> bool:
 	const EPSILON: float = 0.01
 
 	return (
-		player_bounds.position.x
-		>= block_bounds.position.x - EPSILON
-		and player_bounds.end.x
-		<= block_bounds.end.x + EPSILON
+		player_bounds.position.x >= block_bounds.position.x - EPSILON
+		and player_bounds.end.x <= block_bounds.end.x + EPSILON
 	)
 
 
-func _get_side_direction(
-	bridge: PlayerColorEjectionBridge,
-	reactive: Node
-) -> Vector2:
-	var player_shape := (
-		bridge.get_player_collision_shape()
-	)
+func _get_side_direction(bridge: PlayerColorEjectionBridge, reactive: Node) -> Vector2:
+	var player_shape := bridge.get_player_collision_shape()
 
 	if player_shape == null:
 		return Vector2.ZERO
@@ -558,69 +336,38 @@ func _get_side_direction(
 	if player_shape.shape == null:
 		return Vector2.ZERO
 
-	var player_transform := (
-		player_shape.global_transform
-	)
+	var player_transform := player_shape.global_transform
 
-	var player_x := (
-		player_transform.origin.x
-	)
+	var player_x := player_transform.origin.x
 
-	if reactive.has_method(
-		"get_collision_polygons"
-	):
-		var polygon_result: Variant = (
-			reactive.call(
-				"get_collision_polygons"
-			)
-		)
+	if reactive.has_method("get_collision_polygons"):
+		var polygon_result: Variant = reactive.call("get_collision_polygons")
 
 		if polygon_result is Array:
 			for value in polygon_result:
-				var collision_polygon := (
-					value as CollisionPolygon2D
-				)
+				var collision_polygon := value as CollisionPolygon2D
 
 				if collision_polygon == null:
 					continue
 
-				if not _player_overlaps_polygon(
-					player_shape,
-					player_transform,
-					collision_polygon
-				):
+				if not _player_overlaps_polygon(player_shape, player_transform, collision_polygon):
 					continue
 
-				var bounds := (
-					_get_polygon_world_bounds(
-						collision_polygon
-					)
-				)
+				var bounds := _get_polygon_world_bounds(collision_polygon)
 
-				var center_x := (
-					bounds.position.x
-					+ bounds.size.x * 0.5
-				)
+				var center_x := bounds.position.x + bounds.size.x * 0.5
 
 				if player_x < center_x:
 					return Vector2.LEFT
 
 				return Vector2.RIGHT
 
-	if reactive.has_method(
-		"get_collision_shapes"
-	):
-		var shape_result: Variant = (
-			reactive.call(
-				"get_collision_shapes"
-			)
-		)
+	if reactive.has_method("get_collision_shapes"):
+		var shape_result: Variant = reactive.call("get_collision_shapes")
 
 		if shape_result is Array:
 			for value in shape_result:
-				var collision_shape := (
-					value as CollisionShape2D
-				)
+				var collision_shape := value as CollisionShape2D
 
 				if collision_shape == null:
 					continue
@@ -629,23 +376,15 @@ func _get_side_direction(
 					continue
 
 				if not collision_shape.shape.collide(
-					collision_shape.global_transform,
-					player_shape.shape,
-					player_transform
+					collision_shape.global_transform, player_shape.shape, player_transform
 				):
 					continue
 
-				var bounds := (
-					_get_shape_world_bounds(
-						collision_shape.shape,
-						collision_shape.global_transform
-					)
+				var bounds := _get_shape_world_bounds(
+					collision_shape.shape, collision_shape.global_transform
 				)
 
-				var center_x := (
-					bounds.position.x
-					+ bounds.size.x * 0.5
-				)
+				var center_x := bounds.position.x + bounds.size.x * 0.5
 
 				if player_x < center_x:
 					return Vector2.LEFT
@@ -656,37 +395,25 @@ func _get_side_direction(
 
 
 func _overlaps_any_pending(
-	bridge: PlayerColorEjectionBridge,
-	reactives: Array[Node],
-	offset: Vector2
+	bridge: PlayerColorEjectionBridge, reactives: Array[Node], offset: Vector2
 ) -> bool:
 	for reactive in reactives:
 		if reactive == null:
 			continue
 
-		if not is_instance_valid(
-			reactive
-		):
+		if not is_instance_valid(reactive):
 			continue
 
-		if _player_overlaps_reactive(
-			bridge,
-			reactive,
-			offset
-		):
+		if _player_overlaps_reactive(bridge, reactive, offset):
 			return true
 
 	return false
 
 
 func _player_overlaps_reactive(
-	bridge: PlayerColorEjectionBridge,
-	reactive: Node,
-	offset: Vector2
+	bridge: PlayerColorEjectionBridge, reactive: Node, offset: Vector2
 ) -> bool:
-	var player_shape := (
-		bridge.get_player_collision_shape()
-	)
+	var player_shape := bridge.get_player_collision_shape()
 
 	if player_shape == null:
 		return false
@@ -694,53 +421,29 @@ func _player_overlaps_reactive(
 	if player_shape.shape == null:
 		return false
 
-	var player_transform := (
-		player_shape.global_transform
-	)
+	var player_transform := player_shape.global_transform
 
-	player_transform.origin += (
-		offset
-	)
+	player_transform.origin += (offset)
 
-	if reactive.has_method(
-		"get_collision_polygons"
-	):
-		var polygon_result: Variant = (
-			reactive.call(
-				"get_collision_polygons"
-			)
-		)
+	if reactive.has_method("get_collision_polygons"):
+		var polygon_result: Variant = reactive.call("get_collision_polygons")
 
 		if polygon_result is Array:
 			for value in polygon_result:
-				var collision_polygon := (
-					value as CollisionPolygon2D
-				)
+				var collision_polygon := value as CollisionPolygon2D
 
 				if collision_polygon == null:
 					continue
 
-				if _player_overlaps_polygon(
-					player_shape,
-					player_transform,
-					collision_polygon
-				):
+				if _player_overlaps_polygon(player_shape, player_transform, collision_polygon):
 					return true
 
-	if reactive.has_method(
-		"get_collision_shapes"
-	):
-		var shape_result: Variant = (
-			reactive.call(
-				"get_collision_shapes"
-			)
-		)
+	if reactive.has_method("get_collision_shapes"):
+		var shape_result: Variant = reactive.call("get_collision_shapes")
 
 		if shape_result is Array:
 			for value in shape_result:
-				var collision_shape := (
-					value as CollisionShape2D
-				)
+				var collision_shape := value as CollisionShape2D
 
 				if collision_shape == null:
 					continue
@@ -749,9 +452,7 @@ func _player_overlaps_reactive(
 					continue
 
 				if collision_shape.shape.collide(
-					collision_shape.global_transform,
-					player_shape.shape,
-					player_transform
+					collision_shape.global_transform, player_shape.shape, player_transform
 				):
 					return true
 
@@ -769,166 +470,79 @@ func _player_overlaps_polygon(
 	if collision_polygon.polygon.size() < 3:
 		return false
 
-	var convex_parts: Array = (
-		Geometry2D.decompose_polygon_in_convex(
-			collision_polygon.polygon
-		)
-	)
+	var convex_parts: Array = Geometry2D.decompose_polygon_in_convex(collision_polygon.polygon)
 
 	for convex_part in convex_parts:
-		var convex_points: PackedVector2Array = (
-			convex_part
-		)
+		var convex_points: PackedVector2Array = convex_part
 
 		if convex_points.size() < 3:
 			continue
 
-		var polygon_shape := (
-			ConvexPolygonShape2D.new()
-		)
+		var polygon_shape := ConvexPolygonShape2D.new()
 
-		polygon_shape.points = (
-			convex_points
-		)
+		polygon_shape.points = (convex_points)
 
 		if polygon_shape.collide(
-			collision_polygon.global_transform,
-			player_shape.shape,
-			player_transform
+			collision_polygon.global_transform, player_shape.shape, player_transform
 		):
 			return true
 
 	return false
 
 
-func _get_polygon_world_bounds(
-	collision_polygon: CollisionPolygon2D
-) -> Rect2:
-	var points := (
-		collision_polygon.polygon
-	)
+func _get_polygon_world_bounds(collision_polygon: CollisionPolygon2D) -> Rect2:
+	var points := collision_polygon.polygon
 
-	var first_point := (
-		collision_polygon.global_transform
-		* points[0]
-	)
+	var first_point := collision_polygon.global_transform * points[0]
 
 	var min_x := first_point.x
 	var max_x := first_point.x
 	var min_y := first_point.y
 	var max_y := first_point.y
 
-	for i in range(
-		1,
-		points.size()
-	):
-		var point := (
-			collision_polygon.global_transform
-			* points[i]
-		)
+	for i in range(1, points.size()):
+		var point := collision_polygon.global_transform * points[i]
 
-		min_x = minf(
-			min_x,
-			point.x
-		)
+		min_x = minf(min_x, point.x)
 
-		max_x = maxf(
-			max_x,
-			point.x
-		)
+		max_x = maxf(max_x, point.x)
 
-		min_y = minf(
-			min_y,
-			point.y
-		)
+		min_y = minf(min_y, point.y)
 
-		max_y = maxf(
-			max_y,
-			point.y
-		)
+		max_y = maxf(max_y, point.y)
 
-	return Rect2(
-		Vector2(
-			min_x,
-			min_y
-		),
-		Vector2(
-			max_x - min_x,
-			max_y - min_y
-		)
-	)
+	return Rect2(Vector2(min_x, min_y), Vector2(max_x - min_x, max_y - min_y))
 
 
-func _get_shape_world_bounds(
-	shape: Shape2D,
-	transform: Transform2D
-) -> Rect2:
-	var local_rect := (
-		shape.get_rect()
-	)
+func _get_shape_world_bounds(shape: Shape2D, transform: Transform2D) -> Rect2:
+	var local_rect := shape.get_rect()
 
 	var corners: Array[Vector2] = [
 		local_rect.position,
-		Vector2(
-			local_rect.end.x,
-			local_rect.position.y
-		),
+		Vector2(local_rect.end.x, local_rect.position.y),
 		local_rect.end,
-		Vector2(
-			local_rect.position.x,
-			local_rect.end.y
-		),
+		Vector2(local_rect.position.x, local_rect.end.y),
 	]
 
-	var first_point := (
-		transform
-		* corners[0]
-	)
+	var first_point := transform * corners[0]
 
 	var min_x := first_point.x
 	var max_x := first_point.x
 	var min_y := first_point.y
 	var max_y := first_point.y
 
-	for i in range(
-		1,
-		corners.size()
-	):
-		var point := (
-			transform
-			* corners[i]
-		)
+	for i in range(1, corners.size()):
+		var point := transform * corners[i]
 
-		min_x = minf(
-			min_x,
-			point.x
-		)
+		min_x = minf(min_x, point.x)
 
-		max_x = maxf(
-			max_x,
-			point.x
-		)
+		max_x = maxf(max_x, point.x)
 
-		min_y = minf(
-			min_y,
-			point.y
-		)
+		min_y = minf(min_y, point.y)
 
-		max_y = maxf(
-			max_y,
-			point.y
-		)
+		max_y = maxf(max_y, point.y)
 
-	return Rect2(
-		Vector2(
-			min_x,
-			min_y
-		),
-		Vector2(
-			max_x - min_x,
-			max_y - min_y
-		)
-	)
+	return Rect2(Vector2(min_x, min_y), Vector2(max_x - min_x, max_y - min_y))
 
 
 func _failed_result() -> Dictionary:

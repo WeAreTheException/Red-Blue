@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="1_0mr58"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="1_tfmp2"]
+[ext_resource type="PackedScene" uid="uid://cwfelfeptw3w8" path="res://Player.tscn" id="9_n7rko"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="16_l2wyi"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="17_kr07x"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="18_q4w7k"]
@@ -91,7 +92,7 @@ polygon = PackedVector2Array(40, 56, 96, 56, 96, 64, 40, 64)
 [node name="Chunk2" type="CollisionPolygon2D" parent="Environment/Blue" unique_id=712504917]
 polygon = PackedVector2Array(-120, -24, -120, -32, -64, -32, -64, -24)
 
-[node name="Vanishin2" type="StaticBody2D" parent="Environment" unique_id=900849085 node_paths=PackedStringArray("visual", "trigger_area")]
+[node name="Vanishin2" type="AnimatableBody2D" parent="Environment" unique_id=900849085 node_paths=PackedStringArray("visual", "trigger_area")]
 position = Vector2(64, 16)
 collision_layer = 2
 collision_mask = 0
@@ -124,7 +125,6 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("16_l2wyi")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Sprite2D13" type="Sprite2D" parent="Environment/Spikes" unique_id=899958403]
@@ -355,7 +355,6 @@ position = Vector2(177, -40)
 collision_layer = 2
 script = ExtResource("16_l2wyi")
 hostile = true
-hostile_contact_margin = 0.1
 metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="Environment/Spikes2" unique_id=1063012652]
@@ -678,3 +677,6 @@ visible = false
 points = PackedVector2Array(32, -96, 32, -84, 392, -84, 392, 84, -152, 85, -152, -84, 16, -84, 16, -96)
 width = 1.0
 default_color = Color(0, 0, 0, 1)
+
+[node name="Player" parent="." unique_id=489423423 instance=ExtResource("9_n7rko")]
+position = Vector2(-136, 64)

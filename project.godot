@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Red&Blue"
-run/main_scene="uid://c2l8pri7pgm10"
+run/main_scene="res://Levels/Chapter_1/Level4.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 run/max_fps=60
 
@@ -101,4 +101,3 @@ GRAB={
 
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0.5176471, 0.6039216, 0.69411767, 1)
-2d/snap/snap_2d_transforms_to_pixel=true

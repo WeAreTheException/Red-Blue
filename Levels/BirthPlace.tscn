@@ -1,29 +1,9 @@
 [gd_scene format=3 uid="uid://bturem0eegs73"]
 
-[ext_resource type="Script" uid="uid://cinnwvetldlig" path="res://Player/PlayerRoot.gd" id="1_l37n1"]
-[ext_resource type="Script" uid="uid://bvfn3luehsnsy" path="res://Player/Death/PlayerDeath.gd" id="2_l37n1"]
-[ext_resource type="Script" uid="uid://dnnryo3gsh8pu" path="res://Player/Death/DeathFeedback.gd" id="3_xv7f0"]
-[ext_resource type="Script" uid="uid://bowyg8xpm8a5h" path="res://Player/Respawn/PlayerRespawn.gd" id="4_4htjr"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_6g11n"]
-[ext_resource type="Script" uid="uid://dtkl3wqummjce" path="res://Color/ColorChange/ColorSystemRoot.gd" id="7_8tuvi"]
-[ext_resource type="Script" uid="uid://crongour54um4" path="res://Player/MovementSFX/PlayerMovementSFX.gd" id="7_arsq6"]
-[ext_resource type="Script" uid="uid://crllsr20fv40p" path="res://Color/ColorChange/ColorState.gd" id="7_tc4kj"]
-[ext_resource type="Script" uid="uid://bi0lyeuxnc8dh" path="res://Color/ColorChange/ColorEjectionResolver.gd" id="8_ipy5m"]
-[ext_resource type="Script" uid="uid://bla5jhlpbksb4" path="res://Color/ColorChange/PlayerColorController.gd" id="9_nkd7i"]
-[ext_resource type="AudioStream" uid="uid://b4ve7k26shd2q" path="res://Sound/Sfx/Dash.mp3" id="10_arsq6"]
-[ext_resource type="Script" uid="uid://c0xmcdujgwai2" path="res://Color/ColorChange/PlayerColorEjectionBridge.gd" id="10_erifg"]
-[ext_resource type="Shader" uid="uid://dufb8e2va55dh" path="res://Shaders/Character.gdshader" id="10_mtwqn"]
-[ext_resource type="Script" uid="uid://wmagouydoylm" path="res://Player/PlayerOutline.gd" id="11_rkoof"]
-[ext_resource type="Script" uid="uid://c7i4l0nrk4ryw" path="res://Color/ColorChange/HitstopController.gd" id="12_5tbh7"]
-[ext_resource type="Script" uid="uid://brgsaiua8sfhw" path="res://Player/PlayerMovement/PlayerStateDebugLabel.gd" id="13_x5dqp"]
+[ext_resource type="Script" uid="uid://brgsaiua8sfhw" path="res://Player/Movement/PlayerStateDebugLabel.gd" id="13_x5dqp"]
+[ext_resource type="Texture2D" uid="uid://bw0akwr5dnplj" path="res://pixel_character_80x80.png" id="15_uhfn4"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="16_4dq5s"]
-[ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/PlayerTrail.gd" id="17_wjnlq"]
-[ext_resource type="Texture2D" uid="uid://dkphu7hbt7ujh" path="res://Combat/Bullet/Frames/Slash_color1_frame1.png" id="18_waxww"]
-[ext_resource type="Texture2D" uid="uid://dwbwaoimck1gc" path="res://Combat/Bullet/Frames/Slash_color1_frame2.png" id="19_u6xav"]
-[ext_resource type="Texture2D" uid="uid://2ntjaitlghyy" path="res://Combat/Bullet/Frames/Slash_color1_frame3.png" id="20_fje5o"]
-[ext_resource type="Texture2D" uid="uid://btj5sorkcxdyg" path="res://Combat/Bullet/Frames/Slash_color1_frame4.png" id="21_mtwqn"]
-[ext_resource type="Script" uid="uid://cqhqpt65cnakb" path="res://Combat/Melee/Melee/MeleeVisual.gd" id="22_rkoof"]
-[ext_resource type="Script" uid="uid://dhaj2ykn3fx0h" path="res://Combat/Melee/Melee/PlayerMelee.gd" id="23_kypk3"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="24_waxww"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="25_kypk3"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
@@ -34,39 +14,7 @@
 [ext_resource type="Shader" uid="uid://dm2rh7fp1ytea" path="res://Levels/ColorBlock.gdshader" id="31_rci58"]
 [ext_resource type="Shader" uid="uid://dodwixx1bgfrb" path="res://Levels/DiamondsMoving.gdshader" id="32_l15m5"]
 [ext_resource type="Shader" uid="uid://oqb5nxm3obm6" path="res://Levels/Snow.gdshader" id="34_0fyv5"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
-size = Vector2(8, 11)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_seaed"]
-shader = ExtResource("10_mtwqn")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/outline_size = 1.0
-shader_parameter/rect_size = Vector2(8, 11)
-shader_parameter/outline_enabled = false
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_1fvdo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("18_waxww")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_u6xav")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_fje5o")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_mtwqn")
-}, {
-"duration": 1.0,
-"texture": null
-}],
-"loop": false,
-"name": &"melee",
-"speed": 12.0
-}]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="PlayerScene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhnrm"]
 size = Vector2(480, 8)
@@ -92,79 +40,6 @@ shader_parameter/rect_size = Vector2(32, 24)
 shader_parameter/border_gap = 4.0
 shader_parameter/border_size = 1.0
 shader_parameter/border_color = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rci58"]
-shader = ExtResource("31_rci58")
-shader_parameter/content_size = Vector2(24, 36)
-shader_parameter/outline_size = 1.0
-shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
-shader_parameter/corner_radius = 4.0
-shader_parameter/corner_pixel_size = 1.0
-shader_parameter/side_distortion_amount = 1.5
-shader_parameter/vertical_distortion_amount = 0.8
-shader_parameter/distortion_speed = 0.65
-shader_parameter/distortion_frequency = 1.0
-shader_parameter/minimum_squeeze = 0.15
-shader_parameter/corner_stability = 0.55
-shader_parameter/distortion_pixel_step = 0.5
-shader_parameter/distortion_seed = 1.0
-shader_parameter/top_color = Color(0.99996454, 0.47343045, 0.4453941, 1)
-shader_parameter/bottom_color = Color(0.7254902, 0, 0.24313726, 1)
-shader_parameter/dot_color = Color(1, 1, 1, 1)
-shader_parameter/dot_density = 24.0
-shader_parameter/top_dot_radius = 0.02999999932944
-shader_parameter/bottom_dot_radius = 0.1999999955296
-shader_parameter/top_dot_strength = 0.499999988824
-shader_parameter/bottom_dot_strength = 0.249999994412
-shader_parameter/halftone_curve = 0.90000001341108
-shader_parameter/band_width = 0.1
-shader_parameter/band_softness = 0.3
-shader_parameter/band_dot_color = Color(0.4509804, 0.019607844, 0.039215688, 1)
-shader_parameter/band_color_strength = 0.8
-shader_parameter/band_motion_amount = 0.4
-shader_parameter/diamond_color = Color(1, 0.54901963, 0.54901963, 1)
-shader_parameter/diamond_spacing = 2.0
-shader_parameter/diamond_softness = 0.20000000298023
-shader_parameter/diamond_opacity = 0.45
-shader_parameter/min_diamond_size = 0.18
-shader_parameter/max_diamond_size = 0.39999999105921
-shader_parameter/diamond_size_speed = 0.3
-shader_parameter/stagger_speed = 0.90000001341108
-shader_parameter/rise_speed = 4.0
-shader_parameter/life_speed = 0.35
-shader_parameter/spawn_chance = 0.10999999754128
-shader_parameter/fade_amount = 0.17999999597664
-shader_parameter/opacity_randomness = 0.3
-shader_parameter/inner_border_gap = 2.0
-shader_parameter/inner_border_size = 1.0
-shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
-shader_parameter/inner_border_corner_radius = 3.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l15m5"]
-shader = ExtResource("32_l15m5")
-shader_parameter/rect_size = Vector2(24, 32)
-shader_parameter/diamond_color = Color(1, 0.55, 0.55, 1)
-shader_parameter/diamond_spacing = 2.0
-shader_parameter/diamond_softness = 0.20000000298023
-shader_parameter/diamond_opacity = 0.4499999899416
-shader_parameter/min_diamond_size = 0.18
-shader_parameter/max_diamond_size = 0.33999999240033
-shader_parameter/diamond_size_speed = 0.3
-shader_parameter/stagger_speed = 0.90000001341108
-shader_parameter/rise_speed = 4.0
-shader_parameter/life_speed = 0.35
-shader_parameter/spawn_chance = 0.10999999754128
-shader_parameter/fade_amount = 0.17999999597664
-shader_parameter/opacity_randomness = 0.3
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fyv5"]
-shader = ExtResource("31_1fvdo")
-shader_parameter/rect_size = Vector2(24, 36)
-shader_parameter/border_gap = 3.0
-shader_parameter/border_size = 1.0
-shader_parameter/border_color = Color(0, 0, 0, 0.05882353)
-shader_parameter/corner_radius = 3.0
-shader_parameter/corner_pixel_size = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vchah"]
 shader = ExtResource("31_rci58")
@@ -213,6 +88,32 @@ shader_parameter/inner_border_size = 1.0
 shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
 shader_parameter/inner_border_corner_radius = 3.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l15m5"]
+shader = ExtResource("32_l15m5")
+shader_parameter/rect_size = Vector2(24, 32)
+shader_parameter/diamond_color = Color(1, 0.55, 0.55, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.4499999899416
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.33999999240033
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.90000001341108
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.10999999754128
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fyv5"]
+shader = ExtResource("31_1fvdo")
+shader_parameter/rect_size = Vector2(24, 36)
+shader_parameter/border_gap = 3.0
+shader_parameter/border_size = 1.0
+shader_parameter/border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/corner_radius = 3.0
+shader_parameter/corner_pixel_size = 1.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jvh8h"]
 shader = ExtResource("34_0fyv5")
 shader_parameter/snow_density = 0.75
@@ -229,108 +130,62 @@ shader_parameter/pixel_size = 3.0
 shader_parameter/cell_size = 92.0
 shader_parameter/snow_color = Color(1, 1, 1, 0.5411765)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fyv5"]
+size = Vector2(22, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rci58"]
+shader = ExtResource("31_rci58")
+shader_parameter/content_size = Vector2(24, 36)
+shader_parameter/outline_size = 1.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/side_distortion_amount = 1.5
+shader_parameter/vertical_distortion_amount = 0.8
+shader_parameter/distortion_speed = 0.65
+shader_parameter/distortion_frequency = 1.0
+shader_parameter/minimum_squeeze = 0.15
+shader_parameter/corner_stability = 0.55
+shader_parameter/distortion_pixel_step = 0.5
+shader_parameter/distortion_seed = 1.0
+shader_parameter/top_color = Color(0.99996454, 0.47343045, 0.4453941, 1)
+shader_parameter/bottom_color = Color(0.7254902, 0, 0.24313726, 1)
+shader_parameter/dot_color = Color(1, 1, 1, 1)
+shader_parameter/dot_density = 24.0
+shader_parameter/top_dot_radius = 0.02999999932944
+shader_parameter/bottom_dot_radius = 0.1999999955296
+shader_parameter/top_dot_strength = 0.499999988824
+shader_parameter/bottom_dot_strength = 0.249999994412
+shader_parameter/halftone_curve = 0.90000001341108
+shader_parameter/band_width = 0.1
+shader_parameter/band_softness = 0.3
+shader_parameter/band_dot_color = Color(0.4509804, 0.019607844, 0.039215688, 1)
+shader_parameter/band_color_strength = 0.8
+shader_parameter/band_motion_amount = 0.4
+shader_parameter/diamond_color = Color(1, 0.54901963, 0.54901963, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.45
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.39999999105921
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.90000001341108
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.10999999754128
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
+shader_parameter/inner_border_gap = 2.0
+shader_parameter/inner_border_size = 1.0
+shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/inner_border_corner_radius = 3.0
+
 [node name="BirthPlace" type="Node2D" unique_id=513358353]
 
-[node name="Player3" type="CharacterBody2D" parent="." unique_id=634768225 node_paths=PackedStringArray("player_visual")]
+[node name="Player3" parent="." unique_id=634768225 instance=ExtResource("PlayerScene")]
 top_level = true
 z_index = 10
 position = Vector2(8, 72)
-collision_mask = 2
-script = ExtResource("1_l37n1")
-player_visual = NodePath("CharacterRect")
-MaxFall = 120.0
-JumpSpeed = -110.0
-DashTime = 0.1
-
-[node name="DashPixel" type="Sprite2D" parent="Player3" unique_id=213848133]
-metadata/_edit_lock_ = true
-
-[node name="DashTrail" type="Node2D" parent="Player3" unique_id=1191856364 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
-script = ExtResource("17_wjnlq")
-trail_template = NodePath("../Line2D")
-trail_lifetime = 1.0
-max_points = 15
-minimum_point_distance = 12.0
-trail_color = Color(0.66656864, 0.6665687, 0.6665685, 0.74509805)
-pixel_template = NodePath("../DashPixel")
-pixels_per_dash = 4
-afterimage_template = NodePath("../CharacterRect")
-afterimage_lifetime = 0.2
-metadata/_edit_lock_ = true
-
-[node name="Line2D" type="Line2D" parent="Player3" unique_id=271883380]
-z_index = -1
-position = Vector2(0, -6)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player3" unique_id=1389538602]
-position = Vector2(0, -5.5)
-shape = SubResource("RectangleShape2D_kypk3")
-metadata/_edit_lock_ = true
-
-[node name="CharacterRect" type="ColorRect" parent="Player3" unique_id=1471253335]
-material = SubResource("ShaderMaterial_seaed")
-offset_left = -4.0
-offset_top = -11.0
-offset_right = 4.0
-color = Color(0.8687545, 0, 0.22967622, 1)
-script = ExtResource("11_rkoof")
-red_outline_color = Color(0.92941177, 0.627451, 0.19215687, 1)
-blue_outline_color = Color(0.92941177, 0.41568628, 0.58431375, 1)
-metadata/_edit_lock_ = true
-
-[node name="Respawn" type="Node" parent="Player3" unique_id=1641281169]
-script = ExtResource("4_4htjr")
-
-[node name="Death" type="Node" parent="Player3" unique_id=856037527]
-script = ExtResource("2_l37n1")
-
-[node name="DeathFeedback" type="Node" parent="Player3/Death" unique_id=1461460923]
-script = ExtResource("3_xv7f0")
-
-[node name="States" type="Node" parent="Player3" unique_id=966256568]
-
-[node name="Color" type="Node" parent="Player3" unique_id=873603386]
-
-[node name="PlayerColorController" type="Node" parent="Player3/Color" unique_id=1099813509 node_paths=PackedStringArray("player_visual")]
-script = ExtResource("9_nkd7i")
-player_visual = NodePath("../../CharacterRect")
-red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
-blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
-inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
-
-[node name="PlayerColorEjectionBridge" type="Node" parent="Player3/Color" unique_id=674978463 node_paths=PackedStringArray("player_collision_shape")]
-script = ExtResource("10_erifg")
-player_collision_shape = NodePath("../../CollisionShape2D")
-travel_acceleration = 750.0
-max_travel_speed = 1000.0
-exit_speed = 150.0
-pre_ejection_pause_time = 0.05
-lift_boost_cap = 50.0
-ejection_hazard_grace_time = 0.1
-
-[node name="PlayerColorEjectionFX" type="Node" parent="Player3/Color" unique_id=94221670]
-
-[node name="SFX" type="Node" parent="Player3" unique_id=777130170 node_paths=PackedStringArray("dash_sfx")]
-script = ExtResource("7_arsq6")
-dash_sfx = NodePath("Dash")
-
-[node name="Dash" type="AudioStreamPlayer" parent="Player3/SFX" unique_id=267265983]
-stream = ExtResource("10_arsq6")
-volume_db = -4.0
-pitch_scale = 1.1
-
-[node name="melee" type="AnimatedSprite2D" parent="Player3" unique_id=701772141]
-sprite_frames = SubResource("SpriteFrames_1fvdo")
-animation = &"melee"
-script = ExtResource("22_rkoof")
-metadata/_edit_lock_ = true
-
-[node name="PlayerMelee" type="Node2D" parent="Player3" unique_id=1085555965 node_paths=PackedStringArray("melee_visual")]
-script = ExtResource("23_kypk3")
-melee_visual = NodePath("../melee")
-metadata/_custom_type_script = "uid://dhaj2ykn3fx0h"
-metadata/_edit_lock_ = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1526362816]
 
@@ -413,24 +268,6 @@ stream = ExtResource("5_6g11n")
 volume_db = -20.558
 
 [node name="ColorStuff" type="Node" parent="." unique_id=206227053]
-
-[node name="ColorSystemRoot" type="Node" parent="ColorStuff" unique_id=84076866 node_paths=PackedStringArray("color_state", "ejection_resolver")]
-script = ExtResource("7_8tuvi")
-color_state = NodePath("ColorState")
-ejection_resolver = NodePath("ColorEjectionResolver")
-metadata/_custom_type_script = "uid://dtkl3wqummjce"
-
-[node name="ColorState" type="Node" parent="ColorStuff/ColorSystemRoot" unique_id=1902587845]
-script = ExtResource("7_tc4kj")
-metadata/_custom_type_script = "uid://crllsr20fv40p"
-
-[node name="ColorEjectionResolver" type="Node" parent="ColorStuff/ColorSystemRoot" unique_id=1165709113]
-script = ExtResource("8_ipy5m")
-metadata/_custom_type_script = "uid://bi0lyeuxnc8dh"
-
-[node name="HitstopController" type="Node" parent="ColorStuff/ColorSystemRoot" unique_id=1845467371]
-script = ExtResource("12_5tbh7")
-metadata/_custom_type_script = "uid://c7i4l0nrk4ryw"
 
 [node name="Label" type="Label" parent="." unique_id=185999907]
 visible = false
@@ -528,25 +365,6 @@ polygon = PackedVector2Array(-39.2, -44, -15.200001, -44, -15.200001, -12, -39.2
 position = Vector2(23.2, 52)
 polygon = PackedVector2Array(-39.2, -12, -15.200001, -12, -15.200001, -44, -39.2, -44)
 
-[node name="RedBlock" type="ColorRect" parent="." unique_id=1201693739]
-material = SubResource("ShaderMaterial_rci58")
-offset_left = -56.0
-offset_right = -32.0
-offset_bottom = 32.0
-
-[node name="ColorRect2" type="ColorRect" parent="RedBlock" unique_id=778946250]
-visible = false
-material = SubResource("ShaderMaterial_l15m5")
-layout_mode = 0
-offset_right = 24.0
-offset_bottom = 32.0
-
-[node name="ColorRect3" type="ColorRect" parent="RedBlock" unique_id=896222442]
-material = SubResource("ShaderMaterial_0fyv5")
-layout_mode = 0
-offset_right = 24.0
-offset_bottom = 32.0
-
 [node name="RedBlock2" type="ColorRect" parent="." unique_id=1462661143]
 material = SubResource("ShaderMaterial_vchah")
 offset_left = -88.0
@@ -572,3 +390,22 @@ offset_left = -168.0
 offset_top = -184.0
 offset_right = 328.0
 offset_bottom = 88.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1397012370]
+position = Vector2(-56, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=28847919]
+position = Vector2(12, 16)
+shape = SubResource("RectangleShape2D_0fyv5")
+
+[node name="RedBlock" type="ColorRect" parent="StaticBody2D" unique_id=1201693739]
+material = SubResource("ShaderMaterial_rci58")
+offset_right = 24.0
+offset_bottom = 32.0
+
+[node name="PixelCharacter80x80" type="Sprite2D" parent="." unique_id=1073718404]
+position = Vector2(-8, 64)
+scale = Vector2(0.2, 0.20000002)
+texture = ExtResource("15_uhfn4")

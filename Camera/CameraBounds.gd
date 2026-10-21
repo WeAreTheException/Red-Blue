@@ -1,39 +1,21 @@
 extends Area2D
 class_name CameraBounds
 
-
 const CAMERA_BOUNDS_GROUP: StringName = &"camera_bounds"
 
+enum HorizontalMode { LOCKED, STEP, FOLLOW }
 
-enum HorizontalMode {
-	LOCKED,
-	STEP,
-	FOLLOW
-}
-
-
-enum VerticalMode {
-	LOCKED,
-	DEAD_ZONE,
-	FOLLOW
-}
-
+enum VerticalMode { LOCKED, DEAD_ZONE, FOLLOW }
 
 @export_group("References")
 
 @export var bounds_shape: CollisionShape2D
 
-
 @export_group("Camera Movement")
 
-@export var horizontal_mode: HorizontalMode = (
-	HorizontalMode.STEP
-)
+@export var horizontal_mode: HorizontalMode = HorizontalMode.STEP
 
-@export var vertical_mode: VerticalMode = (
-	VerticalMode.DEAD_ZONE
-)
-
+@export var vertical_mode: VerticalMode = VerticalMode.DEAD_ZONE
 
 @export_group("Horizontal Step")
 
@@ -46,7 +28,6 @@ enum VerticalMode {
 
 # Normal cinematic duration of a camera chunk.
 @export var horizontal_step_time: float = 1.5
-
 
 @export_group("Horizontal Look Ahead")
 
@@ -67,7 +48,6 @@ enum VerticalMode {
 # when horizontal movement stops.
 @export var look_ahead_release_speed: float = 45.0
 
-
 @export_group("Horizontal Follow")
 
 # How far the player can move left/right
@@ -75,7 +55,6 @@ enum VerticalMode {
 @export var horizontal_follow_dead_zone_px: float = 8.0
 
 @export var horizontal_follow_speed: float = 8.0
-
 
 @export_group("Catch Up")
 
@@ -97,11 +76,9 @@ enum VerticalMode {
 # Emergency catch-up reacts more quickly.
 @export var emergency_catch_up_response_speed: float = 28.0
 
-
 @export_group("Debug")
 
-@warning_ignore("shadowed_global_identifier")
-@export var print_debug: bool = false
+@warning_ignore("shadowed_global_identifier") @export var print_debug: bool = false
 
 
 func _ready() -> void:
@@ -111,95 +88,52 @@ func _ready() -> void:
 	monitoring = false
 	monitorable = false
 
-	add_to_group(
-		CAMERA_BOUNDS_GROUP
-	)
+	add_to_group(CAMERA_BOUNDS_GROUP)
 
 	if bounds_shape == null:
 		bounds_shape = _find_bounds_shape()
 
 	if bounds_shape == null:
-		push_error(
-			"CameraBounds: CollisionShape2D missing."
-		)
+		push_error("CameraBounds: CollisionShape2D missing.")
 		return
 
 	if not bounds_shape.shape is RectangleShape2D:
-		push_error(
-			"CameraBounds: Shape must be RectangleShape2D."
-		)
+		push_error("CameraBounds: Shape must be RectangleShape2D.")
 		return
 
 	bounds_shape.disabled = true
 
 	if print_debug:
-		print(
-			"CAMERA BOUNDS READY: ",
-			get_global_rect()
-		)
+		print("CAMERA BOUNDS READY: ", get_global_rect())
 
 
-func contains_global_point(
-	point: Vector2
-) -> bool:
-	return get_global_rect().has_point(
-		point
-	)
+func contains_global_point(point: Vector2) -> bool:
+	return get_global_rect().has_point(point)
 
 
 func get_global_rect() -> Rect2:
 	if bounds_shape == null:
-		return Rect2(
-			global_position,
-			Vector2.ZERO
-		)
+		return Rect2(global_position, Vector2.ZERO)
 
-	var rectangle: RectangleShape2D = (
-		bounds_shape.shape
-		as RectangleShape2D
-	)
+	var rectangle: RectangleShape2D = bounds_shape.shape as RectangleShape2D
 
 	if rectangle == null:
-		return Rect2(
-			global_position,
-			Vector2.ZERO
-		)
+		return Rect2(global_position, Vector2.ZERO)
 
-	var shape_scale: Vector2 = (
-		bounds_shape.global_scale
-	)
+	var shape_scale: Vector2 = bounds_shape.global_scale
 
-	var scale_abs: Vector2 = Vector2(
-		absf(
-			shape_scale.x
-		),
-		absf(
-			shape_scale.y
-		)
-	)
+	var scale_abs: Vector2 = Vector2(absf(shape_scale.x), absf(shape_scale.y))
 
-	var size: Vector2 = (
-		rectangle.size
-		* scale_abs
-	)
+	var size: Vector2 = rectangle.size * scale_abs
 
-	var center: Vector2 = (
-		bounds_shape.global_position
-	)
+	var center: Vector2 = bounds_shape.global_position
 
-	return Rect2(
-		center
-		- size * 0.5,
-		size
-	)
+	return Rect2(center - size * 0.5, size)
 
 
 func _find_bounds_shape() -> CollisionShape2D:
 	for child: Node in get_children():
 		if child is CollisionShape2D:
-			return (
-				child
-				as CollisionShape2D
-			)
+			return child as CollisionShape2D
 
 	return null
