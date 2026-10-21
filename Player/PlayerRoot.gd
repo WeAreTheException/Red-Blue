@@ -115,6 +115,16 @@ const StVine: int = 3
 
 #endregion
 
+#region Hyper Wall Jump
+
+@export_group("Hyper Wall Jump")
+@export var HyperWallJumpSpeed: float = -190.0
+@export var HyperWallJumpH: float = 70.0
+@export var HyperWallJumpVarTime: float = 0.22
+@export var HyperWallJumpForceTime: float = 0.12
+
+#endregion
+
 #region Climb
 
 @export_group("Climb")

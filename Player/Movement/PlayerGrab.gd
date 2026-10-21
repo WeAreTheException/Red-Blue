@@ -139,6 +139,17 @@ func ClimbUpdate(delta: float) -> int:
 	if player.ClimbInfiniteStamina or state.onGround:
 		RefillStamina()
 
+	# An explicit up-diagonal dash+jump into the held wall starts the
+	# wall hyper rather than spending its jump on a normal climb jump.
+	if (
+		state.jump_pressed
+		and dash.CanDash()
+		and state.lastAim.y < 0.0
+		and int(signf(state.lastAim.x)) == climb_dir
+	):
+		ClimbEnd()
+		return dash.StartDash()
+
 	# Jump from climb.
 	if state.jump_pressed:
 		var facing: int = state.Facing

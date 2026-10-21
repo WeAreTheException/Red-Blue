@@ -90,6 +90,7 @@ func DashUpdate(delta: float) -> int:
 			and state.jump_pressed
 			and dir.x != 0.0
 			and dir.y < 0.0
+			and not movement.player_collision.WallJumpCheck(int(signf(dir.x)))
 			and (not state.Ducking or movement.player_posture.can_stand())
 		):
 			dir = Vector2(signf(dir.x), 0.0)
@@ -134,6 +135,11 @@ func DashUpdate(delta: float) -> int:
 			state.Ducking = true
 
 		state.dashTimer = (player.DashTime)
+
+		# Resolve simultaneous diagonal dash+jump before the first collision can
+		# zero its horizontal speed or move the player beyond the wall corner.
+		if wall_jump.TryHyperWallJump():
+			return player.StNormal
 
 		# Buffered JUMP remains available through dash hitstop and startup.
 		if super_jump.CanSuperJump():

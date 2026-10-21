@@ -109,7 +109,7 @@ func run() -> void:
 			)
 			shake._current_offset = point
 			shake._apply_offset()
-			var shake_error: Vector2 = (shake.offset - point) * zoom
+			var shake_error: Vector2 = shake.offset * zoom - point
 			check(
 				absf(shake_error.x) <= 0.501 and absf(shake_error.y) <= 0.501,
 				"shake uses viewport pixel precision " + str(zoom)

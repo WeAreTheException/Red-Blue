@@ -11,7 +11,7 @@
 [ext_resource type="Shader" uid="uid://dufb8e2va55dh" path="res://Shaders/Character.gdshader" id="10_mtwqn"]
 [ext_resource type="Script" uid="uid://wmagouydoylm" path="res://Player/Visuals/PlayerOutline.gd" id="11_rkoof"]
 [ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/Visuals/PlayerTrail.gd" id="17_wjnlq"]
-[ext_resource type="Script" path="res://Player/Visuals/PlayerSweat.gd" id="SweatScript"]
+[ext_resource type="Script" uid="uid://dqnv4ha3xtu6d" path="res://Player/Visuals/PlayerSweat.gd" id="SweatScript"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
@@ -23,15 +23,17 @@ shader_parameter/outline_size = 1.0
 shader_parameter/rect_size = Vector2(8, 11)
 shader_parameter/outline_enabled = false
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("player_visual")]
+[node name="Player" type="CharacterBody2D" unique_id=1830821745 node_paths=PackedStringArray("player_visual")]
 collision_mask = 2
 script = ExtResource("1_l37n1")
 player_visual = NodePath("CharacterRect")
+MaxRun = 60.0
+AirMult = 0.9
 
-[node name="DashPixel" type="Sprite2D" parent="."]
+[node name="DashPixel" type="Sprite2D" parent="." unique_id=1075196694]
 metadata/_edit_lock_ = true
 
-[node name="DashTrail" type="Node2D" parent="." node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
+[node name="DashTrail" type="Node2D" parent="." unique_id=1438391278 node_paths=PackedStringArray("trail_template", "pixel_template", "afterimage_template")]
 script = ExtResource("17_wjnlq")
 trail_template = NodePath("../Line2D")
 trail_lifetime = 1.0
@@ -44,17 +46,17 @@ afterimage_template = NodePath("../CharacterRect")
 afterimage_lifetime = 0.2
 metadata/_edit_lock_ = true
 
-[node name="Line2D" type="Line2D" parent="."]
+[node name="Line2D" type="Line2D" parent="." unique_id=230308326]
 z_index = -1
 position = Vector2(0, -6)
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814494775]
 position = Vector2(0, -5.5)
 shape = SubResource("RectangleShape2D_kypk3")
 metadata/_edit_lock_ = true
 
-[node name="CharacterRect" type="ColorRect" parent="."]
+[node name="CharacterRect" type="ColorRect" parent="." unique_id=1552226134]
 material = SubResource("ShaderMaterial_seaed")
 offset_left = -4.0
 offset_top = -11.0
@@ -65,27 +67,27 @@ red_outline_color = Color(0.92941177, 0.627451, 0.19215687, 1)
 blue_outline_color = Color(0.92941177, 0.41568628, 0.58431375, 1)
 metadata/_edit_lock_ = true
 
-[node name="Respawn" type="Node" parent="."]
+[node name="Respawn" type="Node" parent="." unique_id=997616309]
 script = ExtResource("4_4htjr")
 
-[node name="Death" type="Node" parent="."]
+[node name="Death" type="Node" parent="." unique_id=1416212781]
 script = ExtResource("2_l37n1")
 
-[node name="DeathFeedback" type="Node" parent="Death"]
+[node name="DeathFeedback" type="Node" parent="Death" unique_id=214000115]
 script = ExtResource("3_xv7f0")
 
-[node name="States" type="Node" parent="."]
+[node name="States" type="Node" parent="." unique_id=294963646]
 
-[node name="Color" type="Node" parent="."]
+[node name="Color" type="Node" parent="." unique_id=1115754549]
 
-[node name="PlayerColorController" type="Node" parent="Color" node_paths=PackedStringArray("player_visual")]
+[node name="PlayerColorController" type="Node" parent="Color" unique_id=89466885 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("9_nkd7i")
 player_visual = NodePath("../../CharacterRect")
 red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
 inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
 
-[node name="PlayerColorEjectionBridge" type="Node" parent="Color" node_paths=PackedStringArray("player_collision_shape")]
+[node name="PlayerColorEjectionBridge" type="Node" parent="Color" unique_id=1092228563 node_paths=PackedStringArray("player_collision_shape")]
 script = ExtResource("10_erifg")
 player_collision_shape = NodePath("../../CollisionShape2D")
 travel_acceleration = 750.0
@@ -95,15 +97,14 @@ pre_ejection_pause_time = 0.05
 lift_boost_cap = 50.0
 ejection_hazard_grace_time = 0.1
 
-[node name="SFX" type="Node" parent="." node_paths=PackedStringArray("dash_sfx")]
+[node name="SFX" type="Node" parent="." unique_id=1936697543 node_paths=PackedStringArray("dash_sfx")]
 script = ExtResource("7_arsq6")
 dash_sfx = NodePath("Dash")
 
-[node name="Dash" type="AudioStreamPlayer" parent="SFX"]
+[node name="Dash" type="AudioStreamPlayer" parent="SFX" unique_id=843461466]
 stream = ExtResource("10_arsq6")
 volume_db = -4.0
 pitch_scale = 1.1
 
-
-[node name="Sweat" type="AnimatedSprite2D" parent="."]
+[node name="Sweat" type="AnimatedSprite2D" parent="." unique_id=229881646]
 script = ExtResource("SweatScript")

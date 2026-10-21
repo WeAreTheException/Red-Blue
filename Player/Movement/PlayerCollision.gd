@@ -20,6 +20,10 @@ func setup(source_player: PlayerRoot, source_state: PlayerMovementState) -> void
 
 
 func MoveH(amount: float) -> void:
+	# roundi uses away-from-zero ties: a resting +/-0.5 remainder must
+	# not round to alternating opposite pixel steps on successive ticks.
+	if amount == 0.0:
+		return
 	xRemainder += amount
 
 	var move: int = roundi(xRemainder)
@@ -31,6 +35,10 @@ func MoveH(amount: float) -> void:
 
 
 func MoveV(amount: float) -> void:
+	# roundi uses away-from-zero ties: a resting +/-0.5 remainder must
+	# not round to alternating opposite pixel steps on successive ticks.
+	if amount == 0.0:
+		return
 	yRemainder += amount
 
 	var move: int = roundi(yRemainder)

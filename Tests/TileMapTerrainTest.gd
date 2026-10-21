@@ -55,10 +55,17 @@ func run() -> void:
 		check(not hit.is_empty() and hit.collider == layer, "solid floor across tile seam")
 	player.movement.update(1.0 / 60.0)
 	check(player.movement.movement_state.onGround, "player stands on tile terrain")
+	var expected_distance := 0.0
+	var expected_speed := 0.0
 	Input.action_press("RIGHT")
 	for i in range(30):
 		player.movement.update(1.0 / 60.0)
-	check(absf(player.position.x - (-86.0)) < 0.1, "run distance unchanged across seams")
+		expected_speed = move_toward(expected_speed, player.MaxRun, player.RunAccel / 60.0)
+		expected_distance += expected_speed / 60.0
+	check(
+		absf(player.position.x - (-128.0 + roundf(expected_distance))) < 0.1,
+		"run distance unchanged across seams"
+	)
 	check(absf(player.position.y - 72.0) < 0.1, "no vertical seam bumps")
 	release_inputs()
 	player.position = Vector2(-128, 72)

@@ -48,6 +48,9 @@ func run() -> void:
 	floor_body.add_child(floor_shape)
 	add_child(floor_body)
 	player = load("res://Player/Player.tscn").instantiate() as PlayerRoot
+	# Keep the historical golden comparison independent of scene tuning.
+	player.MaxRun = 90.0
+	player.AirMult = 0.65
 	add_child(player)
 	player.set_physics_process(false)
 	player.get_node("SFX/Dash").stream = null

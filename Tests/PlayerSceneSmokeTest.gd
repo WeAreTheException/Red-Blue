@@ -110,6 +110,12 @@ func players(node: Node) -> Array[PlayerRoot]:
 
 
 func run() -> void:
+	var expected_defaults: Dictionary = EXPECTED_DEFAULTS.duplicate()
+	# These two values are now tuned on the shared scene by the level author.
+	var template: PlayerRoot = load("res://Player/Player.tscn").instantiate()
+	expected_defaults["MaxRun"] = template.MaxRun
+	expected_defaults["AirMult"] = template.AirMult
+	template.free()
 	var script_paths: Array[String] = []
 	var scene_paths: Array[String] = []
 	collect_resources("res://", script_paths, scene_paths)
@@ -133,9 +139,9 @@ func run() -> void:
 		await get_tree().process_frame
 		await get_tree().physics_frame
 		for player in players(scene):
-			for property in EXPECTED_DEFAULTS:
+			for property in expected_defaults:
 				var actual = player.get(property)
-				var expected = EXPECTED_DEFAULTS[property]
+				var expected = expected_defaults[property]
 				var matches: bool = (
 					actual == expected
 					if expected is bool

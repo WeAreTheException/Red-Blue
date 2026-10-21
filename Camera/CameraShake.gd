@@ -48,18 +48,33 @@ var _strength_px: float = 0.0
 var _time_left: float = 0.0
 var _duration: float = 0.0
 
+# Shake offsets are stored in output pixels, converted to world units when applied.
 var _current_offset: Vector2 = Vector2.ZERO
+var _shake_player: WeakRef
 
 
 func _ready() -> void:
 	PlayerEvents.dash_direction_set.connect(_on_dash_direction_set)
+	PlayerEvents.wall_jumped.connect(_on_wall_jump)
+	PlayerEvents.super_wall_jumped.connect(_on_wall_jump)
+	PlayerEvents.hyper_wall_jumped.connect(_on_wall_jump)
 
 	if room_transition != null:
 		room_transition.camera = self
 
 
-func _on_dash_direction_set(_player: PlayerRoot, direction: Vector2) -> void:
+func _on_dash_direction_set(player: PlayerRoot, direction: Vector2) -> void:
+	_shake_player = weakref(player)
 	_start_shake(direction, dash_strength_px, dash_time)
+
+
+func _on_wall_jump(player: PlayerRoot) -> void:
+	if _shake_player == null or _shake_player.get_ref() != player:
+		return
+	# A jump has cancelled the dash. Stop generating noise; ease any existing
+	# offset back to zero rather than adding a second kick or snapping the view.
+	_time_left = 0.0
+	_strength_px = 0.0
 
 
 func _start_shake(dir: Vector2, strength_px: float, time: float) -> void:
@@ -118,7 +133,8 @@ func _update_return(delta: float) -> void:
 
 
 func _apply_offset() -> void:
-	offset = CameraPixelGrid.snap_position(_current_offset, zoom)
+	var pixels_per_unit := Vector2(maxf(absf(zoom.x), 0.001), maxf(absf(zoom.y), 0.001))
+	offset = CameraPixelGrid.snap_position(_current_offset / pixels_per_unit, zoom)
 
 
 func _unhandled_input(event: InputEvent) -> void:

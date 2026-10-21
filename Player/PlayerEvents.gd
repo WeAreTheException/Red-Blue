@@ -10,6 +10,7 @@ signal dash_direction_set(player: PlayerRoot, direction: Vector2)
 
 signal wall_jumped(player: PlayerRoot)
 signal super_wall_jumped(player: PlayerRoot)
+signal hyper_wall_jumped(player: PlayerRoot)
 signal landed(player: PlayerRoot)
 
 signal wavedashed(player: PlayerRoot)
@@ -46,6 +47,9 @@ func broadcast_movement_state(player: PlayerRoot, state_name: StringName) -> voi
 
 		&"SUPER WALL JUMP":
 			super_wall_jumped.emit(player)
+
+		&"HYPER WALL JUMP":
+			hyper_wall_jumped.emit(player)
 
 		&"LANDED":
 			landed.emit(player)

@@ -477,6 +477,7 @@ func _on_movement_state_changed(event_player: PlayerRoot, state_name: StringName
 		or state_name == &"WAVEDASH"
 		or state_name == &"WALL JUMP"
 		or state_name == &"SUPER WALL JUMP"
+		or state_name == &"HYPER WALL JUMP"
 	):
 		_clear_ejection_lift_boost()
 
