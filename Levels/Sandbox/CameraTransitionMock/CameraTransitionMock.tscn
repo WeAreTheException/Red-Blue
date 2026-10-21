@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://djkidvs81k7bn"]
 
 [ext_resource type="Script" uid="uid://cb86lxje5x0ld" path="res://Levels/Sandbox/CameraTransitionMock/MockChapter.gd" id="Controller"]
-[ext_resource type="PackedScene" path="res://Levels/Sandbox/CameraTransitionMock/FixedRoom.tscn" id="Fixed"]
+[ext_resource type="PackedScene" uid="uid://bjukn0vyfuxfp" path="res://Levels/Sandbox/CameraTransitionMock/FixedRoom.tscn" id="Fixed"]
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="Player"]
 [ext_resource type="PackedScene" uid="uid://bh67yklxsw2xe" path="res://Levels/Sandbox/CameraTransitionMock/TallRoom.tscn" id="Tall"]
 [ext_resource type="PackedScene" path="res://Levels/Sandbox/CameraTransitionMock/WideRoom.tscn" id="Wide"]

@@ -13,6 +13,7 @@ tile_map_data = PackedByteArray("AAAAABMAAAAAAAAAAAAAABQAAAAAAAAAAAAAABUAAAAAAAA
 tile_set = ExtResource("1_esk63")
 
 [node name="Backdrop" type="Polygon2D" parent="." unique_id=526580748]
+visible = false
 z_index = -10
 color = Color(0.075, 0.105, 0.14, 1)
 polygon = PackedVector2Array(0, 0, 320, 0, 320, 180, 0, 180)
@@ -32,6 +33,7 @@ color = Color(0.55, 0.68, 0.72, 0.7)
 polygon = PackedVector2Array(-1, -12, 1, -12, 1, 12, -1, 12)
 
 [node name="RoomLabel" type="Label" parent="." unique_id=157487158]
+visible = false
 offset_left = 24.0
 offset_top = 40.0
 theme_override_font_sizes/font_size = 10
