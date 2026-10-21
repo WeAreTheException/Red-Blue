@@ -1,35 +1,135 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cmpoby65qjkeb"]
 
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/idle/f0.png" id="1"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climb/f0.png" id="2"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climb/f1.png" id="3"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f0.png" id="4"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f1.png" id="5"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f2.png" id="6"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f3.png" id="7"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f4.png" id="8"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/climbLoop/f5.png" id="9"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f0.png" id="10"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f1.png" id="11"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f2.png" id="12"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f3.png" id="13"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f4.png" id="14"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/still/f5.png" id="15"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f0.png" id="16"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f1.png" id="17"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f2.png" id="18"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f3.png" id="19"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f4.png" id="20"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/danger/f5.png" id="21"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/jump/f0.png" id="22"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/jump/f1.png" id="23"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/jump/f2.png" id="24"]
-[ext_resource type="Texture2D" path="res://Player/Visuals/Effects/Sweat/jump/f3.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://ckdibseaoasxs" path="res://Player/Visuals/Effects/Sweat/idle/f0.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dsv1u5e2aurmk" path="res://Player/Visuals/Effects/Sweat/climb/f0.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://5ngqsn4eelaa" path="res://Player/Visuals/Effects/Sweat/climb/f1.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ds08xkbmc1k8t" path="res://Player/Visuals/Effects/Sweat/climbLoop/f0.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cjmxsssnhok7b" path="res://Player/Visuals/Effects/Sweat/climbLoop/f1.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dh2p22o5w8x1" path="res://Player/Visuals/Effects/Sweat/climbLoop/f2.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://dugcne2d6hs8o" path="res://Player/Visuals/Effects/Sweat/climbLoop/f3.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://o3yty0ufqpxc" path="res://Player/Visuals/Effects/Sweat/climbLoop/f4.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://2p35vwjvj0cl" path="res://Player/Visuals/Effects/Sweat/climbLoop/f5.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://ctq1v168otemo" path="res://Player/Visuals/Effects/Sweat/still/f0.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://5lkxrshu16hn" path="res://Player/Visuals/Effects/Sweat/still/f1.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://bu0ufkcnejglj" path="res://Player/Visuals/Effects/Sweat/still/f2.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://co3spbxm0rpg8" path="res://Player/Visuals/Effects/Sweat/still/f3.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://cwmq18vsd1417" path="res://Player/Visuals/Effects/Sweat/still/f4.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://dy87kgfx4yeyv" path="res://Player/Visuals/Effects/Sweat/still/f5.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://bb20fp6u00k8v" path="res://Player/Visuals/Effects/Sweat/danger/f0.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://bcg4d1fjp2urh" path="res://Player/Visuals/Effects/Sweat/danger/f1.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://cvd7lvb8mkboh" path="res://Player/Visuals/Effects/Sweat/danger/f2.png" id="18"]
+[ext_resource type="Texture2D" uid="uid://dv7u4uarwo7ek" path="res://Player/Visuals/Effects/Sweat/danger/f3.png" id="19"]
+[ext_resource type="Texture2D" uid="uid://b1lxh4qsa1x5f" path="res://Player/Visuals/Effects/Sweat/danger/f4.png" id="20"]
+[ext_resource type="Texture2D" uid="uid://esn3y80hseku" path="res://Player/Visuals/Effects/Sweat/danger/f5.png" id="21"]
+[ext_resource type="Texture2D" uid="uid://cclrjoa5gqryk" path="res://Player/Visuals/Effects/Sweat/jump/f0.png" id="22"]
+[ext_resource type="Texture2D" uid="uid://baewakp8tg60m" path="res://Player/Visuals/Effects/Sweat/jump/f1.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://vwytxacxgpaj" path="res://Player/Visuals/Effects/Sweat/jump/f2.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://bbqagbmgjpmjn" path="res://Player/Visuals/Effects/Sweat/jump/f3.png" id="25"]
 
 [resource]
-animations = [{"frames": [{"duration": 0.01, "texture": ExtResource("1")}], "loop": true, "name": &"idle", "speed": 1.0},
-{"frames": [{"duration": 0.1, "texture": ExtResource("2")}, {"duration": 0.1, "texture": ExtResource("3")}], "loop": false, "name": &"climb", "speed": 1.0},
-{"frames": [{"duration": 0.1, "texture": ExtResource("4")}, {"duration": 0.1, "texture": ExtResource("5")}, {"duration": 0.1, "texture": ExtResource("6")}, {"duration": 0.1, "texture": ExtResource("7")}, {"duration": 0.1, "texture": ExtResource("8")}, {"duration": 0.1, "texture": ExtResource("9")}], "loop": true, "name": &"climbLoop", "speed": 1.0},
-{"frames": [{"duration": 0.1, "texture": ExtResource("10")}, {"duration": 0.1, "texture": ExtResource("11")}, {"duration": 0.1, "texture": ExtResource("12")}, {"duration": 0.1, "texture": ExtResource("13")}, {"duration": 0.1, "texture": ExtResource("14")}, {"duration": 0.1, "texture": ExtResource("15")}], "loop": true, "name": &"still", "speed": 1.0},
-{"frames": [{"duration": 0.05, "texture": ExtResource("16")}, {"duration": 0.05, "texture": ExtResource("17")}, {"duration": 0.05, "texture": ExtResource("18")}, {"duration": 0.05, "texture": ExtResource("19")}, {"duration": 0.05, "texture": ExtResource("20")}, {"duration": 0.05, "texture": ExtResource("21")}], "loop": true, "name": &"danger", "speed": 1.0},
-{"frames": [{"duration": 0.1, "texture": ExtResource("22")}, {"duration": 0.1, "texture": ExtResource("23")}, {"duration": 0.1, "texture": ExtResource("24")}, {"duration": 0.1, "texture": ExtResource("25")}], "loop": false, "name": &"jump", "speed": 1.0}]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("2")
+}, {
+"duration": 0.1,
+"texture": ExtResource("3")
+}],
+"loop": false,
+"name": &"climb",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("4")
+}, {
+"duration": 0.1,
+"texture": ExtResource("5")
+}, {
+"duration": 0.1,
+"texture": ExtResource("6")
+}, {
+"duration": 0.1,
+"texture": ExtResource("7")
+}, {
+"duration": 0.1,
+"texture": ExtResource("8")
+}, {
+"duration": 0.1,
+"texture": ExtResource("9")
+}],
+"loop": true,
+"name": &"climbLoop",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.05,
+"texture": ExtResource("16")
+}, {
+"duration": 0.05,
+"texture": ExtResource("17")
+}, {
+"duration": 0.05,
+"texture": ExtResource("18")
+}, {
+"duration": 0.05,
+"texture": ExtResource("19")
+}, {
+"duration": 0.05,
+"texture": ExtResource("20")
+}, {
+"duration": 0.05,
+"texture": ExtResource("21")
+}],
+"loop": true,
+"name": &"danger",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.01,
+"texture": ExtResource("1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("22")
+}, {
+"duration": 0.1,
+"texture": ExtResource("23")
+}, {
+"duration": 0.1,
+"texture": ExtResource("24")
+}, {
+"duration": 0.1,
+"texture": ExtResource("25")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("10")
+}, {
+"duration": 0.1,
+"texture": ExtResource("11")
+}, {
+"duration": 0.1,
+"texture": ExtResource("12")
+}, {
+"duration": 0.1,
+"texture": ExtResource("13")
+}, {
+"duration": 0.1,
+"texture": ExtResource("14")
+}, {
+"duration": 0.1,
+"texture": ExtResource("15")
+}],
+"loop": true,
+"name": &"still",
+"speed": 1.0
+}]

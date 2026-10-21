@@ -1,0 +1,185 @@
+extends Node
+var checks: int = 0
+var failures: int = 0
+var room: Node2D
+var player: PlayerRoot
+var system: ColorSystemRoot
+
+
+func check(ok: bool, message: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("PAINTED BLOCKS: " + message)
+
+
+func _ready() -> void:
+	call_deferred("run")
+
+
+func change_to(color: int) -> bool:
+	if system.color_state.current_color == color:
+		return true
+	var outcome: Array[bool] = []
+	var done := func(_color): outcome.append(true)
+	var failed := func(_color): outcome.append(false)
+	system.color_transaction_finished.connect(done)
+	system.color_transaction_failed.connect(failed)
+	system.color_state.request_color_change(color)
+	for i in range(400):
+		await get_tree().process_frame
+		if not outcome.is_empty():
+			break
+	system.color_transaction_finished.disconnect(done)
+	system.color_transaction_failed.disconnect(failed)
+	check(not outcome.is_empty(), "color transaction completes")
+	await get_tree().physics_frame
+	return not outcome.is_empty() and outcome[0]
+
+
+func hits(x: float, y0: float, y1: float) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(Vector2(x, y0), Vector2(x, y1), 2)
+	return not player.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func park(at: Vector2) -> void:
+	player.global_position = at
+	player.velocity = Vector2.ZERO
+	player.movement.reset_movement()
+	player.set_physics_process(false)
+
+
+func merge_checks() -> void:
+	var ring: Array[Vector2i] = []
+	for y in range(-2, 3):
+		for x in range(-2, 3):
+			if abs(x) == 2 or abs(y) == 2:
+				ring.append(Vector2i(x, y))
+	var rectangles := PaintedColorLayer.merge_cells(ring)
+	check(rectangles.size() < ring.size(), "merging avoids one collider per tile")
+	for y in range(-3, 4):
+		for x in range(-3, 4):
+			var count := 0
+			for rect in rectangles:
+				if rect.has_point(Vector2i(x, y)):
+					count += 1
+			check(
+				count == (1 if ring.has(Vector2i(x, y)) else 0),
+				"ring cells / hole preserved exactly"
+			)
+
+
+func run() -> void:
+	merge_checks()
+	system = ColorSystemRoot.instance
+	var initial_reactives := system._reactives.size()
+	room = load("res://Levels/Sandbox/ColorBlocksTest.tscn").instantiate()
+	add_child(room)
+	player = room.get_node("Player") as PlayerRoot
+	player.set_physics_process(false)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var red := room.get_node("RedBlocks") as PaintedColorLayer
+	var blue := room.get_node("BlueBlocks") as PaintedColorLayer
+	check(
+		red.regions.size() == 2 and blue.regions.size() == 2,
+		"connected islands produce four block regions"
+	)
+	check(
+		not red.collision_enabled and not blue.collision_enabled,
+		"no duplicate native tile colliders"
+	)
+	check(red.material == null and blue.material == null, "plain rendering uses no shader")
+	check(red.regions[0].collision_shapes.size() == 1, "24-cell rectangle becomes one collider")
+	check(red.regions[1].collision_shapes.size() == 2, "L shape uses two exact colliders")
+	check(blue.regions[1].collision_shapes.size() == 3, "arch preserves opening")
+	check(await change_to(ColorState.PlayerColor.RED), "select red")
+	check(hits(-104, 10, 70), "active red is solid")
+	check(not hits(-48, 10, 70), "inactive blue is passable")
+	check(not hits(88, 44, 70), "arch opening never filled")
+	park(Vector2(-104, 24))
+	player.movement.update(1.0 / 60.0)
+	check(player.movement.movement_state.onGround, "player stands on generated color collision")
+	park(Vector2(-124, 64))
+	player.movement.movement_state.Facing = 1
+	Input.action_press("GRAB")
+	Input.action_press("UP")
+	for i in range(20):
+		player.movement.update(1.0 / 60.0)
+	check(
+		(
+			player.movement.movement_state.StateMachineState == player.StClimb
+			and player.position.y < 60
+		),
+		"painted blocks support climbing"
+	)
+	Input.action_release("GRAB")
+	Input.action_release("UP")
+
+	park(Vector2(-144, 72))
+	check(await change_to(ColorState.PlayerColor.BLUE), "select blue")
+	check(not hits(-104, 10, 70) and hits(-48, 10, 70), "collision swaps with color")
+	check(
+		(
+			is_equal_approx(blue.regions[0].modulate.a, 1.0)
+			and is_equal_approx(red.regions[0].modulate.a, red.inactive_opacity)
+		),
+		"opacity indicates active state"
+	)
+	var ids: Array[int] = []
+	for region in red.regions:
+		ids.append(region.get_instance_id())
+	for i in range(6):
+		check(await change_to(i % 2), "repeated color changes succeed")
+	check(red.regions[0].get_instance_id() == ids[0], "color switches do not rebuild geometry")
+	check(await change_to(ColorState.PlayerColor.RED), "prepare deep blue overlap")
+	park(Vector2(-48, 64))
+	check(await change_to(ColorState.PlayerColor.BLUE), "activating block ejects embedded player")
+	check(player.position.y <= 24.01, "player exits above rectangle before collision enables")
+	check(
+		not player.movement.player_collision.solid_at(Vector2.ZERO), "ejected player is not trapped"
+	)
+	park(Vector2(-144, 72))
+	check(await change_to(ColorState.PlayerColor.RED), "prepare rollback")
+	var ceiling := StaticBody2D.new()
+	ceiling.collision_layer = 2
+	var shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = Vector2(48, 8)
+	shape.shape = rectangle
+	ceiling.position = Vector2(-48, 20)
+	ceiling.add_child(shape)
+	room.add_child(ceiling)
+	await get_tree().physics_frame
+	park(Vector2(-48, 64))
+	check(not await change_to(ColorState.PlayerColor.BLUE), "blocked ejection rolls back")
+	check(
+		system.color_state.current_color == ColorState.PlayerColor.RED,
+		"rollback preserves previous color"
+	)
+	check(
+		not blue.regions[0].is_active and red.regions[0].is_active,
+		"rollback restores block collision states"
+	)
+	check(not player.get_ejection_bridge().is_color_transaction_active, "rollback releases player")
+	ceiling.queue_free()
+	park(Vector2(-144, 72))
+	blue.set_cell(Vector2i(17, 8), 0, Vector2i.ZERO)
+	blue.set_cell(Vector2i(18, 9), 0, Vector2i.ZERO)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(blue.regions.size() == 4, "diagonally touching cells remain separate regions")
+	check(system._reactives.size() == initial_reactives + 6, "rebuild unregisters old regions")
+	blue.erase_cell(Vector2i(17, 8))
+	blue.erase_cell(Vector2i(18, 9))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(blue.regions.size() == 2, "erasing cells removes their collision")
+	room.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(system._reactives.size() == initial_reactives, "all generated regions unregister on exit")
+	print("PAINTED BLOCKS COMPLETE checks=", checks, " failures=", failures)
+	get_tree().quit(1 if failures else 0)
