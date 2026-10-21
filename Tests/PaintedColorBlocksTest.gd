@@ -71,6 +71,7 @@ func merge_checks() -> void:
 
 func run() -> void:
 	merge_checks()
+	material_checks()
 	system = ColorSystemRoot.instance
 	var initial_reactives := system._reactives.size()
 	room = load("res://Levels/Sandbox/ColorBlocksTest.tscn").instantiate()
@@ -81,7 +82,7 @@ func run() -> void:
 	await get_tree().process_frame
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var red := room.get_node("RedBlocks") as PaintedColorLayer
+	var red := room.get_node("YellowBlocks") as PaintedColorLayer
 	var blue := room.get_node("BlueBlocks") as PaintedColorLayer
 	check(
 		red.regions.size() == 2 and blue.regions.size() == 2,
@@ -91,7 +92,10 @@ func run() -> void:
 		not red.collision_enabled and not blue.collision_enabled,
 		"no duplicate native tile colliders"
 	)
-	check(red.material == null and blue.material == null, "plain rendering uses no shader")
+	check(
+		red.regions[0].get_child(red.regions[0].get_child_count() - 1).material is ShaderMaterial,
+		"painted regions use BirthPlace shader"
+	)
 	check(red.regions[0].collision_shapes.size() == 1, "24-cell rectangle becomes one collider")
 	check(red.regions[1].collision_shapes.size() == 2, "L shape uses two exact colliders")
 	check(blue.regions[1].collision_shapes.size() == 3, "arch preserves opening")
@@ -183,3 +187,45 @@ func run() -> void:
 	check(system._reactives.size() == initial_reactives, "all generated regions unregister on exit")
 	print("PAINTED BLOCKS COMPLETE checks=", checks, " failures=", failures)
 	get_tree().quit(1 if failures else 0)
+
+
+func material_checks() -> void:
+	var source: Node2D = load("res://Levels/BirthPlace.tscn").instantiate()
+	var originals: Array[ShaderMaterial] = []
+	for node in source.find_children("*", "ColorRect", true, false):
+		var candidate := node.material as ShaderMaterial
+		if (
+			candidate != null
+			and candidate.shader != null
+			and candidate.shader.resource_path == "res://Levels/ColorBlock.gdshader"
+		):
+			var top: Color = candidate.get_shader_parameter("top_color")
+			if top.is_equal_approx(Color("f2ab37")) or top.is_equal_approx(Color("72f8ff")):
+				originals.append(candidate)
+	check(originals.size() == 2, "find both BirthPlace reference materials")
+	for original in originals:
+		var yellow: bool = original.get_shader_parameter("top_color").is_equal_approx(
+			Color("f2ab37")
+		)
+		var preset: ShaderMaterial = load(
+			(
+				"res://Color/PaintedBlocks/YellowBlockMaterial.tres"
+				if yellow
+				else "res://Color/PaintedBlocks/BlueBlockMaterial.tres"
+			)
+		)
+		for uniform in original.shader.get_shader_uniform_list():
+			var key: StringName = uniform.name
+			check(
+				original.get_shader_parameter(key) == preset.get_shader_parameter(key),
+				"BirthPlace material parameter preserved: " + key
+			)
+	source.free()
+	var shared: PlayerRoot = load("res://Player/Player.tscn").instantiate()
+	var controller := shared.get_node("Color/PlayerColorController")
+	var visual := shared.get_node("CharacterRect")
+	check(controller.red_color.is_equal_approx(Color("f2ab37")), "yellow player fill")
+	check(controller.blue_color.is_equal_approx(Color("72f8ff")), "blue player fill")
+	check(visual.red_outline_color.is_equal_approx(Color("faf5d8")), "yellow player outline")
+	check(visual.blue_outline_color.is_equal_approx(Color("d8ddfa")), "blue player outline")
+	shared.free()

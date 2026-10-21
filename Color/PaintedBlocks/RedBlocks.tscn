@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 [ext_resource type="Script" path="res://Color/PaintedBlocks/PaintedColorLayer.gd" id="Layer"]
 [ext_resource type="TileSet" path="res://Color/PaintedBlocks/BlockBrush.tres" id="Tiles"]
-[node name="RedBlocks" type="TileMapLayer"]
+[node name="YellowBlocks" type="TileMapLayer"]
 texture_filter = 1
 collision_enabled = false
 tile_set = ExtResource("Tiles")

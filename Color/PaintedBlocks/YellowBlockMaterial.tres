@@ -1,0 +1,50 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://Color/PaintedBlocks/PaintedBlock.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/content_size = Vector2(24, 36)
+shader_parameter/outline_size = 1.0
+shader_parameter/outline_color = Color(0.12941177, 0.09411765, 0.105882354, 1)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/side_distortion_amount = 1.5
+shader_parameter/vertical_distortion_amount = 0.8
+shader_parameter/distortion_speed = 0.65
+shader_parameter/distortion_frequency = 1.0
+shader_parameter/minimum_squeeze = 0.15
+shader_parameter/corner_stability = 0.55
+shader_parameter/distortion_pixel_step = 0.5
+shader_parameter/distortion_seed = 1.0
+shader_parameter/top_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
+shader_parameter/bottom_color = Color(0.8039216, 0.37254903, 0.16470589, 1)
+shader_parameter/dot_color = Color(0.98039216, 0.9607843, 0.84705883, 1)
+shader_parameter/dot_density = 24.0
+shader_parameter/top_dot_radius = 0.02999999932944
+shader_parameter/bottom_dot_radius = 0.1999999955296
+shader_parameter/top_dot_strength = 0.499999988824
+shader_parameter/bottom_dot_strength = 0.249999994412
+shader_parameter/halftone_curve = 0.90000001341108
+shader_parameter/band_width = 0.1
+shader_parameter/band_softness = 0.3
+shader_parameter/band_dot_color = Color(0.4509804, 0.019607844, 0.039215688, 1)
+shader_parameter/band_color_strength = 0.8
+shader_parameter/band_motion_amount = 0.4
+shader_parameter/diamond_color = Color(0.84705883, 0.68235296, 0.54509807, 1)
+shader_parameter/diamond_spacing = 2.0
+shader_parameter/diamond_softness = 0.20000000298023
+shader_parameter/diamond_opacity = 0.45
+shader_parameter/min_diamond_size = 0.18
+shader_parameter/max_diamond_size = 0.39999999105921
+shader_parameter/diamond_size_speed = 0.3
+shader_parameter/stagger_speed = 0.90000001341108
+shader_parameter/rise_speed = 4.0
+shader_parameter/life_speed = 0.35
+shader_parameter/spawn_chance = 0.10999999754128
+shader_parameter/fade_amount = 0.17999999597664
+shader_parameter/opacity_randomness = 0.3
+shader_parameter/inner_border_gap = 2.0
+shader_parameter/inner_border_size = 1.0
+shader_parameter/inner_border_color = Color(0, 0, 0, 0.05882353)
+shader_parameter/inner_border_corner_radius = 3.0

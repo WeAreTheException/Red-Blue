@@ -5,15 +5,15 @@ const ACTION_SWAP: StringName = &"SWAP"
 
 @export_group("Starting Color")
 
-@export_enum("RED", "BLUE") var starting_color: int = ColorState.PlayerColor.RED
+@export_enum("YELLOW", "BLUE") var starting_color: int = ColorState.PlayerColor.RED
 
 @export_group("Player Visual")
 
 @export var player_visual: ColorRect
 
-@export var red_color: Color = Color8(173, 50, 12, 255)
+@export var red_color: Color = Color("f2ab37")
 
-@export var blue_color: Color = Color8(43, 60, 154, 255)
+@export var blue_color: Color = Color("72f8ff")
 
 @export var inside_block_color: Color = Color.WHITE
 

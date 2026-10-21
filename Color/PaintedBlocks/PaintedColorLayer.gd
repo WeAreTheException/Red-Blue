@@ -2,17 +2,17 @@
 extends TileMapLayer
 class_name PaintedColorLayer
 
-@export_enum("RED", "BLUE") var affiliation: int = ColorState.Affiliation.RED:
+@export_enum("YELLOW", "BLUE") var affiliation: int = ColorState.Affiliation.RED:
 	set(value):
 		affiliation = value
 		_refresh_editor_tint()
 		_queue_rebuild()
-@export var red_color: Color = Color("d52020"):
+@export var yellow_color: Color = Color("f2ab37"):
 	set(value):
-		red_color = value
+		yellow_color = value
 		_refresh_editor_tint()
 		_queue_rebuild()
-@export var blue_color: Color = Color("436eb1"):
+@export var blue_color: Color = Color("72f8ff"):
 	set(value):
 		blue_color = value
 		_refresh_editor_tint()
@@ -43,7 +43,7 @@ func _update_cells(_coords: Array[Vector2i], _forced_cleanup: bool) -> void:
 
 func _refresh_editor_tint() -> void:
 	self_modulate = (
-		(red_color if affiliation == ColorState.Affiliation.RED else blue_color)
+		(yellow_color if affiliation == ColorState.Affiliation.RED else blue_color)
 		if Engine.is_editor_hint()
 		else Color(1, 1, 1, 0)
 	)
@@ -103,7 +103,6 @@ func rebuild() -> void:
 		region.configure(
 			rectangles,
 			affiliation,
-			red_color if affiliation == ColorState.Affiliation.RED else blue_color,
 			inactive_opacity
 		)
 		add_child(region)

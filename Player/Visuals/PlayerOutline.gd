@@ -3,12 +3,12 @@ class_name PlayerOutline
 
 @export_group("Outline")
 
-@export var red_outline_color: Color = Color("#ad320c"):
+@export var red_outline_color: Color = Color("#faf5d8"):
 	set(value):
 		red_outline_color = value
 		_update_outline_color()
 
-@export var blue_outline_color: Color = Color("#2b3c9a"):
+@export var blue_outline_color: Color = Color("#d8ddfa"):
 	set(value):
 		blue_outline_color = value
 		_update_outline_color()

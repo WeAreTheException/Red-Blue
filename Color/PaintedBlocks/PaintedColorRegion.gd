@@ -5,7 +5,6 @@ signal active_changed(is_active: bool)
 signal activation_overlap(player: PlayerRoot)
 
 var affiliation: int = ColorState.Affiliation.RED
-var block_color: Color = Color("d52020")
 var inactive_opacity: float = 0.2
 var is_active: bool = true
 var rectangles: Array[Rect2] = []
@@ -13,9 +12,8 @@ var collision_shapes: Array[CollisionShape2D] = []
 var color_system: ColorSystemRoot
 
 
-func configure(rects: Array[Rect2], color_id: int, tint: Color, opacity: float) -> void:
+func configure(rects: Array[Rect2], color_id: int, opacity: float) -> void:
 	affiliation = color_id
-	block_color = tint
 	inactive_opacity = opacity
 	rectangles = rects
 	collision_layer = 2
@@ -28,6 +26,7 @@ func configure(rects: Array[Rect2], color_id: int, tint: Color, opacity: float) 
 		collider.position = rectangle.get_center()
 		add_child(collider)
 		collision_shapes.append(collider)
+	_build_visual()
 
 
 func _ready() -> void:
@@ -82,9 +81,85 @@ func get_collision_shapes() -> Array[CollisionShape2D]:
 
 func _set_visual(active: bool) -> void:
 	modulate.a = 1.0 if active else inactive_opacity
-	queue_redraw()
 
 
-func _draw() -> void:
+func _build_visual() -> void:
+	if rectangles.is_empty():
+		return
+	var bounds := rectangles[0]
 	for rectangle in rectangles:
-		draw_rect(rectangle, block_color)
+		bounds = bounds.merge(rectangle)
+	var preset: ShaderMaterial = (
+		preload("res://Color/PaintedBlocks/YellowBlockMaterial.tres")
+		if affiliation == ColorState.Affiliation.RED
+		else preload("res://Color/PaintedBlocks/BlueBlockMaterial.tres")
+	)
+	var surface := ColorRect.new()
+	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	surface.position = bounds.position - Vector2.ONE
+	surface.size = bounds.size + Vector2(2, 2)
+	var effect := preset.duplicate() as ShaderMaterial
+	effect.set_shader_parameter("content_size", bounds.size)
+	if rectangles.size() > 1:
+		var distance := _make_distance_texture(bounds)
+		effect.set_shader_parameter("use_shape_distance", true)
+		effect.set_shader_parameter("shape_distance", distance)
+		effect.set_shader_parameter("distance_size", Vector2(distance.get_size()))
+	surface.material = effect
+	add_child(surface)
+
+
+func _make_distance_texture(bounds: Rect2) -> ImageTexture:
+	# Build once when painted cells change. Two chamfer passes keep cost linear
+	# in island area; no texture work happens during movement or color swaps.
+	const PAD := 4
+	var size := Vector2i(bounds.size) + Vector2i(PAD * 2, PAD * 2)
+	var inside := PackedByteArray()
+	inside.resize(size.x * size.y)
+	var distance := PackedFloat32Array()
+	distance.resize(inside.size())
+	for y in range(size.y):
+		for x in range(size.x):
+			var point := bounds.position + Vector2(x - PAD + 0.5, y - PAD + 0.5)
+			for rectangle in rectangles:
+				if rectangle.has_point(point):
+					inside[y * size.x + x] = 1
+					break
+	for y in range(size.y):
+		for x in range(size.x):
+			var index := y * size.x + x
+			distance[index] = 100000.0
+			for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var neighbor: Vector2i = Vector2i(x, y) + step
+				if (
+					neighbor.x >= 0
+					and neighbor.x < size.x
+					and neighbor.y >= 0
+					and neighbor.y < size.y
+					and inside[index] != inside[neighbor.y * size.x + neighbor.x]
+				):
+					distance[index] = 0.5
+	for direction in [1, -1]:
+		var ys := range(size.y) if direction == 1 else range(size.y - 1, -1, -1)
+		var xs := range(size.x) if direction == 1 else range(size.x - 1, -1, -1)
+		for y in ys:
+			for x in xs:
+				var index: int = y * size.x + x
+				for offset in [
+					Vector2i(-direction, 0),
+					Vector2i(0, -direction),
+					Vector2i(-direction, -direction),
+					Vector2i(direction, -direction)
+				]:
+					var n: Vector2i = Vector2i(x, y) + offset
+					if n.x >= 0 and n.x < size.x and n.y >= 0 and n.y < size.y:
+						distance[index] = minf(
+							distance[index], distance[n.y * size.x + n.x] + Vector2(offset).length()
+						)
+	for index in range(distance.size()):
+		if inside[index]:
+			distance[index] = -distance[index]
+	var image := Image.create_from_data(
+		size.x, size.y, false, Image.FORMAT_RF, distance.to_byte_array()
+	)
+	return ImageTexture.create_from_image(image)

@@ -61,10 +61,10 @@ material = SubResource("ShaderMaterial_seaed")
 offset_left = -4.0
 offset_top = -11.0
 offset_right = 4.0
-color = Color(0.8687545, 0, 0.22967622, 1)
+color = Color(0.9490196, 0.67058825, 0.21568628, 1)
 script = ExtResource("11_rkoof")
-red_outline_color = Color(0.92941177, 0.627451, 0.19215687, 1)
-blue_outline_color = Color(0.92941177, 0.41568628, 0.58431375, 1)
+red_outline_color = Color(0.98039216, 0.9607843, 0.84705883, 1)
+blue_outline_color = Color(0.84705883, 0.8666667, 0.98039216, 1)
 metadata/_edit_lock_ = true
 
 [node name="Respawn" type="Node" parent="." unique_id=997616309]
@@ -83,8 +83,8 @@ script = ExtResource("3_xv7f0")
 [node name="PlayerColorController" type="Node" parent="Color" unique_id=89466885 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("9_nkd7i")
 player_visual = NodePath("../../CharacterRect")
-red_color = Color(0.8352941, 0.1254902, 0.1254902, 1)
-blue_color = Color(0.2627451, 0.43137255, 0.69411767, 1)
+red_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
+blue_color = Color(0.44705883, 0.972549, 1, 1)
 inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
 
 [node name="PlayerColorEjectionBridge" type="Node" parent="Color" unique_id=1092228563 node_paths=PackedStringArray("player_collision_shape")]
