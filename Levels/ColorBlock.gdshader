@@ -41,6 +41,9 @@ group_uniforms;
 // PIXEL-ROUNDED CORNERS
 // ====================================================
 
+// Top-left, top-right, bottom-left, bottom-right; set from nearby spike mounts.
+uniform vec4 pinned_corners = vec4(0.0);
+
 group_uniforms Pixel_Corners;
 
 uniform float corner_radius : hint_range(
@@ -662,14 +665,17 @@ vec2 distort_shape(vec2 centered_position) {
 	);
 
 
-    // Pin the complete rounded corner, not just the exact endpoint.
+    float top_pin = mix(pinned_corners.x, pinned_corners.y, step(0.0, snapped_position.x));
+    float bottom_pin = mix(pinned_corners.z, pinned_corners.w, step(0.0, snapped_position.x));
+    float corner_pin = mix(top_pin, bottom_pin, step(0.0, snapped_position.y));
+    // Pin only corners with a nearby spike attachment.
     // Blend back to the authored distortion along the middle of each edge.
     float corner_guard = corner_radius + outline_size + corner_pixel_size;
     float corner_blend = max(4.0, corner_pixel_size * 2.0);
-    side_weight *= smoothstep(corner_guard, corner_guard + corner_blend,
-        content_half_size.y - abs(snapped_position.y));
-    vertical_weight *= smoothstep(corner_guard, corner_guard + corner_blend,
-        content_half_size.x - abs(snapped_position.x));
+    side_weight *= mix(1.0, smoothstep(corner_guard, corner_guard + corner_blend,
+        content_half_size.y - abs(snapped_position.y)), corner_pin);
+    vertical_weight *= mix(1.0, smoothstep(corner_guard, corner_guard + corner_blend,
+        content_half_size.x - abs(snapped_position.x)), corner_pin);
 	// ==================================================
 	// EDGE INSETS
 	// ==================================================

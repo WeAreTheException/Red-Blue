@@ -184,3 +184,42 @@ func gradient_attachment(world_base: Vector2, world_probe: Vector2) -> Dictionar
 		"bottom": effect.get_shader_parameter("bottom_color"),
 		"amount": clampf((to_local(world_base).y - bounds.position.y) / bounds.size.y, 0.0, 1.0)
 	}
+
+
+func refresh_spike_corners() -> void:
+	if not is_inside_tree() or rectangles.is_empty():
+		return
+	var bounds := rectangles[0]
+	for rectangle in rectangles:
+		bounds = bounds.merge(rectangle)
+	var corners := [
+		bounds.position,
+		Vector2(bounds.end.x, bounds.position.y),
+		Vector2(bounds.position.x, bounds.end.y),
+		bounds.end
+	]
+	var pins := Vector4.ZERO
+	for layer in get_tree().get_nodes_in_group("spike_gradient_layers"):
+		if not layer is PaintedSpikeLayer or layer.tile_set == null:
+			continue
+		if layer.affiliation != affiliation or not layer.enabled or not layer.is_visible_in_tree():
+			continue
+		for cell in layer.get_used_cells():
+			var facing := Vector2(layer._cell_direction(cell))
+			var base: Vector2 = (
+				layer.map_to_local(cell) - facing * Vector2(layer.tile_set.tile_size) * 0.5
+			)
+			var probe := to_local(layer.to_global(base - facing * 0.5))
+			var attached := false
+			for rectangle in rectangles:
+				attached = attached or rectangle.has_point(probe)
+			if not attached:
+				continue
+			var local_base := to_local(layer.to_global(base))
+			# One tile plus the rounded corner: distant spikes leave corners free.
+			var reach := float(maxi(layer.tile_set.tile_size.x, layer.tile_set.tile_size.y)) + 4.0
+			for index in range(4):
+				if local_base.distance_to(corners[index]) <= reach:
+					pins[index] = 1.0
+	var surface := get_child(get_child_count() - 1) as ColorRect
+	(surface.material as ShaderMaterial).set_shader_parameter("pinned_corners", pins)

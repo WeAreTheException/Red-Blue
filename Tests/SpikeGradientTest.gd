@@ -95,6 +95,33 @@ func run() -> void:
 	spikes.match_block_gradient = true
 	await settle()
 	check(spikes._gradient_materials.size() == 16, "toggle restores matching")
+	var region := get_tree().get_first_node_in_group("painted_color_regions") as PaintedColorRegion
+	var surface := region.get_child(region.get_child_count() - 1) as ColorRect
+	var block_effect := surface.material as ShaderMaterial
+	check(
+		block_effect.get_shader_parameter("pinned_corners") == Vector4.ONE,
+		"spikes pin all four corners"
+	)
+	spikes.clear()
+	spikes.set_cell(Vector2i(0, -1), 0, Vector2i.ZERO)
+	await settle()
+	check(
+		block_effect.get_shader_parameter("pinned_corners") == Vector4(1, 0, 0, 0),
+		"only nearby top-left corner pinned"
+	)
+	spikes.clear()
+	spikes.set_cell(Vector2i(-1, 2), 3, Vector2i.ZERO)
+	await settle()
+	check(
+		block_effect.get_shader_parameter("pinned_corners") == Vector4.ZERO,
+		"distant side spike leaves corners free"
+	)
+	spikes.clear()
+	await settle()
+	check(
+		block_effect.get_shader_parameter("pinned_corners") == Vector4.ZERO,
+		"erasing spikes releases corners"
+	)
 	blocks.erase_cell(Vector2i(1, 4))
 	await settle()
 	check(

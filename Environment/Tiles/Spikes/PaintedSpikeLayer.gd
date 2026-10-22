@@ -174,6 +174,7 @@ func refresh_attached_colors() -> void:
 
 func _refresh_gradient_materials() -> void:
 	_gradient_refresh_queued = false
+	get_tree().call_group("painted_color_regions", "refresh_spike_corners")
 	_gradient_materials.clear()
 	if tile_set == null or not _uses_authored_colors() or not match_block_gradient:
 		_notify_gradient_visuals()
@@ -218,3 +219,9 @@ func _notify_gradient_visuals() -> void:
 	# Dedicated/headless runs have no tile renderer or material storage.
 	if DisplayServer.get_name() != "headless":
 		notify_runtime_tile_data_update()
+
+
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint():
+		for region in get_tree().get_nodes_in_group("painted_color_regions"):
+			region.call_deferred("refresh_spike_corners")
