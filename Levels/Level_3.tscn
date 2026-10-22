@@ -113,16 +113,13 @@ respawn_point = NodePath("../Spawn")
 [node name="DashTrail" parent="Player"]
 max_points = 4
 
-[node name="CharacterRect" parent="Player"]
-material = SubResource("ShaderMaterial_c4f5w")
-color = Color(0.8039216, 0.24313726, 0.07058824, 1)
 
 [node name="PlayerColorController" parent="Player/Color"]
 metadata/_custom_type_script = "uid://bla5jhlpbksb4"
 
 [node name="PlayerColorController2" type="Node" parent="Player/Color" unique_id=319321185 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("7_xo0bn")
-player_visual = NodePath("../../CharacterRect")
+player_visual = NodePath("../../CharacterArt")
 metadata/_custom_type_script = "uid://bla5jhlpbksb4"
 
 [node name="PlayerColorEjectionBridge" parent="Player/Color"]

@@ -23,7 +23,7 @@ class_name PlayerTrail
 
 @export_group("Afterimage")
 
-@export var afterimage_template: ColorRect
+@export var afterimage_template: Sprite2D
 
 @export_range(1, 20, 1) var images_per_dash: int = 4
 
@@ -48,7 +48,7 @@ var _dash_pixel_ages: Array[float] = []
 var _pixels_emitted_this_dash: int = 0
 var _pixel_emit_timer: float = 0.0
 
-var _afterimages: Array[ColorRect] = []
+var _afterimages: Array[Sprite2D] = []
 var _afterimage_ages: Array[float] = []
 
 var _images_emitted_this_dash: int = 0
@@ -301,13 +301,13 @@ func _emit_afterimage() -> void:
 	if _images_emitted_this_dash >= images_per_dash:
 		return
 
-	var new_afterimage := afterimage_template.duplicate() as ColorRect
+	var new_afterimage := afterimage_template.duplicate() as Sprite2D
 
 	if new_afterimage == null:
 		return
 
 	# Afterimages should not run the player's
-	# PlayerOutline script.
+	# PlayerArt script.
 	new_afterimage.set_script(null)
 
 	# Give the afterimage its own material so changing
@@ -318,8 +318,6 @@ func _emit_afterimage() -> void:
 		)
 
 		new_afterimage.material = (afterimage_material)
-
-		afterimage_material.set_shader_parameter("outline_enabled", false)
 
 	new_afterimage.visible = true
 
@@ -358,7 +356,7 @@ func _age_afterimages(delta: float) -> void:
 	for i in range(_afterimage_ages.size()):
 		_afterimage_ages[i] += delta
 
-		var afterimage: ColorRect = _afterimages[i]
+		var afterimage: Sprite2D = _afterimages[i]
 
 		if afterimage == null:
 			continue
@@ -390,7 +388,7 @@ func _remove_expired_afterimages() -> void:
 		if _afterimage_ages[i] < afterimage_lifetime:
 			continue
 
-		var afterimage: ColorRect = _afterimages[i]
+		var afterimage: Sprite2D = _afterimages[i]
 
 		if afterimage != null:
 			afterimage.queue_free()

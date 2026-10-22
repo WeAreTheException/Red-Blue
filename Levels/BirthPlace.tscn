@@ -251,10 +251,6 @@ offset_right = 320.0
 offset_bottom = 88.0
 color = Color(0.25565878, 0.25565878, 0.25565878, 1)
 
-[node name="PixelCharacter80x80" type="Sprite2D" parent="Environment/Frame/Floor" unique_id=330141880]
-position = Vector2(0, 40)
-texture = ExtResource("15_uhfn4")
-
 [node name="Ceiling" type="StaticBody2D" parent="Environment/Frame" unique_id=865881217]
 rotation = 3.1415927
 collision_layer = 2

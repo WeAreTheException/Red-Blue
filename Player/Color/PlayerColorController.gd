@@ -9,7 +9,7 @@ const ACTION_SWAP: StringName = &"SWAP"
 
 @export_group("Player Visual")
 
-@export var player_visual: ColorRect
+@export var player_visual: PlayerArt
 
 @export var red_color: Color = Color("f2ab37")
 

@@ -8,25 +8,23 @@
 [ext_resource type="Script" uid="uid://bla5jhlpbksb4" path="res://Player/Color/PlayerColorController.gd" id="9_nkd7i"]
 [ext_resource type="AudioStream" uid="uid://b4ve7k26shd2q" path="res://Sound/Sfx/Dash.mp3" id="10_arsq6"]
 [ext_resource type="Script" uid="uid://c0xmcdujgwai2" path="res://Player/Color/PlayerColorEjectionBridge.gd" id="10_erifg"]
-[ext_resource type="Shader" uid="uid://dufb8e2va55dh" path="res://Shaders/Character.gdshader" id="10_mtwqn"]
-[ext_resource type="Script" uid="uid://wmagouydoylm" path="res://Player/Visuals/PlayerOutline.gd" id="11_rkoof"]
 [ext_resource type="Script" uid="uid://8qcc6inxgurk" path="res://Player/Visuals/PlayerTrail.gd" id="17_wjnlq"]
+[ext_resource type="Script" uid="uid://c5a5pu5clbgrf" path="res://Player/Visuals/PlayerArt.gd" id="ArtScript"]
+[ext_resource type="Texture2D" uid="uid://dn1teotr1gawf" path="res://Shaders/CharacterAttempt1-Finished.png" id="ArtTexture"]
+[ext_resource type="Shader" path="res://Shaders/PlayerDress.gdshader" id="DressShader"]
 [ext_resource type="Script" uid="uid://dqnv4ha3xtu6d" path="res://Player/Visuals/PlayerSweat.gd" id="SweatScript"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_seaed"]
-shader = ExtResource("10_mtwqn")
-shader_parameter/outline_color = Color(1, 1, 1, 1)
-shader_parameter/outline_size = 1.0
-shader_parameter/rect_size = Vector2(8, 11)
-shader_parameter/outline_enabled = false
+[sub_resource type="ShaderMaterial" id="DressMaterial"]
+shader = ExtResource("DressShader")
+shader_parameter/dress_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1830821745 node_paths=PackedStringArray("player_visual")]
 collision_mask = 2
 script = ExtResource("1_l37n1")
-player_visual = NodePath("CharacterRect")
+player_visual = NodePath("CharacterArt")
 MaxRun = 60.0
 AirMult = 0.9
 
@@ -42,7 +40,7 @@ minimum_point_distance = 12.0
 trail_color = Color(0.66656864, 0.6665687, 0.6665685, 0.74509805)
 pixel_template = NodePath("../DashPixel")
 pixels_per_dash = 4
-afterimage_template = NodePath("../CharacterRect")
+afterimage_template = NodePath("../CharacterArt")
 afterimage_lifetime = 0.2
 metadata/_edit_lock_ = true
 
@@ -56,16 +54,14 @@ position = Vector2(0, -5.5)
 shape = SubResource("RectangleShape2D_kypk3")
 metadata/_edit_lock_ = true
 
-[node name="CharacterRect" type="ColorRect" parent="." unique_id=1552226134]
-material = SubResource("ShaderMaterial_seaed")
-offset_left = -4.0
-offset_top = -11.0
-offset_right = 4.0
-color = Color(0.9490196, 0.67058825, 0.21568628, 1)
-script = ExtResource("11_rkoof")
-red_outline_color = Color(0.98039216, 0.9607843, 0.84705883, 1)
-blue_outline_color = Color(0.84705883, 0.8666667, 0.98039216, 1)
-metadata/_edit_lock_ = true
+[node name="CharacterArt" type="Sprite2D" parent="." unique_id=865698275]
+texture_filter = 1
+material = SubResource("DressMaterial")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("ArtTexture")
+centered = false
+offset = Vector2(-32, -64)
+script = ExtResource("ArtScript")
 
 [node name="Respawn" type="Node" parent="." unique_id=997616309]
 script = ExtResource("4_4htjr")
@@ -82,9 +78,7 @@ script = ExtResource("3_xv7f0")
 
 [node name="PlayerColorController" type="Node" parent="Color" unique_id=89466885 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("9_nkd7i")
-player_visual = NodePath("../../CharacterRect")
-red_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
-blue_color = Color(0.44705883, 0.972549, 1, 1)
+player_visual = NodePath("../../CharacterArt")
 inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
 
 [node name="PlayerColorEjectionBridge" type="Node" parent="Color" unique_id=1092228563 node_paths=PackedStringArray("player_collision_shape")]

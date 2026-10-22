@@ -101,7 +101,10 @@ func run() -> void:
 	)
 	death.die()
 	await death.respawn_finished
-	check(player.player_visual.scale == Vector2.ONE, "repeat death preserves visual scale")
+	check(
+		player.player_visual.scale.is_equal_approx(Vector2.ONE * player.player_visual.art_scale),
+		"repeat death preserves visual scale"
+	)
 	# Environmental projectiles remain lethal after removing player weapon branches.
 	var bullet := load("res://Combat/Bullet/Bullet.tscn").instantiate() as Bullet
 	add_child(bullet)

@@ -1,0 +1,48 @@
+extends Sprite2D
+class_name PlayerArt
+
+const DRESS_SHADER: Shader = preload("res://Shaders/PlayerDress.gdshader")
+const ART_TEXTURE: Texture2D = preload("res://Shaders/CharacterAttempt1-Finished.png")
+
+@export var art_scale: float = 0.25
+@export var color: Color = Color("f2ab37"):
+	set(value):
+		color = value
+		_update_dress()
+
+var player: PlayerRoot
+var _dress: ShaderMaterial
+
+
+func _ready() -> void:
+	player = get_parent() as PlayerRoot
+	texture = ART_TEXTURE
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	centered = false
+	# The source faces left, with its feet on the bottom edge.
+	offset = Vector2(-texture.get_width() * 0.5, -texture.get_height())
+	_dress = ShaderMaterial.new()
+	_dress.shader = DRESS_SHADER
+	material = _dress
+	_update_dress()
+	set_ducked(false)
+	_process(0.0)
+
+
+func _process(_delta: float) -> void:
+	if player != null and player.movement != null and player.movement.movement_state != null:
+		flip_h = player.movement.movement_state.Facing > 0
+
+
+func _update_dress() -> void:
+	if _dress != null:
+		_dress.set_shader_parameter("dress_color", color)
+	modulate.a = color.a
+
+
+func set_ducked(duck: bool, height_ratio: float = 1.0) -> void:
+	scale = Vector2(art_scale, art_scale * height_ratio if duck else art_scale)
+
+
+func effect_origin() -> Vector2:
+	return to_global(get_rect().get_center())

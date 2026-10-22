@@ -144,8 +144,6 @@ respawn_point = NodePath("../Spawn")
 [node name="DashPixel" parent="Player2"]
 position = Vector2(-128, -56)
 
-[node name="CharacterRect" parent="Player2"]
-material = SubResource("ShaderMaterial_52m3y")
 
 [node name="PlayerColorEjectionBridge" parent="Player2/Color"]
 travel_acceleration = 2000.0

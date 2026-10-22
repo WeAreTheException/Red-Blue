@@ -9,8 +9,6 @@ var normal_shape: RectangleShape2D
 var duck_shape: RectangleShape2D
 var normal_position: Vector2
 var duck_position: Vector2
-var visual_top: float
-var visual_bottom: float
 
 
 func setup(
@@ -26,8 +24,6 @@ func setup(
 	duck_shape = normal_shape.duplicate() as RectangleShape2D
 	duck_shape.size.y = minf(player.DuckHeight, normal_shape.size.y)
 	duck_position = normal_position + Vector2(0, (normal_shape.size.y - duck_shape.size.y) * 0.5)
-	visual_top = player.player_visual.offset_top
-	visual_bottom = player.player_visual.offset_bottom
 	sync()
 
 
@@ -51,9 +47,7 @@ func sync() -> void:
 	if collider.shape != next_shape:
 		collider.shape = next_shape
 	collider.position = duck_position if state.Ducking else normal_position
-	player.player_visual.offset_top = (
-		visual_bottom - duck_shape.size.y if state.Ducking else visual_top
-	)
+	player.player_visual.set_ducked(state.Ducking, duck_shape.size.y / normal_shape.size.y)
 
 
 func update_normal() -> void:
@@ -67,4 +61,4 @@ func reset() -> void:
 	state.Ducking = false
 	collider.shape = normal_shape
 	collider.position = normal_position
-	player.player_visual.offset_top = visual_top
+	player.player_visual.set_ducked(false)

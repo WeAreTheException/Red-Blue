@@ -16,7 +16,7 @@ const StVine: int = 3
 
 @export_group("References")
 
-@export var player_visual: ColorRect
+@export var player_visual: PlayerArt
 @export var respawn_point: Node2D
 
 #endregion
