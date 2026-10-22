@@ -20,7 +20,6 @@ tile_map_data = PackedByteArray("AADs/wkAAAAAAAAAAADt/wkAAAAAAAAAAADu/wkAAAAAAAA
 tile_map_data = PackedByteArray("AAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD0/wEAAAAAAAAAAAD1/wEAAQAAAAAAAAD2/wEAAgAAAAAAAAD3/wEAAwAAAAAAAAA=")
 
 [node name="YellowSpikes" parent="." unique_id=194883100 instance=ExtResource("YellowSpikes")]
-self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
 tile_map_data = PackedByteArray("AAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAwAAAAAAAAA=")
 tile_set = ExtResource("Spike2Brush")
 

@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://dyg7j28ix48y1" path="res://Environment/Tiles/Spikes/CelesteSpikes.png" id="Texture"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
-resource_name = "Spike2 Yellow Up"
+resource_name = "Authored Yellow Up"
 texture = ExtResource("Spike2")
-texture_region_size = Vector2i(8, 8)
+texture_region_size = Vector2i(8, 9)
 0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -1)
+0:0/0/z_index = 2
 
 [sub_resource type="TileSetAtlasSource" id="Atlas1"]
 resource_name = "Standard Right"
@@ -16,6 +18,7 @@ margins = Vector2i(1, 170)
 texture_region_size = Vector2i(6, 7)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(1, 0)
+0:0/0/modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
 
 [sub_resource type="TileSetAtlasSource" id="Atlas2"]
 resource_name = "Standard Down"
@@ -24,6 +27,7 @@ margins = Vector2i(1, 123)
 texture_region_size = Vector2i(7, 6)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 1)
+0:0/0/modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
 
 [sub_resource type="TileSetAtlasSource" id="Atlas3"]
 resource_name = "Standard Left"
@@ -32,6 +36,7 @@ margins = Vector2i(1, 146)
 texture_region_size = Vector2i(6, 7)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(-1, 0)
+0:0/0/modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
 
 [resource]
 tile_size = Vector2i(8, 8)
@@ -39,3 +44,4 @@ sources/0 = SubResource("Atlas0")
 sources/1 = SubResource("Atlas1")
 sources/2 = SubResource("Atlas2")
 sources/3 = SubResource("Atlas3")
+metadata/authored_colors = true

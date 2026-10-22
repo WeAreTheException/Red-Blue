@@ -528,43 +528,9 @@ float random_2d(
 // FRAGMENT
 // ====================================================
 
-void fragment() {
-
-	// ==================================================
-	// TOTAL COLORRECT SIZE
-	// ==================================================
-
-	vec2 total_size = (
-		content_size
-		+ vec2(
-			outline_size
-			* 2.0
-		)
-	);
-
-
-	vec2 pixel_position = (
-		UV
-		* total_size
-	);
-
-
-	vec2 center = (
-		total_size
-		* 0.5
-	);
-
-
-	// ==================================================
-	// PIXEL-SNAPPED SHAPE
-	// ==================================================
-
-	vec2 centered_position = (
-		pixel_position
-		- center
-	);
-
-
+// Shared silhouette evaluation keeps the contour connected across quantized
+// distortion steps. Neighbor tests use the actual displaced shape, not its UVs.
+vec2 distort_shape(vec2 centered_position) {
 	vec2 snapped_position = (
 		floor(
 			centered_position
@@ -805,6 +771,55 @@ void fragment() {
 	}
 
 
+	return distorted_position;
+}
+
+float shape_distance_at(vec2 position) {
+	vec2 half_size = content_size * 0.5;
+	float radius = min(corner_radius, min(half_size.x, half_size.y));
+	return rounded_rect_distance(distort_shape(position), half_size, radius);
+}
+
+void fragment() {
+
+	// ==================================================
+	// TOTAL COLORRECT SIZE
+	// ==================================================
+
+	vec2 total_size = (
+		content_size
+		+ vec2(
+			outline_size
+			* 2.0
+		)
+	);
+
+
+	vec2 pixel_position = (
+		UV
+		* total_size
+	);
+
+
+	vec2 center = (
+		total_size
+		* 0.5
+	);
+
+
+	// ==================================================
+	// PIXEL-SNAPPED SHAPE
+	// ==================================================
+
+	vec2 centered_position = (
+		pixel_position
+		- center
+	);
+
+
+	vec2 content_half_size = content_size * 0.5;
+	vec2 distorted_position = distort_shape(centered_position);
+
 	// ==================================================
 	// CONTENT MASK
 	// ==================================================
@@ -874,6 +889,25 @@ void fragment() {
 		)
 	);
 
+
+	// Dilation of the visible silhouette bridges horizontal/vertical steps,
+	// including the dark contour at a notch. Keep the original rounded outline.
+	if (outline_size > 0.0) {
+		float edge_distance = min(
+			min(shape_distance_at(centered_position + vec2(outline_size, 0.0)),
+				shape_distance_at(centered_position - vec2(outline_size, 0.0))),
+			min(shape_distance_at(centered_position + vec2(0.0, outline_size)),
+				shape_distance_at(centered_position - vec2(0.0, outline_size)))
+		);
+		// Include diagonal neighbors so a one-pixel step has a connected corner.
+        edge_distance = min(edge_distance, min(
+            min(shape_distance_at(centered_position + vec2(outline_size, outline_size)),
+                shape_distance_at(centered_position + vec2(outline_size, -outline_size))),
+            min(shape_distance_at(centered_position + vec2(-outline_size, outline_size)),
+                shape_distance_at(centered_position - vec2(outline_size, outline_size)))
+        ));
+        outer_mask = max(outer_mask, 1.0 - step(0.0, edge_distance));
+	}
 
 	float outline_mask = (
 		outer_mask

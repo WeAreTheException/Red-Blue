@@ -33,9 +33,9 @@ func _update_cells(_coords: Array[Vector2i], _forced_cleanup: bool) -> void:
 
 func _refresh_tint() -> void:
 	var tint := Color.WHITE
-	if affiliation == ColorState.Affiliation.RED:
+	if affiliation == ColorState.Affiliation.RED and not _uses_authored_colors():
 		tint = Color("f2ab37")
-	elif affiliation == ColorState.Affiliation.BLUE:
+	elif affiliation == ColorState.Affiliation.BLUE and not _uses_authored_colors():
 		tint = Color("72f8ff")
 	tint.a = 1.0 if _active or Engine.is_editor_hint() else inactive_opacity
 	if not self_modulate.is_equal_approx(tint):
@@ -48,6 +48,7 @@ func set_spikes_active(active: bool) -> void:
 
 
 func _queue_rebuild() -> void:
+	_refresh_tint()
 	if Engine.is_editor_hint() or not is_inside_tree() or _rebuild_queued:
 		return
 	_rebuild_queued = true
@@ -124,3 +125,7 @@ func _cell_direction(cell: Vector2i) -> Vector2i:
 	if alternative & TileSetAtlasSource.TRANSFORM_FLIP_V:
 		direction.y = -direction.y
 	return direction
+
+
+func _uses_authored_colors() -> bool:
+	return tile_set != null and bool(tile_set.get_meta("authored_colors", false))
