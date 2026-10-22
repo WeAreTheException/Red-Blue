@@ -41,6 +41,7 @@ func run() -> void:
 	# Own the fixture cells independently of edits made to the playable test room.
 	for spec in [["Normal", -12], ["Yellow", -3], ["Blue", 6]]:
 		var layer := room.get_node(spec[0] + "Spikes") as PaintedSpikeLayer
+		layer.tile_set = load("res://Environment/Tiles/Spikes/SpikeBrush.tres")
 		layer.clear()
 		for x in range(spec[1], spec[1] + 4):
 			layer.set_cell(Vector2i(x, 8), 0, Vector2i.ZERO)

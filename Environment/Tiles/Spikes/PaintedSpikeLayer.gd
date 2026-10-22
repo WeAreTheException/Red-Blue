@@ -118,6 +118,13 @@ func rebuild() -> void:
 					half
 				]
 			)
+			# A brush may supply a custom silhouette, e.g. a single Spike2 tip.
+			var tile_data := get_cell_tile_data(cell)
+			if tile_set.get_physics_layers_count() > 0 and tile_data != null and tile_data.get_collision_polygons_count(0) > 0:
+				var points := tile_data.get_collision_polygon_points(0, 0)
+				for index in range(points.size()):
+					points[index] = points[index].rotated(-body.rotation)
+				collider.polygon = points
 			body.add_child(collider)
 		add_child(body)
 		bodies.append(body)

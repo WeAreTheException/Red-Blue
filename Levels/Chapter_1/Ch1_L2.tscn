@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://fi1ux6xtsgyb" path="res://Color/PaintedBlocks/BlockBrush.tres" id="3_nohu4"]
 [ext_resource type="Script" uid="uid://ccsoqld806wu0" path="res://Color/PaintedBlocks/PaintedColorLayer.gd" id="4_r0icx"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="5_r0icx"]
-[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="6_3wpvx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6mj8b"]
 texture = ExtResource("1_6cqw5")
@@ -57,7 +56,4 @@ affiliation = 1
 
 [node name="NormalSpikes" parent="." unique_id=1876090844 instance=ExtResource("5_r0icx")]
 tile_map_data = PackedByteArray("AAD0/wgAAAAAAAAAAADx/wgAAAAAAAAAAADy/wgAAAAAAAAAAADz/wgAAAAAAAAAAAD1/wYAAAAAAAAAAAD2/wUAAAAAAAAAAAD3////AAAAAAAAAAD4//7/AAAAAAAAAAD5/wcAAAAAAAAAAAD6/wcAAAAAAAAAAAD7/wcAAAAAAAAAAAD8/wYAAAAAAAAAAAD9/wUAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAcAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAPz/AAAAAAAAAAAKAPv/AAAAAAAAAAALAPr/AAAAAAAAAAAMAPr/AAAAAAAAAAANAPr/AAAAAAAAAAAOAPr/AAAAAAAAAAD7//j/AwAAAAAAAAD7//f/AwAAAAAAAAABAPn/AgAAAAAAAAACAPn/AgAAAAAAAAAAAPv/AgAAAAAAAAD8////AgAAAAAAAAA=")
-
-[node name="YellowSpikes" parent="." unique_id=1808107644 instance=ExtResource("6_3wpvx")]
-self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
-tile_map_data = PackedByteArray("AAD0//7/AAAAAAAAAAD1//7/AAAAAAAAAAD2//7/AAAAAAAAAAA=")
+damage_rule = 1

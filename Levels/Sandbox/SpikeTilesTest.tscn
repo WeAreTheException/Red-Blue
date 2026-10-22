@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="NormalSpikes"]
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="Player"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/SolidTerrain.tscn" id="SolidTerrain"]
+[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="Spike2Brush"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="YellowSpikes"]
 
 [sub_resource type="RectangleShape2D" id="View"]
@@ -21,6 +22,7 @@ tile_map_data = PackedByteArray("AAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAA
 [node name="YellowSpikes" parent="." unique_id=194883100 instance=ExtResource("YellowSpikes")]
 self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
 tile_map_data = PackedByteArray("AAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAwAAAAAAAAA=")
+tile_set = ExtResource("Spike2Brush")
 
 [node name="BlueSpikes" parent="." unique_id=587328288 instance=ExtResource("BlueSpikes")]
 self_modulate = Color(0.44705883, 0.972549, 1, 1)
