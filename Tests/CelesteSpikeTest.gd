@@ -68,6 +68,14 @@ func run() -> void:
 		check(body.would_kill(player), "zero speed is lethal " + str(angle))
 		state.Speed = facing.orthogonal() * 120
 		check(body.would_kill(player), "parallel movement is lethal " + str(angle))
+		if absf(facing.x) > 0.5:
+			state.Speed = Vector2(0, 120)
+			check(body.would_kill(player), "straight fall against wall spike kills " + str(angle))
+			state.Speed = Vector2(0, -120)
+			check(body.would_kill(player), "straight rise against wall spike kills " + str(angle))
+		else:
+			state.Speed = Vector2(120, 0)
+			check(body.would_kill(player), "horizontal movement has no false escape " + str(angle))
 		state.Speed = -facing * 0.000001
 		check(body.would_kill(player), "no speed epsilon " + str(angle))
 		check(

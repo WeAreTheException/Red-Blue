@@ -63,7 +63,12 @@ static func player_rect(player: PlayerRoot, hurtbox: bool) -> Rect2:
 
 
 func facing_direction() -> Vector2:
-	return (global_transform.basis_xform(Vector2.UP)).normalized()
+	# Spike facings are cardinal. Rotation matrices retain tiny off-axis values;
+	# those must not turn vertical falling into "moving away" from a wall spike.
+	var axis := global_transform.basis_xform(Vector2.UP)
+	if absf(axis.x) > absf(axis.y):
+		return Vector2(signf(axis.x), 0.0)
+	return Vector2(0.0, signf(axis.y))
 
 
 func would_kill(player: PlayerRoot) -> bool:
