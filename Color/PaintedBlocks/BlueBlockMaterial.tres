@@ -6,7 +6,7 @@
 shader = ExtResource("1")
 shader_parameter/content_size = Vector2(24, 36)
 shader_parameter/outline_size = 1.0
-shader_parameter/outline_color = Color(0.003921569, 0.078431375, 0.14117648, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 0.64705884)
 shader_parameter/corner_radius = 4.0
 shader_parameter/corner_pixel_size = 1.0
 shader_parameter/side_distortion_amount = 1.5

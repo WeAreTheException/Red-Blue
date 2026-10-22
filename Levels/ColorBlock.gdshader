@@ -28,9 +28,9 @@ uniform float outline_size : hint_range(
 ) = 2.0;
 
 uniform vec4 outline_color : source_color = vec4(
-	0.003921569,
-	0.078431375,
-	0.14117648,
+	0.08,
+	0.02,
+	0.02,
 	1.0
 );
 

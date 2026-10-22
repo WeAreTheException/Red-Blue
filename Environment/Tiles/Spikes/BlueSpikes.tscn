@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 [ext_resource type="Script" path="res://Environment/Tiles/Spikes/PaintedSpikeLayer.gd" id="Layer"]
-[ext_resource type="TileSet" path="res://Environment/Tiles/Spikes/BlueSpikeBrush.tres" id="Tiles"]
+[ext_resource type="TileSet" path="res://Environment/Tiles/Spikes/SpikeBrush.tres" id="Tiles"]
 [node name="BlueSpikes" type="TileMapLayer"]
 texture_filter = 1
 collision_enabled = false
