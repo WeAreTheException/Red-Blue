@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="5_8rv1i"]
 [ext_resource type="Texture2D" uid="uid://bta8p4lk11qdy" path="res://Environment/Platform/BlueSpikeSpike.png" id="6_xiwb8"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="7_020tg"]
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nchoy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vts6n"]
@@ -113,7 +115,7 @@ polygon = PackedVector2Array(-95.2, 112.2, -71.2, 112.2, -71.2, 136.2, -63.19999
 position = Vector2(-144, -32)
 
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=1238444855]
-script = ExtResource("1_ay288")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
 
@@ -194,7 +196,7 @@ position = Vector2(24, 24)
 rotation = 3.1415927
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_ay288")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 
@@ -216,7 +218,7 @@ position = Vector2(24, 24)
 rotation = 3.1415927
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_ay288")
+script = ExtResource("CelesteSpike")
 affiliation = 1
 hostile = true
 

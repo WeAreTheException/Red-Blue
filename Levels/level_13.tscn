@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="17_3137x"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="17_bftdo"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0w4mp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85tw7"]
@@ -107,9 +109,8 @@ polygon = PackedVector2Array(-167.2, -94.00001, -135.2, -94.00001, -135.2, -62.0
 [node name="Spikes" type="StaticBody2D" parent="Environment" unique_id=673035152]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("2_sw3n2")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes" unique_id=998389604]
 polygon = PackedVector2Array(-88, 88, 32, 88, 32, 96, -88, 96)

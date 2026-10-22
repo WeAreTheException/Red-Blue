@@ -7,6 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="14_txuta"]
 [ext_resource type="Texture2D" uid="uid://bs48l0s6gwxgr" path="res://Levels/Level1/Level1.png" id="21_kfv6s"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ar1si"]
 size = Vector2(320, 8)
 
@@ -384,9 +386,8 @@ polygon = PackedVector2Array(-100, 8.000004, -100, 32.000004, -64, 32.000004, -6
 metadata/_edit_lock_ = true
 
 [node name="Spike" type="StaticBody2D" parent="Environemnt" unique_id=1831043350]
-script = ExtResource("10_87jq1")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="NeutralSpike" type="Sprite2D" parent="Environemnt/Spike" unique_id=1753104948]
 position = Vector2(-76, -24)

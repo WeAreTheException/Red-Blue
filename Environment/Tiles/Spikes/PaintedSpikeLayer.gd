@@ -7,11 +7,6 @@ class_name PaintedSpikeLayer
 		affiliation = value
 		_refresh_tint()
 		_queue_rebuild()
-@export_enum("Any touch", "Into spike face")
-var damage_rule: int = EnvironmentBody.HazardType.ANY_TOUCH:
-	set(value):
-		damage_rule = value
-		_queue_rebuild()
 @export_range(0.0, 1.0, 0.05) var inactive_opacity: float = 0.25:
 	set(value):
 		inactive_opacity = value
@@ -63,7 +58,7 @@ func _rebuild_deferred() -> void:
 	if not _rebuild_queued:
 		return
 	_rebuild_queued = false
-	var signature: Array = [affiliation, damage_rule, enabled, is_visible_in_tree(), tile_set]
+	var signature: Array = [affiliation, enabled, is_visible_in_tree(), tile_set]
 	for cell in get_used_cells():
 		signature.append(
 			[
@@ -101,30 +96,18 @@ func rebuild() -> void:
 		body.rotation = Vector2.UP.angle_to(Vector2(direction))
 		body.affiliation = affiliation
 		body.hostile = true
-		body.hazard_type = damage_rule
 		body.print_debug = false
-		body.collision_layer = 2
+		body.collision_layer = 0
 		body.collision_mask = 0
 		var half := Vector2(tile_set.tile_size) * 0.5
 		for cell in by_direction[direction]:
 			var collider := CollisionPolygon2D.new()
 			collider.position = map_to_local(cell).rotated(-body.rotation)
+			# Authored tile bounds locate the mounting edge. CelesteSpike builds
+			# the three-pixel strip; the sprite silhouette never defines damage.
 			collider.polygon = PackedVector2Array(
-				[
-					Vector2(-half.x, half.y),
-					Vector2(-half.x * 0.5, -half.y * 0.5),
-					Vector2(0, half.y),
-					Vector2(half.x * 0.5, -half.y * 0.5),
-					half
-				]
+				[-half, Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]
 			)
-			# A brush may supply a custom silhouette, e.g. a single Spike2 tip.
-			var tile_data := get_cell_tile_data(cell)
-			if tile_set.get_physics_layers_count() > 0 and tile_data != null and tile_data.get_collision_polygons_count(0) > 0:
-				var points := tile_data.get_collision_polygon_points(0, 0)
-				for index in range(points.size()):
-					points[index] = points[index].rotated(-body.rotation)
-				collider.polygon = points
 			body.add_child(collider)
 		add_child(body)
 		bodies.append(body)

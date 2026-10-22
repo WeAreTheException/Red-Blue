@@ -1,8 +1,8 @@
-extends EnvironmentBody
+extends CelesteSpike
 class_name PaintedSpikeBody
 
 
-# Keep the proven EnvironmentBody damage, contact, switching and grace logic.
+# TileMap drawing supplies the art; CelesteSpike supplies the non-solid hazard.
 # Native TileMap drawing supplies the art; these bodies own only physics.
 func _find_children() -> void:
 	polygons.clear()

@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="22_lcssr"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="23_tfmp2"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_hph6r"]
 radius = 8.0
 
@@ -123,9 +125,8 @@ polygon = PackedVector2Array(-109, 11, -75, 11, -75, 20, -109, 20)
 [node name="Spikes" type="StaticBody2D" parent="Environment" unique_id=1098639977]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("16_l2wyi")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Sprite2D13" type="Sprite2D" parent="Environment/Spikes" unique_id=899958403]
 position = Vector2(-116, 76)
@@ -353,9 +354,8 @@ polygon = PackedVector2Array(-56, 51.999996, -56, 35.999996, -40, 36, -40, 51.99
 [node name="Spikes2" type="StaticBody2D" parent="Environment" unique_id=1391309522]
 position = Vector2(177, -40)
 collision_layer = 2
-script = ExtResource("16_l2wyi")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="Environment/Spikes2" unique_id=1063012652]
 position = Vector2(287, -180)

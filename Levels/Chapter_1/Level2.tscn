@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bta8p4lk11qdy" path="res://Environment/Platform/BlueSpikeSpike.png" id="8_gihsq"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="8_plqfe"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c2r6i"]
 size = Vector2(24, 88)
 
@@ -98,7 +100,7 @@ polygon = PackedVector2Array(-64, 32, -64, 72, -40, 72, -40, 32)
 
 [node name="Spikes" type="StaticBody2D" parent="Chunk1" unique_id=1763781400]
 position = Vector2(152, 0)
-script = ExtResource("3_axrbu")
+script = ExtResource("CelesteSpike")
 hostile = true
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Chunk1/Spikes" unique_id=1260346121]
@@ -270,7 +272,7 @@ position = Vector2(176, 24)
 rotation = 3.1415927
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("3_axrbu")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 
@@ -292,7 +294,7 @@ position = Vector2(176, 24)
 rotation = 3.1415927
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("3_axrbu")
+script = ExtResource("CelesteSpike")
 affiliation = 1
 hostile = true
 

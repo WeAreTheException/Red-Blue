@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="14_dgl7d"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="17_ljqlo"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3msdb"]
 size = Vector2(320, 8)
 
@@ -150,7 +152,7 @@ position = Vector2(-88, -32)
 rotation = -1.5707964
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_yhu4m")
+script = ExtResource("CelesteSpike")
 affiliation = 1
 hostile = true
 
@@ -177,7 +179,7 @@ position = Vector2(-33, -4)
 rotation = -1.5707964
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_yhu4m")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 
@@ -237,7 +239,7 @@ position = Vector2(120, -12)
 rotation = -1.5707964
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_yhu4m")
+script = ExtResource("CelesteSpike")
 affiliation = 1
 hostile = true
 
@@ -290,7 +292,7 @@ position = Vector2(120, 32)
 rotation = -1.5707964
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_yhu4m")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 

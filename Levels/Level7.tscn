@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="25_uqeql"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="26_46cki"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_47yyk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rocm8"]
@@ -369,7 +371,7 @@ position = Vector2(24, 24)
 rotation = -3.1415925
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("11_dh6nl")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 
@@ -508,9 +510,8 @@ shape = SubResource("CircleShape2D_im208")
 [node name="Spikes" type="StaticBody2D" parent="Chunk2" unique_id=2120377047]
 position = Vector2(-136, -12)
 collision_layer = 2
-script = ExtResource("11_dh6nl")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D22" type="CollisionPolygon2D" parent="Chunk2/Spikes" unique_id=86541421]
 position = Vector2(235, -72)

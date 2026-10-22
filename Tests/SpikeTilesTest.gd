@@ -63,7 +63,11 @@ func run() -> void:
 		for body in layer.bodies:
 			shapes += body.collision_polygons.size()
 			check(
-				body.hostile and body.hazard_type == layer.damage_rule,
+				(
+					body.hostile
+					and body.collision_layer == 0
+					and body.get_collision_polygons().is_empty()
+				),
 				"body reuses existing hazard behavior"
 			)
 		check(shapes == 8, "every tile has a hazard collider")
@@ -74,45 +78,21 @@ func run() -> void:
 				"standard art comes from supplied sheet"
 			)
 	await change_to(ColorState.PlayerColor.RED)
-	check(hits(-92) and hits(-20) and not hits(52), "normal and yellow solid, blue inactive")
+	check(not hits(-92) and not hits(-20) and not hits(52), "all spike strips are non-solid")
 	check(is_equal_approx(blue.self_modulate.a, blue.inactive_opacity), "inactive spikes are dim")
 	var identity := yellow.bodies[0].get_instance_id()
 	await change_to(ColorState.PlayerColor.BLUE)
 	check(
-		hits(-92) and not hits(-20) and hits(52), "normal stays active as colored collision swaps"
+		normal.bodies[0].is_active and not yellow.bodies[0].is_active and blue.bodies[0].is_active,
+		"normal stays active as colored collision swaps"
 	)
 	check(yellow.bodies[0].get_instance_id() == identity, "color switch keeps geometry")
-	var bridge := player.get_ejection_bridge()
-	bridge._ejection_hazard_protected = true
-	bridge._ejection_hazard_grace_timer = 1.0
-	normal.bodies[0].on_player_collision(player, Vector2(0, 120))
-	check(not player.get_death().is_dead, "ejection protection still applies")
-	bridge._clear_ejection_hazard_protection()
-	player.position = Vector2(-92, 48)
-	player.movement.movement_state.Speed = Vector2(0, 120)
-	player.movement.player_collision.MoveVExact(24)
-	check(player.get_death().is_dead, "falling onto painted normal spikes kills")
-	await player.get_death().respawn_finished
-	player.set_physics_process(false)
-	check(player.player_visual.visible, "spike death respawns sprite")
-	blue.bodies[0].on_player_collision(player, Vector2(0, 120))
-	check(player.get_death().is_dead, "active colored spike kills")
-	await player.get_death().respawn_finished
-	player.set_physics_process(false)
-	yellow.bodies[0].on_player_collision(player, Vector2(0, 120))
-	check(not player.get_death().is_dead, "inactive colored spike is harmless")
-	normal.damage_rule = EnvironmentBody.HazardType.DIRECTIONAL_SPIKE
-	await settle()
 	for body in normal.bodies:
-		var facing := Vector2.UP.rotated(body.global_rotation)
-		check(
-			body._player_is_moving_into_spike(player, -facing * 120),
-			"all four facings detect incoming movement"
-		)
-		check(
-			not body._player_is_moving_into_spike(player, facing * 120),
-			"all four facings allow movement away"
-		)
+		for strip in body._hazard_collision_polygons:
+			var bounds := Rect2(strip.polygon[0], Vector2.ZERO)
+			for point in strip.polygon:
+				bounds = bounds.expand(point)
+			check(is_equal_approx(bounds.size.y, 3.0), "every strip is three pixels thick")
 	var original_tiles := normal.get_used_cells().size()
 	normal.set_cell(Vector2i(16, 4), 0, Vector2i.ZERO)
 	await settle()

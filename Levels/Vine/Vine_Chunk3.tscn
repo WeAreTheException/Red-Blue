@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="6_buxdd"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="7_7yam6"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="21_tij7t"]
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1a0v"]
 size = Vector2(32, 88)
 
@@ -95,10 +97,8 @@ polygon = PackedVector2Array(-9.6, -23.199997, -9.6, 0.80000305, 14.4, 0.8000030
 [node name="EnvironmentBody" type="StaticBody2D" parent="." unique_id=2146677499]
 position = Vector2(-96, 40)
 rotation = -1.5707964
-script = ExtResource("1_f3jh2")
+script = ExtResource("CelesteSpike")
 hostile = true
-hazard_type = 1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EnvironmentBody" unique_id=1320994631]
 position = Vector2(16, 16)

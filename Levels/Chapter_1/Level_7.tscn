@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="10_4h741"]
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="11_23jjg"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l7mtv"]
 shader = ExtResource("1_n7ymb")
 shader_parameter/circle_color = Color(0.071308844, 4.8010425e-05, 0.24910936, 1)
@@ -105,9 +107,8 @@ polygon = PackedVector2Array(-96, 8.000004, -104, 8.000005, -104, 32.000004, -96
 polygon = PackedVector2Array(-104, 8.000005, -104, 32.000004, -96, 32.000004, -96, 8.000004)
 
 [node name="Spike" type="StaticBody2D" parent="Environemnt" unique_id=319921236]
-script = ExtResource("2_b8tmw")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="NeutralSpike4" type="Sprite2D" parent="Environemnt/Spike" unique_id=1419564523]
 visible = false

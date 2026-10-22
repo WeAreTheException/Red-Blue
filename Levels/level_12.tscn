@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="17_x5mw6"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="18_q4rc3"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [node name="Level12" type="Node2D" unique_id=548476032]
 
 [node name="Spawn" type="Node2D" parent="." unique_id=511915406]
@@ -12,9 +14,8 @@ position = Vector2(-144, 56)
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=1614199]
 position = Vector2(184, 0)
 collision_layer = 2
-script = ExtResource("17_x5mw6")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="Spikes" unique_id=1795426820]
 position = Vector2(-4, -140)

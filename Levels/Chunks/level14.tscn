@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="20_f8sf8"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="22_wmupn"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nlufr"]
 
 [node name="Node2D" type="Node2D" unique_id=425176626]
@@ -49,10 +51,9 @@ lift_boost_cap = 20.0
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=107178366]
 position = Vector2(-135, -16)
 collision_layer = 2
-script = ExtResource("20_f8sf8")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="Spikes" unique_id=1142037214]
 position = Vector2(287, -180)

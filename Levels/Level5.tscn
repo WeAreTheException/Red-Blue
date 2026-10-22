@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="9_5i881"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="10_kr0eu"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qmfdg"]
 shader = ExtResource("1_er5cn")
 shader_parameter/circle_color = Color(0.071308844, 4.8010425e-05, 0.24910936, 1)
@@ -97,9 +99,8 @@ position = Vector2(62.4, -39.200016)
 polygon = PackedVector2Array(-102.4, 15.200012, -102.399994, 39.200012, -94.399994, 39.200012, -94.4, 15.200012)
 
 [node name="Spike" type="StaticBody2D" parent="Chunk1/Environemnt" unique_id=306684111]
-script = ExtResource("2_rjmri")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="NeutralSpike4" type="Sprite2D" parent="Chunk1/Environemnt/Spike" unique_id=51927874]
 visible = false

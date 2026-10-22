@@ -113,6 +113,7 @@ func update(delta: float) -> void:
 			player_collision.MoveVExact(player.DashVFloorSnapDist)
 
 	player_platform.after_move()
+	CelesteSpike.check_player(player)
 	_update_public_state_events()
 
 	movement_state.wasOnGround = (movement_state.onGround)

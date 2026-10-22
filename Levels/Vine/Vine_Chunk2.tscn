@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="5_ucxxb"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="6_xjmyf"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="7_3sow6"]
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_o5rd2"]
 radius = 8.0
 
@@ -108,9 +110,8 @@ metadata/_edit_lock_ = true
 position = Vector2(-48, -8)
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_s4mam")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes1" unique_id=1990530267]
 
@@ -247,9 +248,8 @@ polygon = PackedVector2Array(56, 12, 56, 16, 52, 16, 52, 12)
 position = Vector2(-32, -216)
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_s4mam")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/Spikes2" unique_id=1594911602]
 position = Vector2(64, -64)
@@ -277,10 +277,9 @@ polygon = PackedVector2Array(-68, 4, -68, 8, -76, 8, -76, 4)
 position = Vector2(64, 80)
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_s4mam")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes1" unique_id=468637129]
 position = Vector2(40, -56)
@@ -321,10 +320,9 @@ polygon = PackedVector2Array(-32, 4, -32, 8, -80, 8, -80, 4)
 position = Vector2(-32, -216)
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_s4mam")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Visuals" type="Node2D" parent="Environment/Spikes/RedSpikes2" unique_id=1633054802]
 position = Vector2(80, -56)
@@ -370,9 +368,8 @@ position = Vector2(-8, -136)
 rotation = -1.5707964
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_s4mam")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Spikes/Spikes3" unique_id=1848909339]
 position = Vector2(80, -56)

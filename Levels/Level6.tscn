@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="5_fvr84"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="6_vm5lh"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nw62s"]
 size = Vector2(16, 40)
 
@@ -204,7 +206,7 @@ shape = SubResource("RectangleShape2D_nw62s")
 position = Vector2(176, 36)
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_f5vu5")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 hostile_contact_margin = 0.1
@@ -320,7 +322,7 @@ position = Vector2(128, 56)
 
 [node name="Spike" type="StaticBody2D" parent="Chunk2" unique_id=301701184]
 position = Vector2(0, 4)
-script = ExtResource("1_f5vu5")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
 

@@ -5,8 +5,6 @@ signal active_changed(is_active: bool)
 
 signal activation_overlap(player: PlayerRoot)
 
-enum HazardType { ANY_TOUCH, DIRECTIONAL_SPIKE }
-
 @export_group("Environment")
 
 @export_enum("RED", "BLUE", "NEUTRAL") var affiliation: int = ColorState.Affiliation.NEUTRAL
@@ -14,8 +12,6 @@ enum HazardType { ANY_TOUCH, DIRECTIONAL_SPIKE }
 @export_group("Hazard")
 
 @export var hostile: bool = false
-
-@export_enum("ANY_TOUCH", "DIRECTIONAL_SPIKE") var hazard_type: int = HazardType.ANY_TOUCH
 
 @export_group("Visual")
 
@@ -38,8 +34,6 @@ const BLUE_BORDER_COLOR: Color = Color8(175, 187, 228, 255)
 const NEUTRAL_COLOR: Color = Color8(173, 170, 170, 255)
 
 const NEUTRAL_HOSTILE_COLOR: Color = Color8(25, 25, 25, 255)
-
-const SPIKE_DIRECTION_EPSILON: float = 0.01
 
 var color_system_root: ColorSystemRoot = null
 
@@ -75,16 +69,13 @@ func _physics_process(_delta: float) -> void:
 	if not is_active:
 		return
 
-	if hazard_type != HazardType.DIRECTIONAL_SPIKE:
-		return
-
 	if _hazard_area == null:
 		return
 
 	if not _hazard_area.monitoring:
 		return
 
-	# Directional spikes are checked continuously.
+	# Hazards are checked continuously.
 	#
 	# This matters because the player can enter
 	# the spike overlap while moving safely,
@@ -411,72 +402,9 @@ func on_player_collision(player: PlayerRoot, incoming_speed: Vector2) -> void:
 	_try_hit_player(player, incoming_speed)
 
 
-func _try_hit_player(player: PlayerRoot, incoming_speed: Vector2 = Vector2.INF) -> void:
-	if player == null:
-		return
-
-	if hazard_type == HazardType.DIRECTIONAL_SPIKE:
-		if not _player_is_moving_into_spike(player, incoming_speed):
-			if print_debug:
-				print("SPIKE SAFE | NOT MOVING INTO SPIKE")
-
-			return
-
-	_hit_player(player)
-
-
-func _player_is_moving_into_spike(
-	player: PlayerRoot, incoming_speed: Vector2 = Vector2.INF
-) -> bool:
-	if player == null:
-		return false
-
-	if player.movement == null:
-		return false
-
-	if player.movement.movement_state == null:
-		return false
-
-	var state: PlayerMovementState = player.movement.movement_state
-
-	var player_speed: Vector2 = state.Speed if incoming_speed == Vector2.INF else incoming_speed
-
-	# Every spike is authored facing LOCAL UP.
-	#
-	# Rotate the entire EnvironmentBody root.
-	#
-	# 0 degrees   = UP
-	# 90 degrees  = RIGHT
-	# 180 degrees = DOWN
-	# -90 degrees = LEFT
-	var spike_facing_direction: Vector2 = Vector2.UP.rotated(global_rotation)
-
-	# How much of the player's velocity is
-	# travelling INTO the spike face.
-	#
-	# Example:
-	#
-	# UP spike:
-	# spike direction = (0, -1)
-	#
-	# player falling:
-	# player speed = (0, +100)
-	#
-	# dot = -100
-	# into speed = +100
-	var into_speed: float = -player_speed.dot(spike_facing_direction)
-
-	if print_debug:
-		print(
-			"SPIKE CHECK | FACING: ",
-			spike_facing_direction,
-			" | SPEED: ",
-			player_speed,
-			" | INTO: ",
-			into_speed
-		)
-
-	return into_speed > SPIKE_DIRECTION_EPSILON
+func _try_hit_player(player: PlayerRoot, _incoming_speed: Vector2 = Vector2.INF) -> void:
+	if player != null:
+		_hit_player(player)
 
 
 func _hit_player(player: PlayerRoot) -> void:

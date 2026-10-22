@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="19_2sauv"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="20_t3mvv"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vdxvv"]
 
 [node name="Level_9" type="Node2D" unique_id=314850296]
@@ -106,10 +108,9 @@ polygon = PackedVector2Array(-109, 11, -75, 11, -75, 20, -109, 20)
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=612779557]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("16_p5tpa")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="Sprite2D13" type="Sprite2D" parent="Spikes" unique_id=1731400838]
 position = Vector2(-116, 76)

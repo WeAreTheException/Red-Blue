@@ -42,9 +42,7 @@ func fresh() -> void:
 	await get_tree().physics_frame
 
 
-func spike(
-	rotation: float, directional: bool = false, color: int = ColorState.Affiliation.NEUTRAL
-) -> EnvironmentBody:
+func hostile_body(rotation: float, color: int = ColorState.Affiliation.NEUTRAL) -> EnvironmentBody:
 	var result := EnvironmentBody.new()
 	result.rotation = rotation
 	result.affiliation = color
@@ -52,11 +50,6 @@ func spike(
 	result.collision_mask = 0
 	result.hostile = true
 	result.print_debug = false
-	result.hazard_type = (
-		EnvironmentBody.HazardType.DIRECTIONAL_SPIKE
-		if directional
-		else EnvironmentBody.HazardType.ANY_TOUCH
-	)
 	var collider := CollisionPolygon2D.new()
 	collider.polygon = PackedVector2Array(
 		[Vector2(-40, 0), Vector2(40, 0), Vector2(40, 12), Vector2(-40, 12)]
@@ -77,7 +70,7 @@ func finish_death() -> void:
 
 func run() -> void:
 	await fresh()
-	spike(0)
+	hostile_body(0)
 	await get_tree().physics_frame
 	player.position = Vector2(0, -40)
 	for frame in range(60):
@@ -85,23 +78,10 @@ func run() -> void:
 		await get_tree().physics_frame
 		if deaths > 0:
 			break
-	check(deaths == 1, "falling onto solid spikes starts death")
+	check(deaths == 1, "falling onto solid hostile terrain starts death")
 	await finish_death()
-	for rotation in [0.0, PI * 0.5, PI, -PI * 0.5]:
-		await fresh()
-		var hazard := spike(rotation, true)
-		await get_tree().physics_frame
-		var facing := Vector2.UP.rotated(rotation)
-		player.position = facing * 24
-		player.movement.movement_state.Speed = -facing * 120
-		if absf(facing.x) > 0.5:
-			player.movement.player_collision.MoveHExact(roundi(-facing.x * 40))
-		else:
-			player.movement.player_collision.MoveVExact(roundi(-facing.y * 40))
-		check(deaths == 1, "directional solid spike kills incoming player " + str(rotation))
-		await finish_death()
 	await fresh()
-	var harmless := spike(0)
+	var harmless := hostile_body(0)
 	harmless.hostile = false
 	await get_tree().physics_frame
 	player.position = Vector2(0, -12)
@@ -109,23 +89,16 @@ func run() -> void:
 	player.movement.player_collision.MoveVExact(20)
 	check(deaths == 0, "non-hostile solid stays safe")
 	await fresh()
-	var inactive := spike(0)
+	var inactive := hostile_body(0)
 	await get_tree().physics_frame
 	inactive.deactivate()
 	await get_tree().physics_frame
 	player.position = Vector2(0, -12)
 	player.movement.movement_state.Speed.y = 120
 	player.movement.player_collision.MoveVExact(30)
-	check(deaths == 0, "inactive colored spike stays safe")
+	check(deaths == 0, "inactive colored hostile terrain stays safe")
 	await fresh()
-	spike(0, true)
-	await get_tree().physics_frame
-	player.position = Vector2(0, 35)
-	player.movement.movement_state.Speed.y = -120
-	player.movement.player_collision.MoveVExact(-40)
-	check(deaths == 0, "directional spike back face remains safe")
-	await fresh()
-	spike(0)
+	hostile_body(0)
 	await get_tree().physics_frame
 	var bridge := player.get_ejection_bridge()
 	ColorSystemRoot.instance.player_ejection_bridge = bridge
@@ -137,7 +110,7 @@ func run() -> void:
 	check(deaths == 0, "color-ejection grace still protects solid contact")
 	bridge._clear_ejection_hazard_protection()
 	await fresh()
-	spike(PI * 0.5)
+	hostile_body(PI * 0.5)
 	await get_tree().physics_frame
 	player.position = Vector2(30, 0)
 	player.movement.movement_state.StateMachineState = player.StDash
@@ -146,34 +119,26 @@ func run() -> void:
 	check(deaths == 1, "dash cannot corner-correct through a lethal solid")
 	await finish_death()
 	await fresh()
-	spike(-PI * 0.5, true)
-	await get_tree().physics_frame
-	player.position = Vector2(-24, 0)
-	player.movement.movement_state.Speed = Vector2.ZERO
-	player.movement.player_collision.carry_motion(Vector2(40, 0))
-	check(deaths == 1, "platform carry into spike kills even with zero self movement")
-	await finish_death()
-	await fresh()
 	var active_color := ColorSystemRoot.instance.color_state.current_color
-	var colored := spike(0, false, active_color)
+	var colored := hostile_body(0, active_color)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	check(colored.is_active, "matching-color spike is active")
 	player.position = Vector2(0, -12)
 	player.movement.movement_state.Speed.y = 120
 	player.movement.player_collision.MoveVExact(20)
-	check(deaths == 1, "active colored spike kills on solid contact")
+	check(deaths == 1, "active colored hostile terrain kills on solid contact")
 	await finish_death()
 	await fresh()
 	active_color = ColorSystemRoot.instance.color_state.current_color
-	colored = spike(0, false, 1 - active_color)
+	colored = hostile_body(0, 1 - active_color)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	check(not colored.is_active, "other-color spike is inactive")
 	player.position = Vector2(0, -12)
 	player.movement.movement_state.Speed.y = 120
 	player.movement.player_collision.MoveVExact(30)
-	check(deaths == 0, "inactive colored spike does not kill")
+	check(deaths == 0, "inactive colored hostile terrain does not kill")
 	fixture.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame

@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="24_y6v66"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="25_cowjx"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01xxr"]
 size = Vector2(556, 180)
 
@@ -148,10 +150,8 @@ polygon = PackedVector2Array(-32, -40, -24, -40, -24, -32, -8, -32, -8, -40, 0, 
 
 [node name="LeftSpike" type="StaticBody2D" parent="." unique_id=906320049]
 rotation = -1.5699655
-script = ExtResource("1_pnm65")
+script = ExtResource("CelesteSpike")
 hostile = true
-hazard_type = 1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="LeftSpike" unique_id=20886074]
 position = Vector2(7.9966736, -4.006645)
@@ -171,10 +171,8 @@ polygon = PackedVector2Array(-7.993347, 4.0132904, 0.0033187866, 4, 0.0066452026
 
 [node name="RightSpike" type="StaticBody2D" parent="." unique_id=1666620604]
 position = Vector2(24, -52)
-script = ExtResource("1_pnm65")
+script = ExtResource("CelesteSpike")
 hostile = true
-hazard_type = 1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RightSpike" unique_id=816819008]
 polygon = PackedVector2Array(-40, 60, -36, 60, -36, 68, -40, 68)
@@ -193,10 +191,8 @@ polygon = PackedVector2Array(-152, 20, -148, 20, -148, 44, -152, 44)
 
 [node name="BottomSpike" type="StaticBody2D" parent="." unique_id=482873452]
 position = Vector2(24, -52)
-script = ExtResource("1_pnm65")
+script = ExtResource("CelesteSpike")
 hostile = true
-hazard_type = 1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BottomSpike" unique_id=65170928]
 polygon = PackedVector2Array(-72, 56, -40, 56, -40, 60, -72, 60)
@@ -211,10 +207,8 @@ polygon = PackedVector2Array(-72, 56, -40, 56, -40, 60, -72, 60)
 
 [node name="BottomSpike2" type="StaticBody2D" parent="." unique_id=1099094700]
 position = Vector2(44, -88)
-script = ExtResource("1_pnm65")
+script = ExtResource("CelesteSpike")
 hostile = true
-hazard_type = 1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="BottomSpike2" unique_id=980990231]
 position = Vector2(88, -48)

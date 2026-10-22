@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="20_7pj4m"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="22_78nol"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_xpudw"]
 radius = 8.0
 
@@ -61,10 +63,9 @@ shape = SubResource("CircleShape2D_xpudw")
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=285932525]
 position = Vector2(-136, -12)
 collision_layer = 2
-script = ExtResource("20_7pj4m")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D22" type="CollisionPolygon2D" parent="Spikes" unique_id=2017439311]
 position = Vector2(235, -72)

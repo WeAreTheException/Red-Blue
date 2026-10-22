@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://cydq1qlqk1xus" path="res://Combat/Bullet/Bullet.tscn" id="17_4xqv6"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="23_mq52k"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wopf0"]
 size = Vector2(160, 8)
 
@@ -153,7 +155,7 @@ polygon = PackedVector2Array(-96, -8, -96, 8, -88, 8, -88, 24, -112, 24, -112, 1
 [node name="RedSpikes" type="StaticBody2D" parent="." unique_id=1436996455]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("11_7n86h")
+script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
 hostile_contact_margin = 0.1
@@ -241,7 +243,7 @@ scale = Vector2(0.089750074, -0.09270694)
 texture = ExtResource("15_fd2lm")
 
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=25170995]
-script = ExtResource("11_7n86h")
+script = ExtResource("CelesteSpike")
 hostile = true
 hostile_contact_margin = 0.1
 

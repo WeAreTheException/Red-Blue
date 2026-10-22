@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="19_utgr6"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="22_utgr6"]
 
+[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_s5hjp"]
 radius = 8.0
 
@@ -94,9 +96,8 @@ polygon = PackedVector2Array(144, 88, -144, 88, -144, 96, 144, 96)
 
 [node name="Spikes" type="StaticBody2D" parent="." unique_id=947232424]
 collision_layer = 2
-script = ExtResource("17_7fqjt")
+script = ExtResource("CelesteSpike")
 hostile = true
-metadata/_custom_type_script = "uid://d3u7t7gbv2n6e"
 
 [node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="Spikes" unique_id=1027570557]
 position = Vector2(132, -144)
