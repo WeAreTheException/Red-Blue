@@ -1,0 +1,51 @@
+[gd_scene format=4 uid="uid://dkcssmcjtara4"]
+
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="BlueSpikes"]
+[ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="Bounds"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="NormalSpikes"]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/SolidTerrain.tscn" id="SolidTerrain"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="YellowSpikes"]
+
+[sub_resource type="RectangleShape2D" id="View"]
+size = Vector2(320, 180)
+
+[node name="SpikeTilesTest" type="Node2D" unique_id=1007022785]
+
+[node name="SolidTerrain" parent="." unique_id=1535291320 instance=ExtResource("SolidTerrain")]
+tile_map_data = PackedByteArray("AADs/wkAAAAAAAAAAADt/wkAAAAAAAAAAADu/wkAAAAAAAAAAADv/wkAAAAAAAAAAADw/wkAAAAAAAAAAADx/wkAAAAAAAAAAADy/wkAAAAAAAAAAADz/wkAAAAAAAAAAAD0/wkAAAAAAAAAAAD1/wkAAAAAAAAAAAD2/wkAAAAAAAAAAAD3/wkAAAAAAAAAAAD4/wkAAAAAAAAAAAD5/wkAAAAAAAAAAAD6/wkAAAAAAAAAAAD7/wkAAAAAAAAAAAD8/wkAAAAAAAAAAAD9/wkAAAAAAAAAAAD+/wkAAAAAAAAAAAD//wkAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAA=")
+
+[node name="NormalSpikes" parent="." unique_id=1431914369 instance=ExtResource("NormalSpikes")]
+tile_map_data = PackedByteArray("AAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD0/wEAAAAAAAAAAAD1/wEAAQAAAAAAAAD2/wEAAgAAAAAAAAD3/wEAAwAAAAAAAAA=")
+
+[node name="YellowSpikes" parent="." unique_id=194883100 instance=ExtResource("YellowSpikes")]
+self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
+tile_map_data = PackedByteArray("AAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAwAAAAAAAAA=")
+
+[node name="BlueSpikes" parent="." unique_id=587328288 instance=ExtResource("BlueSpikes")]
+self_modulate = Color(0.44705883, 0.972549, 1, 1)
+tile_map_data = PackedByteArray("AAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAwAAAAAAAAA=")
+
+[node name="Spawn" type="Node2D" parent="." unique_id=1138483891]
+position = Vector2(-144, 72)
+
+[node name="Player" parent="." unique_id=1797912165 node_paths=PackedStringArray("respawn_point") instance=ExtResource("Player")]
+position = Vector2(-144, 72)
+respawn_point = NodePath("../Spawn")
+
+[node name="CameraBounds" type="Area2D" parent="." unique_id=90527366 node_paths=PackedStringArray("bounds_shape")]
+script = ExtResource("Bounds")
+bounds_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraBounds" unique_id=210029988]
+shape = SubResource("View")
+
+[node name="Instructions" type="CanvasLayer" parent="." unique_id=842488541]
+
+[node name="Label" type="Label" parent="Instructions" unique_id=681630930]
+offset_left = 28.0
+offset_top = 24.0
+theme_override_font_sizes/font_size = 24
+text = "SPIKE TILE TEST - normal / yellow / blue
+Move and swap colors. Bright spikes kill; dim spikes are inactive. 1: respawn.
+Each color also has an example of up / right / down / left brushes."

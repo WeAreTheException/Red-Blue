@@ -22,6 +22,7 @@ shader = ExtResource("DressShader")
 shader_parameter/dress_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1830821745 node_paths=PackedStringArray("player_visual")]
+z_index = 10
 collision_mask = 2
 script = ExtResource("1_l37n1")
 player_visual = NodePath("CharacterArt")

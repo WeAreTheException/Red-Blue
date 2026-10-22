@@ -61,5 +61,22 @@ func run() -> void:
 		ghost.material.get_shader_parameter("dress_color") == snapshot,
 		"changing dress leaves existing ghost intact"
 	)
+	var legacy := EnvironmentBody.new()
+	legacy.affiliation = ColorState.Affiliation.BLUE
+	legacy.position = Vector2(500, 500)
+	var polygon := Polygon2D.new()
+	polygon.polygon = PackedVector2Array([Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)])
+	legacy.add_child(polygon)
+	var collision := CollisionPolygon2D.new()
+	collision.polygon = polygon.polygon
+	legacy.add_child(collision)
+	room.add_child(legacy)
+	check(not legacy.fill_polygons.is_empty(), "legacy block creates its raised fill")
+	var controller := player.get_node("Color/PlayerColorController")
+	controller._on_ejection_debug_changed(true, &"UP", &"UP", 10, false)
+	check(art.visible and art.modulate.a > 0.0, "ejection keeps character visible")
+	for fill in legacy.fill_polygons:
+		check(player.z_index + art.z_index > legacy.z_index + fill.z_index, "player draws above legacy block fill during ejection")
+	controller._on_ejection_debug_changed(false, &"UP", &"UP", 0, false)
 	print("PLAYER ART COMPLETE checks=", checks, " failures=", failures)
 	get_tree().quit(1 if failures else 0)
