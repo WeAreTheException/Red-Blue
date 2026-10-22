@@ -18,14 +18,17 @@ tile_map_data = PackedByteArray("AADs/wkAAAAAAAAAAADt/wkAAAAAAAAAAADu/wkAAAAAAAA
 
 [node name="NormalSpikes" parent="." unique_id=1431914369 instance=ExtResource("NormalSpikes")]
 tile_map_data = PackedByteArray("AAD0/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD2/wgAAAAAAAAAAAD3/wgAAAAAAAAAAAD0/wEAAAAAAAAAAAD1/wEAAQAAAAAAAAD2/wEAAgAAAAAAAAD3/wEAAwAAAAAAAAA=")
+match_block_gradient = null
 
 [node name="YellowSpikes" parent="." unique_id=194883100 instance=ExtResource("YellowSpikes")]
 tile_map_data = PackedByteArray("AAD9/wgAAAAAAAAAAAD+/wgAAAAAAAAAAAD//wgAAAAAAAAAAAAAAAgAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAQAAAAAAAQD//wEAAgAAAAAAAQAAAAEAAwAAAAAAAQA=")
 tile_set = ExtResource("Spike2Brush")
+match_block_gradient = null
 
 [node name="BlueSpikes" parent="." unique_id=587328288 instance=ExtResource("BlueSpikes")]
 self_modulate = Color(0.44705883, 0.972549, 1, 1)
 tile_map_data = PackedByteArray("AAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAwAAAAAAAAA=")
+match_block_gradient = null
 
 [node name="Spawn" type="Node2D" parent="." unique_id=1138483891]
 position = Vector2(-144, 72)
