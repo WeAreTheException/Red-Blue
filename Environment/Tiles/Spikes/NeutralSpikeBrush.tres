@@ -1,55 +1,48 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://dn8ukj5fkauiv"]
 
-[ext_resource type="Texture2D" path="res://Shaders/Spike2Neutral-export.png" id="Spike"]
+[ext_resource type="Texture2D" uid="uid://db4hnw8ef8wbn" path="res://Shaders/Spike2Neutral.png" id="1_v4gf7"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas0"]
 resource_name = "Authored Neutral Up"
-texture = ExtResource("Spike")
-texture_region_size = Vector2i(7, 9)
+texture = ExtResource("1_v4gf7")
+texture_region_size = Vector2i(7, 8)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -1)
 0:0/0/z_index = 2
 
 [sub_resource type="TileSetAtlasSource" id="Atlas1"]
 resource_name = "Authored Neutral Right"
-texture = ExtResource("Spike")
-texture_region_size = Vector2i(7, 9)
+texture = ExtResource("1_v4gf7")
+texture_region_size = Vector2i(7, 8)
 0:0/next_alternative_id = 2
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -1)
 0:0/0/z_index = 2
 0:0/1 = 1
 0:0/1/flip_h = true
 0:0/1/transpose = true
-0:0/1/texture_origin = Vector2i(1, 0)
 0:0/1/z_index = 2
 
 [sub_resource type="TileSetAtlasSource" id="Atlas2"]
 resource_name = "Authored Neutral Down"
-texture = ExtResource("Spike")
-texture_region_size = Vector2i(7, 9)
+texture = ExtResource("1_v4gf7")
+texture_region_size = Vector2i(7, 8)
 0:0/next_alternative_id = 2
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -1)
 0:0/0/z_index = 2
 0:0/1 = 1
 0:0/1/flip_h = true
 0:0/1/flip_v = true
-0:0/1/texture_origin = Vector2i(0, 1)
 0:0/1/z_index = 2
 
 [sub_resource type="TileSetAtlasSource" id="Atlas3"]
 resource_name = "Authored Neutral Left"
-texture = ExtResource("Spike")
-texture_region_size = Vector2i(7, 9)
+texture = ExtResource("1_v4gf7")
+texture_region_size = Vector2i(7, 8)
 0:0/next_alternative_id = 2
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -1)
 0:0/0/z_index = 2
 0:0/1 = 1
 0:0/1/flip_v = true
 0:0/1/transpose = true
-0:0/1/texture_origin = Vector2i(-1, 0)
 0:0/1/z_index = 2
 
 [resource]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6c6pmnon0hdh"
-path="res://.godot/imported/Spike2Yellow-export.png-bebf08f0ca0ae1cd06d81556f9ebf1ca.ctex"
+uid="uid://db4hnw8ef8wbn"
+path="res://.godot/imported/Spike2Neutral.png-a91aebfb257f22e99a541cd68aa40f3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Shaders/Spike2Yellow-export.png"
-dest_files=["res://.godot/imported/Spike2Yellow-export.png-bebf08f0ca0ae1cd06d81556f9ebf1ca.ctex"]
+source_file="res://Shaders/Spike2Neutral.png"
+dest_files=["res://.godot/imported/Spike2Neutral.png-a91aebfb257f22e99a541cd68aa40f3a.ctex"]
 
 [params]
 

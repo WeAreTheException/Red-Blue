@@ -194,6 +194,10 @@ func _refresh_gradient_materials() -> void:
 				continue
 			var effect := ShaderMaterial.new()
 			effect.shader = BODY_GRADIENT
+			effect.set_shader_parameter(
+				"body_key",
+				tile_set.get_meta("body_key", Vector3(242.0 / 255.0, 171.0 / 255.0, 55.0 / 255.0))
+			)
 			effect.set_shader_parameter("top_color", gradient.top)
 			effect.set_shader_parameter("bottom_color", gradient.bottom)
 			effect.set_shader_parameter("attachment_gradient", gradient.amount)
