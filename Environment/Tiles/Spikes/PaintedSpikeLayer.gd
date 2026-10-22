@@ -12,14 +12,26 @@ class_name PaintedSpikeLayer
 		inactive_opacity = value
 		_refresh_tint()
 
+@export var match_block_gradient: bool = true:
+	set(value):
+		match_block_gradient = value
+		refresh_attached_colors()
+
+const BODY_GRADIENT: Shader = preload("res://Environment/Tiles/Spikes/SpikeBodyGradient.gdshader")
+var _gradient_materials: Dictionary = {}
+var _gradient_refresh_queued := false
+
 var bodies: Array[PaintedSpikeBody] = []
 var _rebuild_queued := false
+var _rotation_sync_queued := false
 var _active := true
 var _last_signature: Array = []
 # TileMap appearance changes can emit changed too; only authored changes rebuild bodies.
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		add_to_group("spike_gradient_layers")
 	collision_enabled = false
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	changed.connect(_queue_rebuild)
@@ -49,6 +61,14 @@ func set_spikes_active(active: bool) -> void:
 
 func _queue_rebuild() -> void:
 	_refresh_tint()
+	if (
+		tile_set != null
+		and bool(tile_set.get_meta("authored_rotations", false))
+		and is_inside_tree()
+		and not _rotation_sync_queued
+	):
+		_rotation_sync_queued = true
+		call_deferred("_sync_authored_rotations")
 	if Engine.is_editor_hint() or not is_inside_tree() or _rebuild_queued:
 		return
 	_rebuild_queued = true
@@ -76,6 +96,7 @@ func _rebuild_deferred() -> void:
 
 
 func rebuild() -> void:
+	refresh_attached_colors()
 	_rebuild_queued = false
 	if Engine.is_editor_hint():
 		return
@@ -129,3 +150,71 @@ func _cell_direction(cell: Vector2i) -> Vector2i:
 
 func _uses_authored_colors() -> bool:
 	return tile_set != null and bool(tile_set.get_meta("authored_colors", false))
+
+
+func _sync_authored_rotations() -> void:
+	_rotation_sync_queued = false
+	if tile_set == null or not bool(tile_set.get_meta("authored_rotations", false)):
+		return
+	for cell in get_used_cells():
+		var source := get_cell_source_id(cell)
+		var alternative := get_cell_alternative_tile(cell)
+		# Alternative 1 carries the brush's base orientation; high bits retain
+		# the painter's additional flip/transpose operations.
+		if source > 0 and source < 4 and (alternative & 4095) == 0:
+			set_cell(cell, source, get_cell_atlas_coords(cell), alternative | 1)
+
+
+func refresh_attached_colors() -> void:
+	if Engine.is_editor_hint() or not is_inside_tree() or _gradient_refresh_queued:
+		return
+	_gradient_refresh_queued = true
+	call_deferred("_refresh_gradient_materials")
+
+
+func _refresh_gradient_materials() -> void:
+	_gradient_refresh_queued = false
+	_gradient_materials.clear()
+	if tile_set == null or not _uses_authored_colors() or not match_block_gradient:
+		_notify_gradient_visuals()
+		return
+	var regions := get_tree().get_nodes_in_group("painted_color_regions")
+	for cell in get_used_cells():
+		var facing := Vector2(_cell_direction(cell))
+		var half := Vector2(tile_set.tile_size) * 0.5
+		var base := map_to_local(cell) - facing * half
+		var world_base := to_global(base)
+		var world_probe := to_global(base - facing * 0.5)
+		for region in regions:
+			if not region is PaintedColorRegion or region.affiliation != affiliation:
+				continue
+			var gradient: Dictionary = region.gradient_attachment(world_base, world_probe)
+			if gradient.is_empty():
+				continue
+			var effect := ShaderMaterial.new()
+			effect.shader = BODY_GRADIENT
+			effect.set_shader_parameter("top_color", gradient.top)
+			effect.set_shader_parameter("bottom_color", gradient.bottom)
+			effect.set_shader_parameter("attachment_gradient", gradient.amount)
+			_gradient_materials[cell] = effect
+			break
+	_notify_gradient_visuals()
+
+
+func _use_tile_data_runtime_update(coords: Vector2i) -> bool:
+	return (
+		not Engine.is_editor_hint()
+		and DisplayServer.get_name() != "headless"
+		and _gradient_materials.has(coords)
+	)
+
+
+func _tile_data_runtime_update(coords: Vector2i, tile_data: TileData) -> void:
+	if _gradient_materials.has(coords):
+		tile_data.material = _gradient_materials[coords]
+
+
+func _notify_gradient_visuals() -> void:
+	# Dedicated/headless runs have no tile renderer or material storage.
+	if DisplayServer.get_name() != "headless":
+		notify_runtime_tile_data_update()

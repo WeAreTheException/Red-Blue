@@ -21,3 +21,12 @@ Each painted orientation generates one CelesteSpike body containing a separate h
 The test room includes normal, yellow and blue floor strips, and all four orientations of each. Existing hand-built spike nodes now use the same CelesteSpike behavior; their artwork and placements remain unchanged.
 
 Art source supplied by the user: PC _ Computer - Celeste - Hazards - Spikes.png (Celeste standard/default spikes). 
+
+
+## Body color matching
+
+Keep the spike body a single flat #f2ab37 in Spike2Yellow.png. Keep the needle and outline their own distinct colors. No mask image is required: SpikeBodyGradient.gdshader changes only pixels matching the body's original yellow. The needle and outline retain their exact RGB values.
+
+On the YellowSpikes layer, Match Block Gradient is enabled by default. Paint spikes directly adjacent to matching painted color blocks; their mounting edge must touch the block's grid boundary. At runtime the layer finds the block at each spike base and copies that connected block's top/bottom colors and attachment height. Top spikes match the yellow top, bottom spikes match the orange bottom, and side spikes match their height. This also works when the spike and block layers have different positions, as long as their cells actually touch in world space. Changes to painted cells refresh the links. A spike without a matching block keeps its authored PNG colors. Turn Match Block Gradient off to restore authored colors for the whole layer.
+
+The editor still shows the authored PNG; run the scene to see automatic matching. Collision and Celeste spike rules are independent of these visual materials.

@@ -52,7 +52,7 @@ collision_enabled = false
 script = ExtResource("4_r0icx")
 
 [node name="YellowSpikes" parent="." unique_id=88630650 instance=ExtResource("6_3wpvx")]
-tile_map_data = PackedByteArray("AADz//3/AAAAAAAAAAD0//3/AAAAAAAAAAD1//3/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AADz//3/AAAAAAAAAAD0//3/AAAAAAAAAAD1//3/AAAAAAAAAAD2//7/AQAAAAAAAQD2////AQAAAAAAAQD2/wAAAQAAAAAAAQD2/wEAAQAAAAAAAQD2/wIAAQAAAAAAAQDz/wMAAgAAAAAAAQD0/wMAAgAAAAAAAQD1/wMAAgAAAAAAAQDy//7/AwAAAAAAAQDy////AwAAAAAAAQDy/wAAAwAAAAAAAQDy/wEAAwAAAAAAAQDy/wIAAwAAAAAAAQA=")
 tile_set = ExtResource("7_ku2s4")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=915032595]

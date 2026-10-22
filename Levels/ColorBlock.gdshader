@@ -662,6 +662,14 @@ vec2 distort_shape(vec2 centered_position) {
 	);
 
 
+    // Pin the complete rounded corner, not just the exact endpoint.
+    // Blend back to the authored distortion along the middle of each edge.
+    float corner_guard = corner_radius + outline_size + corner_pixel_size;
+    float corner_blend = max(4.0, corner_pixel_size * 2.0);
+    side_weight *= smoothstep(corner_guard, corner_guard + corner_blend,
+        content_half_size.y - abs(snapped_position.y));
+    vertical_weight *= smoothstep(corner_guard, corner_guard + corner_blend,
+        content_half_size.x - abs(snapped_position.x));
 	// ==================================================
 	// EDGE INSETS
 	// ==================================================

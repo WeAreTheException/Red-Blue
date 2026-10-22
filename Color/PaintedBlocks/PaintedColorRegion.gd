@@ -30,12 +30,15 @@ func configure(rects: Array[Rect2], color_id: int, opacity: float) -> void:
 
 
 func _ready() -> void:
+	add_to_group("painted_color_regions")
+	get_tree().call_group("spike_gradient_layers", "refresh_attached_colors")
 	color_system = ColorSystemRoot.instance
 	if color_system != null:
 		color_system.register_reactive(self)
 
 
 func _exit_tree() -> void:
+	get_tree().call_group("spike_gradient_layers", "refresh_attached_colors")
 	if is_instance_valid(color_system):
 		color_system.unregister_reactive(self)
 
@@ -163,3 +166,21 @@ func _make_distance_texture(bounds: Rect2) -> ImageTexture:
 		size.x, size.y, false, Image.FORMAT_RF, distance.to_byte_array()
 	)
 	return ImageTexture.create_from_image(image)
+
+
+func gradient_attachment(world_base: Vector2, world_probe: Vector2) -> Dictionary:
+	var probe := to_local(world_probe)
+	var contains := false
+	var bounds := rectangles[0]
+	for rectangle in rectangles:
+		bounds = bounds.merge(rectangle)
+		contains = contains or rectangle.has_point(probe)
+	if not contains:
+		return {}
+	var surface := get_child(get_child_count() - 1) as ColorRect
+	var effect := surface.material as ShaderMaterial
+	return {
+		"top": effect.get_shader_parameter("top_color"),
+		"bottom": effect.get_shader_parameter("bottom_color"),
+		"amount": clampf((to_local(world_base).y - bounds.position.y) / bounds.size.y, 0.0, 1.0)
+	}

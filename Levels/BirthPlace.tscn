@@ -228,7 +228,6 @@ shader_parameter/inner_border_corner_radius = 3.0
 
 [node name="Player3" parent="." unique_id=634768225 instance=ExtResource("PlayerScene")]
 top_level = true
-z_index = 10
 position = Vector2(8, 72)
 
 [node name="Environment" type="Node2D" parent="." unique_id=1526362816]
@@ -392,7 +391,7 @@ color = Color(0.8352941, 0.1254902, 0.1254902, 1)
 polygon = PackedVector2Array(-39.2, -44, -15.200001, -44, -15.200001, -12, -39.2, -12)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Red1" unique_id=1220288042]
-position = Vector2(23.2, 52)
+position = Vector2(47, 47)
 polygon = PackedVector2Array(-39.2, -12, -15.200001, -12, -15.200001, -44, -39.2, -44)
 
 [node name="RedBlock2" type="ColorRect" parent="." unique_id=1462661143]
