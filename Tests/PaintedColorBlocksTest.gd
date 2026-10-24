@@ -236,6 +236,9 @@ func material_checks() -> void:
 		)
 		for uniform in original.shader.get_shader_uniform_list():
 			var key: StringName = uniform.name
+			# Corner pins are per-island spike state, not a shared material/palette setting.
+			if key == &"pinned_corners":
+				continue
 			check(
 				original.get_shader_parameter(key) == preset.get_shader_parameter(key),
 				"BirthPlace material parameter preserved: " + key

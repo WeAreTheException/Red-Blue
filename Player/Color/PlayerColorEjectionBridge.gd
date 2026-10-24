@@ -4,6 +4,16 @@ class_name PlayerColorEjectionBridge
 const ACTION_LEFT: StringName = &"LEFT"
 const ACTION_RIGHT: StringName = &"RIGHT"
 const ACTION_JUMP: StringName = &"JUMP"
+const ACTION_DOWN: StringName = &"DOWN"
+
+enum EntryTier { NORMAL, FULL, FAST }
+enum ExitPhase { NONE, HOP, NO_HOP, NORMAL_JUMP, SUPER_JUMP, FAST_SUPER_JUMP }
+var entry_tier: EntryTier = EntryTier.NORMAL
+var exit_phase: ExitPhase = ExitPhase.NONE
+var _entry_velocity := Vector2.ZERO
+var _entry_up_speed := 0.0
+var _horizontal_speed := 0.0
+var _exit_window_left := 0.0
 
 signal ejection_debug_changed(
 	is_ejecting: bool,
@@ -20,9 +30,9 @@ signal ejection_debug_changed(
 
 @export_group("Up Ejection")
 
-@export var travel_acceleration: float = 4000.0
-@export var max_travel_speed: float = 300.0
-@export var exit_speed: float = 0.0
+@export var travel_acceleration: float = 750.0
+@export var max_travel_speed: float = 160.0
+@export var exit_speed: float = 70.0
 
 @export_range(0.0, 5.0, 0.01) var pre_ejection_pause_time: float = 0.5
 
@@ -30,9 +40,11 @@ signal ejection_debug_changed(
 
 @export var horizontal_travel_speed: float = 60.0
 
-@export_group("Ejection Jump Boost")
+@export_group("Exit Hop And Jump")
 
-@export var lift_boost_cap: float = 130.0
+@export var normal_jump_up_speed: float = 110.0
+@export var super_jump_up_speed: float = 160.0
+@export var super_jump_horizontal_speed: float = 260.0
 
 @export_range(0.0, 0.5, 0.01) var ejection_jump_window: float = 0.10
 
@@ -55,10 +67,6 @@ var _last_travel_speed: float = 0.0
 
 var _ejection_jump_buffer_timer: float = 0.0
 
-var _ejection_lift_active: bool = false
-var _ejection_lift_timer: float = 0.0
-var _ejection_lift_value: Vector2 = Vector2.ZERO
-
 var _ejection_hazard_protected: bool = false
 var _ejection_hazard_grace_timer: float = 0.0
 
@@ -74,11 +82,6 @@ func _ready() -> void:
 	if player == null:
 		push_error("PlayerColorEjectionBridge could not find PlayerRoot.")
 
-	var player_events := get_node_or_null("/root/PlayerEvents")
-
-	if player_events != null:
-		player_events.movement_state_changed.connect(_on_movement_state_changed)
-
 
 func _input(event: InputEvent) -> void:
 	if not is_color_transaction_active:
@@ -93,12 +96,6 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if _ejection_jump_buffer_timer > 0.0:
 		_ejection_jump_buffer_timer = maxf(0.0, _ejection_jump_buffer_timer - delta)
-
-	if _ejection_lift_active:
-		_ejection_lift_timer -= delta
-
-		if _ejection_lift_timer <= 0.0:
-			_clear_ejection_lift_boost()
 
 	if _ejection_hazard_grace_timer > 0.0:
 		_ejection_hazard_grace_timer -= delta
@@ -119,12 +116,25 @@ func begin_color_transaction() -> void:
 
 	_last_ejection_result.clear()
 	_last_travel_speed = 0.0
+	cancel_exit_window()
 
 	_ejection_jump_buffer_timer = 0.0
 
 	var state := player.movement.movement_state
 
 	_pre_speed = (state.Speed)
+	_entry_velocity = _velocity_after_dash(state)
+	_entry_up_speed = maxf(0.0, -_entry_velocity.y)
+	entry_tier = EntryTier.NORMAL
+	if _entry_up_speed > max_travel_speed + 0.001:
+		entry_tier = EntryTier.FAST
+	elif is_equal_approx(_entry_up_speed, max_travel_speed):
+		entry_tier = EntryTier.FULL
+	_horizontal_speed = _entry_velocity.x
+	if not is_zero_approx(_horizontal_speed):
+		_horizontal_speed = (
+			signf(_horizontal_speed) * maxf(absf(_horizontal_speed), horizontal_travel_speed)
+		)
 
 	_pre_state_machine_state = (state.StateMachineState)
 
@@ -223,7 +233,7 @@ func apply_position_correction(result: Dictionary) -> void:
 
 	var remaining := distance
 
-	var travel_speed := 0.0
+	var travel_speed := minf(_entry_up_speed, max_travel_speed)
 
 	var horizontal_min_x := float(result.get("horizontal_min_x", player.global_position.x))
 
@@ -243,9 +253,18 @@ func apply_position_correction(result: Dictionary) -> void:
 
 		var horizontal_input := Input.get_axis(ACTION_LEFT, ACTION_RIGHT)
 
-		var desired_x := (
-			player.global_position.x + (horizontal_input * horizontal_travel_speed * delta)
-		)
+		if not is_zero_approx(horizontal_input):
+			# Reversing gives up earned momentum; steering never creates extra speed.
+			if (
+				not is_zero_approx(_horizontal_speed)
+				and signf(horizontal_input) != signf(_horizontal_speed)
+			):
+				_horizontal_speed = horizontal_input * horizontal_travel_speed
+			else:
+				_horizontal_speed = (
+					signf(horizontal_input) * maxf(absf(_horizontal_speed), horizontal_travel_speed)
+				)
+		var desired_x := player.global_position.x + _horizontal_speed * delta
 
 		desired_x = clampf(desired_x, horizontal_min_x, horizontal_max_x)
 
@@ -315,31 +334,31 @@ func finish_color_transaction(had_overlap: bool) -> void:
 
 		state.Dashes = (player.MaxDashes)
 
-		state.Speed.x = 0.0
-
-		state.DashDir = (Vector2.ZERO)
-
+		state.Speed = Vector2(_horizontal_speed, 0.0)
+		state.DashDir = Vector2.ZERO
 		state.dashPending = false
+		state.dashTimer = 0.0
 		state.StartedDashing = false
+		state.dashAttackTimer = 0.0
+		state.ultraDashEligible = false
+		state.AutoJump = false
+		state.varJumpTimer = 0.0
 		state.Ducking = false
-
-		state.jumpGraceTimer = (player.JumpGraceTime)
-
-		_arm_ejection_lift_boost(_last_travel_speed)
-
-		var used_buffered_jump: bool = false
-
-		if _ejection_jump_buffer_timer > 0.0:
+		state.jumpGraceTimer = 0.0
+		_exit_window_left = ejection_jump_window
+		if Input.is_action_pressed(ACTION_DOWN):
+			exit_phase = ExitPhase.NO_HOP
+		else:
+			exit_phase = ExitPhase.HOP
+			state.Speed.y = -maxf(0.0, exit_speed)
+			state.onGround = false
+		var buffered_jump := _ejection_jump_buffer_timer > 0.0 or state.jump_buffer_timer > 0.0
+		_refresh_jump_input_memory()
+		if buffered_jump:
 			state.jump_pressed = true
-
-			state.jump_check = (Input.is_action_pressed(ACTION_JUMP))
-
-			used_buffered_jump = (player.movement.player_jump.update(0.0))
-
-			player.movement.player_input.consume_jump()
-
-		if not used_buffered_jump:
-			state.Speed.y = (-maxf(0.0, exit_speed))
+			state.jump_buffer_timer = _exit_window_left
+			try_exit_jump()
+		player.velocity = state.Speed
 
 		_start_ejection_hazard_grace()
 
@@ -352,7 +371,8 @@ func finish_color_transaction(had_overlap: bool) -> void:
 
 		_clear_ejection_hazard_protection()
 
-	_refresh_jump_input_memory()
+	if route != &"UP" and route != &"NUDGE_UP":
+		_refresh_jump_input_memory()
 
 	_ejection_jump_buffer_timer = 0.0
 
@@ -412,44 +432,6 @@ func _clear_ejection_hazard_protection() -> void:
 	_ejection_hazard_grace_timer = 0.0
 
 
-func _arm_ejection_lift_boost(travel_speed: float) -> void:
-	if player == null:
-		return
-
-	if _ejection_lift_active:
-		_clear_ejection_lift_boost()
-
-	var state := player.movement.movement_state
-
-	var upward_lift := -absf(travel_speed)
-
-	upward_lift = maxf(upward_lift, -lift_boost_cap)
-
-	_ejection_lift_value = Vector2(0.0, upward_lift)
-
-	state.LiftBoost = (_ejection_lift_value)
-
-	_ejection_lift_timer = (player.JumpGraceTime)
-
-	_ejection_lift_active = true
-
-
-func _clear_ejection_lift_boost() -> void:
-	if not _ejection_lift_active:
-		return
-
-	if player != null:
-		var state := player.movement.movement_state
-
-		if state.LiftBoost == _ejection_lift_value:
-			state.LiftBoost = (Vector2.ZERO)
-
-	_ejection_lift_active = false
-	_ejection_lift_timer = 0.0
-
-	_ejection_lift_value = (Vector2.ZERO)
-
-
 func _refresh_jump_input_memory() -> void:
 	if player == null:
 		return
@@ -461,25 +443,6 @@ func _refresh_jump_input_memory() -> void:
 	player.movement.player_input.consume_jump()
 	state.jump_check = jump_down
 	state._jump_was_down = jump_down
-
-
-func _on_movement_state_changed(event_player: PlayerRoot, state_name: StringName) -> void:
-	if event_player != player:
-		return
-
-	if not _ejection_lift_active:
-		return
-
-	if (
-		state_name == &"JUMP"
-		or state_name == &"SUPER JUMP"
-		or state_name == &"HYPER JUMP"
-		or state_name == &"WAVEDASH"
-		or state_name == &"WALL JUMP"
-		or state_name == &"SUPER WALL JUMP"
-		or state_name == &"HYPER WALL JUMP"
-	):
-		_clear_ejection_lift_boost()
 
 
 func _direction_name(direction: Vector2) -> StringName:
@@ -500,3 +463,80 @@ func _restore_player_physics() -> void:
 		return
 
 	player.set_physics_process(_player_physics_was_enabled)
+
+
+func _velocity_after_dash(state: PlayerMovementState) -> Vector2:
+	if state.StateMachineState != player.StDash:
+		return state.Speed
+	var direction := state.DashDir
+	var velocity := state.Speed
+	if state.dashPending:
+		direction = state.lastAim if state.lastAim != Vector2.ZERO else Vector2(state.Facing, 0)
+		velocity = direction * player.DashSpeed
+		if (
+			signf(state.beforeDashSpeed.x) == signf(velocity.x)
+			and absf(state.beforeDashSpeed.x) > absf(velocity.x)
+		):
+			velocity.x = state.beforeDashSpeed.x
+		if player.InWater:
+			velocity *= player.SwimDashSpeedMult
+	return player.movement.player_dash.end_velocity(velocity, direction)
+
+
+func advance_exit_window(delta: float) -> void:
+	if exit_phase == ExitPhase.NONE:
+		return
+	if player.movement.movement_state.StateMachineState != player.StNormal:
+		cancel_exit_window()
+		return
+	if exit_phase in [ExitPhase.HOP, ExitPhase.NO_HOP]:
+		_exit_window_left = maxf(0.0, _exit_window_left - delta)
+		if _exit_window_left <= 0.0:
+			cancel_exit_window()
+	elif player.movement.movement_state.onGround:
+		cancel_exit_window()
+
+
+func cancel_exit_window() -> void:
+	exit_phase = ExitPhase.NONE
+	_exit_window_left = 0.0
+
+
+func try_exit_jump() -> bool:
+	if _exit_window_left <= 0.0 or not exit_phase in [ExitPhase.HOP, ExitPhase.NO_HOP]:
+		return false
+	var state := player.movement.movement_state
+	if not state.jump_pressed or not player.movement.player_posture.set_ducking(false):
+		return false
+	player.movement.player_input.consume_jump()
+	player.movement.player_grab.cancel_hop()
+	state.jumpGraceTimer = 0.0
+	state.varJumpTimer = player.VarJumpTime
+	state.AutoJump = false
+	state.dashAttackTimer = 0.0
+	state.wallBoostTimer = 0.0
+	state.wallSlideTimer = player.WallSlideTime
+	var up_speed := normal_jump_up_speed
+	if entry_tier == EntryTier.NORMAL:
+		exit_phase = ExitPhase.NORMAL_JUMP
+		state.Speed.x += player.JumpHBoost * state.moveX
+	else:
+		exit_phase = (
+			ExitPhase.SUPER_JUMP if entry_tier == EntryTier.FULL else ExitPhase.FAST_SUPER_JUMP
+		)
+		up_speed = maxf(
+			super_jump_up_speed, _entry_up_speed if entry_tier == EntryTier.FAST else 0.0
+		)
+		var direction := (
+			signf(state.Speed.x) if not is_zero_approx(state.Speed.x) else float(state.Facing)
+		)
+		state.Speed.x = direction * maxf(absf(state.Speed.x), super_jump_horizontal_speed)
+	state.Speed.y = -maxf(0.0, up_speed)
+	state.onGround = false
+	state.varJumpSpeed = state.Speed.y
+	_exit_window_left = 0.0
+	player.velocity = state.Speed
+	player.movement.emit_movement_state(
+		[&"BLOCK JUMP", &"BLOCK SUPER JUMP", &"BLOCK FAST SUPER JUMP"][int(entry_tier)]
+	)
+	return true

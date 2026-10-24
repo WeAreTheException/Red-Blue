@@ -7,3 +7,7 @@ scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" parent="." index="3" unique_id=1814494775]
 position = Vector2(0, -6.2500005)
+
+[node name="PlayerColorEjectionBridge" parent="Color" parent_id_path=PackedInt32Array(1115754549) index="1" unique_id=1092228563]
+travel_acceleration = 400.0
+max_travel_speed = 160.0

@@ -37,6 +37,9 @@ func update(delta: float) -> void:
 		return
 
 	player_input.update(delta)
+	var exit_bridge := player.get_ejection_bridge()
+	if exit_bridge != null:
+		exit_bridge.advance_exit_window(delta)
 
 	player_platform.before_move(delta)
 	if not movement_enabled:
@@ -122,6 +125,9 @@ func update(delta: float) -> void:
 func _build_movement_runtime() -> void:
 	if player_posture != null:
 		player_posture.reset()
+	var exit_bridge := player.get_ejection_bridge()
+	if exit_bridge != null:
+		exit_bridge.cancel_exit_window()
 	movement_state = PlayerMovementState.new()
 
 	player_input = PlayerInput.new()
@@ -174,6 +180,9 @@ func _build_movement_runtime() -> void:
 
 
 func _normal_update(delta: float) -> void:
+	var exit_bridge := player.get_ejection_bridge()
+	if exit_bridge != null and exit_bridge.try_exit_jump():
+		return
 	if movement_state.onGround and player_dash.ApplyUltraLanding():
 		return
 	player_posture.update_normal()
@@ -308,6 +317,9 @@ func emit_movement_state(state_name: StringName) -> void:
 
 
 func disable_movement() -> void:
+	var exit_bridge := player.get_ejection_bridge()
+	if exit_bridge != null:
+		exit_bridge.cancel_exit_window()
 	movement_enabled = false
 
 	if movement_state != null:

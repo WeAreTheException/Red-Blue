@@ -85,6 +85,7 @@ text = "COLOR BLOCK TEST - yellow / blue paint layers
 Use your color-swap control. Bright blocks are solid; dim blocks are passable.  1: respawn"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1172508796]
+visible = false
 material = SubResource("ShaderMaterial_rv3dd")
 offset_left = -160.0
 offset_top = -94.0

@@ -97,5 +97,7 @@ shape = SubResource("Door")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1430674727]
 material = SubResource("ShaderMaterial_nhhs7")
-offset_right = 320.0
-offset_bottom = 180.0
+offset_left = 6.0
+offset_top = 191.0
+offset_right = 326.0
+offset_bottom = 371.0

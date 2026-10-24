@@ -39,6 +39,9 @@ func StartDash() -> int:
 
 
 func DashBegin() -> void:
+	var bridge := player.get_ejection_bridge()
+	if bridge != null:
+		bridge.cancel_exit_window()
 	state.ultraDashEligible = false
 	state.ultraGroundGraceTimer = 0.0
 	state.dashStartedOnGround = (state.onGround)
@@ -191,11 +194,15 @@ func DashEnd() -> void:
 	state.AutoJump = true
 	state.AutoJumpTimer = 0.0
 
-	if state.DashDir.y <= 0.0:
-		state.Speed = (state.DashDir * player.EndDashSpeed)
+	state.Speed = end_velocity(state.Speed, state.DashDir)
 
-	if state.Speed.y < 0.0:
-		state.Speed.y *= (player.EndDashUpMult)
+
+func end_velocity(velocity: Vector2, direction: Vector2) -> Vector2:
+	# Shared by normal dash completion and a color swap that finishes a dash early.
+	var result := direction * player.EndDashSpeed if direction.y <= 0.0 else velocity
+	if result.y < 0.0:
+		result.y *= player.EndDashUpMult
+	return result
 
 
 func RefillDash() -> bool:

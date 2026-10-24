@@ -20,6 +20,12 @@ size = Vector2(8, 11)
 [sub_resource type="ShaderMaterial" id="DressMaterial"]
 shader = ExtResource("DressShader")
 shader_parameter/dress_color = Color(0.9490196, 0.67058825, 0.21568628, 1)
+shader_parameter/crt_enabled = true
+shader_parameter/scanlines = 0.12
+shader_parameter/scanline_size = 8.0
+shader_parameter/mask_strength = 0.08
+shader_parameter/vignette = 0.0
+shader_parameter/brightness = 1.07
 
 [node name="Player" type="CharacterBody2D" unique_id=1830821745 node_paths=PackedStringArray("player_visual")]
 z_index = 10
@@ -86,10 +92,9 @@ inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
 script = ExtResource("10_erifg")
 player_collision_shape = NodePath("../../CollisionShape2D")
 travel_acceleration = 750.0
-max_travel_speed = 1000.0
-exit_speed = 150.0
+max_travel_speed = 160.0
+exit_speed = 70.0
 pre_ejection_pause_time = 0.05
-lift_boost_cap = 50.0
 ejection_hazard_grace_time = 0.1
 
 [node name="SFX" type="Node" parent="." unique_id=1936697543 node_paths=PackedStringArray("dash_sfx")]
