@@ -25,7 +25,16 @@ func update(delta: float) -> void:
 	if player.InSpace:
 		max_run *= player.SpacePhysicsMult
 
-	if state.Ducking and state.onGround:
+	var ultra_grace := (
+		player.UltraAssist
+		and state.onGround
+		and state.ultraGroundGraceTimer > 0.0
+		and state.moveX != 0
+		and signf(state.Speed.x) == state.moveX
+	)
+	if ultra_grace:
+		pass
+	elif state.Ducking and state.onGround:
 		state.Speed.x = move_toward(state.Speed.x, 0.0, player.DuckFriction * delta)
 	elif abs(state.Speed.x) > max_run and sign(state.Speed.x) == state.moveX:
 		state.Speed.x = move_toward(

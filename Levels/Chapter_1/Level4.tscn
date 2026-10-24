@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="1_0mr58"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="1_tfmp2"]
-[ext_resource type="PackedScene" uid="uid://cwfelfeptw3w8" path="res://Player.tscn" id="9_n7rko"]
+[ext_resource type="PackedScene" uid="uid://cp7h8mwtch3aa" path="res://Camera/Camera.tscn" id="11_lncm8"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="16_l2wyi"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="17_kr07x"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="18_q4w7k"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="19_sjuhf"]
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="22_lcssr"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="23_tfmp2"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hph6r"]
 radius = 8.0
@@ -30,6 +29,7 @@ size = Vector2(16, 40)
 metadata/_edit_lock_ = true
 
 [node name="Base" type="StaticBody2D" parent="Environment" unique_id=1169516523]
+position = Vector2(160, 96)
 collision_layer = 2
 collision_mask = 0
 
@@ -80,6 +80,7 @@ color = Color(0.0627451, 0.05882353, 0.10980392, 1)
 polygon = PackedVector2Array(120, -40, 120, -16, 128, -16, 128, 16, 144, 16, 144, 40, 136, 40, 136, 48, 104, 48, 104, 64, 32, 64, 32, 72, 80, 72, 80, 120, 256, 120, 256, 56, 264, 56, 264, 48, 296, 48, 296, 40, 304, 40, 304, 16, 280, 16, 280, 32, 232, 32, 232, 48, 184, 48, 184, 32, 200, 32, 200, 8, 208, 8, 208, -8, 216, -8, 216, -16, 200, -16, 200, -8, 184, -8, 184, -40)
 
 [node name="Blue" type="StaticBody2D" parent="Environment" unique_id=1301887052]
+position = Vector2(160, 96)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("16_l2wyi")
@@ -95,7 +96,7 @@ polygon = PackedVector2Array(40, 56, 96, 56, 96, 64, 40, 64)
 polygon = PackedVector2Array(-120, -24, -120, -32, -64, -32, -64, -24)
 
 [node name="Vanishin2" type="AnimatableBody2D" parent="Environment" unique_id=900849085 node_paths=PackedStringArray("visual", "trigger_area")]
-position = Vector2(64, 16)
+position = Vector2(224, 112)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("17_kr07x")
@@ -123,6 +124,7 @@ metadata/_edit_lock_ = true
 polygon = PackedVector2Array(-109, 11, -75, 11, -75, 20, -109, 20)
 
 [node name="Spikes" type="StaticBody2D" parent="Environment" unique_id=1098639977]
+position = Vector2(160, 96)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("CelesteSpike")
@@ -352,7 +354,7 @@ position = Vector2(-3.934025e-07, 9)
 polygon = PackedVector2Array(-56, 51.999996, -56, 35.999996, -40, 36, -40, 51.999996)
 
 [node name="Spikes2" type="StaticBody2D" parent="Environment" unique_id=1391309522]
-position = Vector2(177, -40)
+position = Vector2(337, 56)
 collision_layer = 2
 script = ExtResource("CelesteSpike")
 hostile = true
@@ -580,7 +582,7 @@ scale = Vector2(0.099999964, 0.099999994)
 texture = ExtResource("19_sjuhf")
 
 [node name="Base2" type="StaticBody2D" parent="Environment" unique_id=239828292]
-position = Vector2(312, -24)
+position = Vector2(472, 72)
 collision_layer = 2
 collision_mask = 0
 
@@ -600,7 +602,7 @@ color = Color(0.0627451, 0.05882353, 0.10980392, 1)
 polygon = PackedVector2Array(-80, 24, -64, 24, -64, 8, -32, 8, -32, -8, -16, -8, -16, -16, 88, -16, 88, 8, 64, 8, 64, 32, 80, 32, 80, 96, 104, 96, 104, 8, 104, -40, -80, -40)
 
 [node name="Turnip" type="Area2D" parent="Environment" unique_id=1563901126 node_paths=PackedStringArray("sprite")]
-position = Vector2(380, -56)
+position = Vector2(540, 40)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("22_lcssr")
@@ -618,6 +620,7 @@ shape = SubResource("CircleShape2D_hph6r")
 metadata/_edit_lock_ = true
 
 [node name="OneWayCollisionD" type="StaticBody2D" parent="Environment" unique_id=237672235]
+position = Vector2(160, 96)
 collision_layer = 2
 collision_mask = 0
 
@@ -626,6 +629,7 @@ polygon = PackedVector2Array(16, -80, 32, -80, 32, -88, 16, -88)
 one_way_collision = true
 
 [node name="Frame" type="Polygon2D" parent="." unique_id=250070519]
+position = Vector2(160, 96)
 polygon = PackedVector2Array(-152, 96, -160, 96, -160, -96, 400, -96, 400, 96, 176, 96, -152, 96, -152, 84, 392, 84, 392, -84, -152, -84)
 
 [node name="Line2D" type="Line2D" parent="Frame" unique_id=641411197]
@@ -636,6 +640,7 @@ default_color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=1951539281 node_paths=PackedStringArray("bounds_shape")]
+position = Vector2(160, 96)
 script = ExtResource("1_0mr58")
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_mode = 2
@@ -647,6 +652,7 @@ disabled = true
 metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="." unique_id=1450956964]
+position = Vector2(160, 96)
 
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1329023077]
 position = Vector2(-136, 64)
@@ -670,6 +676,7 @@ position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_lcssr")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1635907230]
+position = Vector2(160, 96)
 polygon = PackedVector2Array(16, -84, 16, -96, -160, -96, -160, 96, 400, 96, 400, -96, 32, -96, 32, -84, 392, -84, 392, 84, -152, 85, -152, -84)
 
 [node name="Line2D" type="Line2D" parent="Polygon2D" unique_id=2021581346]
@@ -678,5 +685,4 @@ points = PackedVector2Array(32, -96, 32, -84, 392, -84, 392, 84, -152, 85, -152,
 width = 1.0
 default_color = Color(0, 0, 0, 1)
 
-[node name="Player" parent="." unique_id=489423423 instance=ExtResource("9_n7rko")]
-position = Vector2(-136, 64)
+[node name="Camera" parent="." unique_id=752428712 instance=ExtResource("11_lncm8")]

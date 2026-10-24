@@ -17,6 +17,13 @@ enum VerticalMode { LOCKED, DEAD_ZONE, FOLLOW }
 
 @export var vertical_mode: VerticalMode = VerticalMode.DEAD_ZONE
 
+@export_group("Room Boundary")
+
+@export var kill_outside_room: bool = true
+
+# Optional world-space allowance beyond the authored playable rectangle.
+@export_range(0.0, 64.0, 1.0) var boundary_margin: float = 0.0
+
 @export_group("Horizontal Step")
 
 # How far the player can move from the current
@@ -36,25 +43,28 @@ enum VerticalMode { LOCKED, DEAD_ZONE, FOLLOW }
 #
 # In FOLLOW mode, it offsets the follow target
 # after the player leaves the follow dead zone.
-@export var horizontal_look_ahead_px: float = 24.0
+@export var horizontal_look_ahead_px: float = 8.0
 
 # Tiny horizontal velocities are ignored.
 @export var look_ahead_velocity_threshold: float = 15.0
 
 # How quickly look-ahead builds while moving.
-@export var look_ahead_response_speed: float = 70.0
+@export var look_ahead_response_speed: float = 24.0
 
 # How quickly look-ahead returns to zero
 # when horizontal movement stops.
-@export var look_ahead_release_speed: float = 45.0
+@export var look_ahead_release_speed: float = 16.0
 
 @export_group("Horizontal Follow")
 
 # How far the player can move left/right
 # before FOLLOW begins moving the camera.
-@export var horizontal_follow_dead_zone_px: float = 8.0
+@export var horizontal_follow_dead_zone_px: float = 12.0
 
-@export var horizontal_follow_speed: float = 8.0
+@export var horizontal_follow_speed: float = 4.60517
+
+# Keep fast traversal framed without making ordinary walking equally reactive.
+@export var fast_horizontal_follow_speed: float = 8.0
 
 @export_group("Catch Up")
 
@@ -137,3 +147,15 @@ func _find_bounds_shape() -> CollisionShape2D:
 			return child as CollisionShape2D
 
 	return null
+
+
+func should_kill_player(player: PlayerRoot) -> bool:
+	if not kill_outside_room or player == null:
+		return false
+	var collider := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if collider == null or not collider.shape is RectangleShape2D:
+		return false
+	var size := (collider.shape as RectangleShape2D).size
+	var body := collider.global_transform * Rect2(-size * 0.5, size)
+	# A head or foot crossing the edge is allowed; the body must fully leave.
+	return not get_global_rect().grow(boundary_margin).intersects(body, true)

@@ -4,7 +4,12 @@ class_name PlayerArt
 const DRESS_SHADER: Shader = preload("res://Shaders/PlayerDress.gdshader")
 const ART_TEXTURE: Texture2D = preload("res://Shaders/CharacterAttempt1-Finished.png")
 
-@export var art_scale: float = 0.25
+# Transform > Scale in the editor is the source of truth.
+var _standing_scale := Vector2(0.25, 0.25)
+var _standing_position := Vector2.ZERO
+var art_scale: float:
+	get:
+		return _standing_scale.x
 @export var color: Color = Color("f2ab37"):
 	set(value):
 		color = value
@@ -16,11 +21,13 @@ var _dress: ShaderMaterial
 
 func _ready() -> void:
 	player = get_parent() as PlayerRoot
-	texture = ART_TEXTURE
+	_standing_scale = scale
+	_standing_position = position
+	if texture == null:
+		texture = ART_TEXTURE
+		centered = false
+		offset = Vector2(-texture.get_width() * 0.5, -texture.get_height())
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	centered = false
-	# The source faces left, with its feet on the bottom edge.
-	offset = Vector2(-texture.get_width() * 0.5, -texture.get_height())
 	_dress = ShaderMaterial.new()
 	_dress.shader = DRESS_SHADER
 	material = _dress
@@ -41,7 +48,14 @@ func _update_dress() -> void:
 
 
 func set_ducked(duck: bool, height_ratio: float = 1.0) -> void:
-	scale = Vector2(art_scale, art_scale * height_ratio if duck else art_scale)
+	scale = Vector2(
+		_standing_scale.x, _standing_scale.y * height_ratio if duck else _standing_scale.y
+	)
+	# Crouch around the authored feet even when the sprite offset was edited.
+	position = (
+		_standing_position
+		+ Vector2(0, get_rect().end.y * (_standing_scale.y - scale.y)).rotated(rotation)
+	)
 
 
 func effect_origin() -> Vector2:

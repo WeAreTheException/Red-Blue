@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c87s2va3pu6fd"]
+
+[ext_resource type="PackedScene" uid="uid://cwfelfeptw3w8" path="res://Player.tscn" id="1_37sim"]
+[ext_resource type="PackedScene" uid="uid://bwtesybt2htgu" path="res://Levels/Chapter_1/Ch1_L2.tscn" id="3_7b1f4"]
+[ext_resource type="PackedScene" uid="uid://cikdsjqoi6inm" path="res://Levels/Chapter_1/Ch1_L1.tscn" id="5_1hxrq"]
+[ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_ghrd1"]
+[ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
+
+[node name="Chapter1" type="Node2D" unique_id=387140258]
+
+[node name="Player" parent="." unique_id=489423423 instance=ExtResource("1_37sim")]
+position = Vector2(10, 136)
+scale = Vector2(0.9, 0.9)
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1200011252 node_paths=PackedStringArray("player")]
+script = ExtResource("Manager")
+player = NodePath("../Player")
+starting_spawn_id = &"default"
+
+[node name="Ch1_L1" parent="Rooms" unique_id=812557695 instance=ExtResource("5_1hxrq")]
+
+[node name="ExitToL2" parent="Rooms/Ch1_L1" index="8" unique_id=1478180359 node_paths=PackedStringArray("destination_room_node")]
+destination_room_node = NodePath("../../Ch1_L2")
+
+[node name="Ch1_L2" parent="Rooms" unique_id=1251900099 instance=ExtResource("3_7b1f4")]
+position = Vector2(320, -88)
+
+[node name="ExitToL1" parent="Rooms/Ch1_L2" index="8" unique_id=955192748 node_paths=PackedStringArray("destination_room_node")]
+destination_room_node = NodePath("../../Ch1_L1")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
+stream = ExtResource("5_ghrd1")
+volume_db = -12.156
+autoplay = true
+
+[editable path="Rooms/Ch1_L1"]
+[editable path="Rooms/Ch1_L2"]

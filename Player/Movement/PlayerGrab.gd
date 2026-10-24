@@ -432,13 +432,10 @@ func _slip_check() -> bool:
 		return false
 	var collider := player.get_node("CollisionShape2D") as CollisionShape2D
 	var rectangle := collider.shape as RectangleShape2D
-	var top := collider.global_position.y - rectangle.size.y * 0.5
-	# Probe into the wall, beyond the physics recovery gap on either side.
-	var side := (
-		collider.global_position.x + rectangle.size.x * 0.5 + 1.0
-		if climb_dir > 0
-		else collider.global_position.x - rectangle.size.x * 0.5 - 1.0
-	)
+	var bounds := collider.global_transform * Rect2(-rectangle.size * 0.5, rectangle.size)
+	var top := bounds.position.y
+	# Probe the actual scaled collider edge, not the unscaled resource dimensions.
+	var side := bounds.end.x + 1.0 if climb_dir > 0 else bounds.position.x - 1.0
 	return (
 		not collision.solid_point(Vector2(side, top + 4.0))
 		and not collision.solid_point(Vector2(side, top))

@@ -1,6 +1,9 @@
 extends Node2D
 class_name RoomManager
 
+signal transition_started
+signal transition_finished
+
 const ROOM_MANAGER_GROUP: StringName = &"room_manager"
 const CAMERA_FOLLOW_GROUP: StringName = &"camera_follow"
 
@@ -18,7 +21,9 @@ enum TransitionVelocityMode { PRESERVE, CLEAR }
 
 @export var pre_transition_freeze_time: float = 0.04
 
-@export var post_transition_freeze_time: float = 0.10
+@export var post_transition_freeze_time: float = 0.02
+
+@export var pan_time: float = 0.45
 
 @export var velocity_mode: TransitionVelocityMode = TransitionVelocityMode.PRESERVE
 
@@ -29,38 +34,42 @@ enum TransitionVelocityMode { PRESERVE, CLEAR }
 var _transitioning: bool = false
 
 var _current_room: Node = null
+var _previous_pause := false
+var _transition_camera: CameraFollow
+var _camera_process_mode: int
+var _pan_from: Vector2
+var _pan_to: Vector2
+var _player_from: Vector2
+var _player_to: Vector2
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for room in get_children():
+		room.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_to_group(ROOM_MANAGER_GROUP)
 
-	if player == null:
-		player = PlayerLocator.get_player()
-
-	_place_player_at_start()
+	call_deferred("_place_player_at_start")
 
 
-func transition_to_room(room_scene: PackedScene, spawn_id: StringName) -> void:
-	if _transitioning:
-		return
-
+func transition_to_room(
+	room_scene: PackedScene, spawn_id: StringName, preserve_height: bool = false
+) -> void:
 	if room_scene == null:
 		push_error("RoomManager: Destination room missing.")
-
 		return
-
-	if player == null:
-		push_error("RoomManager: Player missing.")
-
-		return
-
-	var destination_room: Node = _find_loaded_room(room_scene)
-
-	if destination_room == null:
+	var room := _find_loaded_room(room_scene)
+	if room == null:
 		push_error("RoomManager: Loaded destination room not found: " + room_scene.resource_path)
-
 		return
+	transition_to_room_node(room, spawn_id, preserve_height)
 
+
+func transition_to_room_node(
+	destination_room: Node2D, spawn_id: StringName, preserve_height: bool = false
+) -> void:
+	if _transitioning or destination_room == null or player == null:
+		return
 	# Do not transition to the room that is
 	# already active.
 	if destination_room == _current_room:
@@ -93,62 +102,71 @@ func transition_to_room(room_scene: PackedScene, spawn_id: StringName) -> void:
 		return
 
 	_transitioning = true
-
-	var saved_velocity: Vector2 = player.movement.movement_state.Speed
-
-	player.set_physics_process(false)
-
+	var saved_velocity := player.movement.movement_state.Speed
+	_previous_pause = get_tree().paused
+	_transition_camera = camera_follow
+	_camera_process_mode = camera_follow.process_mode
+	camera_follow.process_mode = Node.PROCESS_MODE_ALWAYS
 	camera_follow.lock_for_room_transition()
-
-	if print_debug:
-		print("ROOM MANAGER -> PLAYER FROZEN")
-
+	_pan_from = camera_follow._follow_position
+	_player_from = player.global_position
+	_player_to = destination_spawn.global_position
+	if (
+		preserve_height
+		and destination_bounds.get_global_rect().has_point(Vector2(_player_to.x, _player_from.y))
+	):
+		_player_to.y = _player_from.y
+	# Frame the entry position, not the player's old position in the previous room.
+	player.global_position = _player_to
+	_pan_to = camera_follow._get_position_for_bounds(destination_bounds)
+	player.global_position = _player_from
+	get_tree().paused = true
+	transition_started.emit()
 	if pre_transition_freeze_time > 0.0:
-		await get_tree().create_timer(pre_transition_freeze_time).timeout
-
-	camera_follow.start_room_transition(destination_bounds)
-
-	if print_debug:
-		print("ROOM MANAGER -> CAMERA PAN START")
-
-	await camera_follow.room_transition_finished
-
-	# Destination is now the active room.
-	_current_room = (destination_room)
-
-	# Update respawn without moving the player.
-	player.respawn_point = (destination_spawn)
-
-	if print_debug:
-		print("ROOM MANAGER -> CURRENT ROOM: ", _current_room.name)
-
-		print("ROOM MANAGER -> RESPAWN UPDATED: ", spawn_id)
-
+		await get_tree().create_timer(pre_transition_freeze_time, true).timeout
+	var pan := create_tween()
+	pan.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	pan.tween_method(_pan_progress, 0.0, 1.0, maxf(pan_time, 0.001))
+	await pan.finished
+	_current_room = destination_room
+	player.global_position = _player_to
+	player.respawn_point = destination_spawn
+	camera_follow.current_bounds = destination_bounds
+	camera_follow._initialize_follow()
+	camera_follow._room_transition_locked = true
 	if post_transition_freeze_time > 0.0:
-		await get_tree().create_timer(post_transition_freeze_time).timeout
-
-	match velocity_mode:
-		TransitionVelocityMode.PRESERVE:
-			player.velocity = (saved_velocity)
-
-		TransitionVelocityMode.CLEAR:
-			player.velocity = (Vector2.ZERO)
-
+		await get_tree().create_timer(post_transition_freeze_time, true).timeout
+	player.velocity = (
+		saved_velocity if velocity_mode == TransitionVelocityMode.PRESERVE else Vector2.ZERO
+	)
 	player.movement.movement_state.Speed = player.velocity
-	player.set_physics_process(true)
-
+	player.movement.player_dash.RefillDash()
+	player.movement.movement_state.dashCooldownTimer = 0.0
+	player.movement.player_input.consume_jump()
+	player.movement.player_input.consume_dash()
+	camera_follow._room_transition_locked = false
+	camera_follow.process_mode = _camera_process_mode
+	get_tree().paused = _previous_pause
 	_transitioning = false
+	transition_finished.emit()
 
-	if print_debug:
-		print("ROOM MANAGER -> PLAYER UNFROZEN")
+
+func _pan_progress(amount: float) -> void:
+	var eased := amount * amount * (3.0 - 2.0 * amount)
+	player.global_position = _player_from.lerp(_player_to, eased)
+	_transition_camera._follow_position = _pan_from.lerp(_pan_to, eased)
+	_transition_camera._apply_camera_position()
+
+
+func _exit_tree() -> void:
+	if _transitioning and get_tree() != null:
+		get_tree().paused = _previous_pause
+		if is_instance_valid(_transition_camera):
+			_transition_camera.process_mode = _camera_process_mode
+			_transition_camera._room_transition_locked = false
 
 
 func _place_player_at_start() -> void:
-	if player == null:
-		push_error("RoomManager: Player missing.")
-
-		return
-
 	var current_room: Node = _get_starting_room()
 
 	if current_room == null:
@@ -163,11 +181,17 @@ func _place_player_at_start() -> void:
 
 		return
 
+	if not is_instance_valid(player):
+		player = spawn.ensure_player(get_parent())
+	if player == null:
+		return
+
 	_current_room = (current_room)
 
 	player.global_position = (spawn.global_position)
 
 	player.respawn_point = spawn
+	get_tree().call_group(CAMERA_FOLLOW_GROUP, "snap_to_player")
 
 	if print_debug:
 		print("ROOM MANAGER -> STARTING ROOM: ", _current_room.name)
@@ -184,12 +208,12 @@ func _get_starting_room() -> Node:
 	return null
 
 
-func _find_loaded_room(room_scene: PackedScene) -> Node:
+func _find_loaded_room(room_scene: PackedScene) -> Node2D:
 	var target_path: String = room_scene.resource_path
 
 	for child: Node in get_children():
 		if child.scene_file_path == target_path:
-			return child
+			return child as Node2D
 
 	return null
 
@@ -221,3 +245,9 @@ func _find_camera_bounds(node: Node) -> CameraBounds:
 			return found_bounds
 
 	return null
+
+
+func get_active_bounds() -> CameraBounds:
+	if not is_instance_valid(_current_room):
+		return null
+	return _find_camera_bounds(_current_room)

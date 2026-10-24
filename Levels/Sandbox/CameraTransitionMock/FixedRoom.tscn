@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bjukn0vyfuxfp"]
 
 [ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="1_esk63"]
+[ext_resource type="PackedScene" uid="uid://cwfelfeptw3w8" path="res://Player.tscn" id="4_viipx"]
 [ext_resource type="Script" uid="uid://k82x8yeua2nu" path="res://Levels/Sandbox/CameraTransitionMock/MockMotion.gd" id="Motion"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="Spawn"]
 
@@ -25,6 +26,7 @@ collision_mask = 0
 script = ExtResource("Spawn")
 
 [node name="MotionClock" type="Node2D" parent="." unique_id=1322297066]
+visible = false
 position = Vector2(160, 70)
 script = ExtResource("Motion")
 
@@ -43,3 +45,6 @@ text = "ROOM 1: FIXED CAMERA"
 points = PackedVector2Array(304, 125, 304, 151)
 width = 1.0
 default_color = Color(0.7, 0.7, 0.4, 0.65)
+
+[node name="Player" parent="." unique_id=489423423 instance=ExtResource("4_viipx")]
+position = Vector2(48, 152)

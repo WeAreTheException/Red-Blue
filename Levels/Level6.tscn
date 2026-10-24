@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="4_hwj8o"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="5_fvr84"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="6_vm5lh"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nw62s"]
 size = Vector2(16, 40)
@@ -209,7 +208,6 @@ collision_mask = 0
 script = ExtResource("CelesteSpike")
 affiliation = 0
 hostile = true
-hostile_contact_margin = 0.1
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunk2/RedSpikes" unique_id=724797350]
 position = Vector2(-176, -36)
@@ -324,7 +322,6 @@ position = Vector2(128, 56)
 position = Vector2(0, 4)
 script = ExtResource("CelesteSpike")
 hostile = true
-hostile_contact_margin = 0.1
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Chunk2/Spike" unique_id=1998802377]
 position = Vector2(-204, 28)

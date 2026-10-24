@@ -39,6 +39,8 @@ func StartDash() -> int:
 
 
 func DashBegin() -> void:
+	state.ultraDashEligible = false
+	state.ultraGroundGraceTimer = 0.0
 	state.dashStartedOnGround = (state.onGround)
 
 	state.dash_landed_from_air = false
@@ -109,6 +111,14 @@ func DashUpdate(delta: float) -> int:
 			state.Speed *= (player.SwimDashSpeedMult)
 
 		state.DashDir = dir
+		state.ultraDashEligible = (
+			player.UltraAssist
+			and not state.dashStartedOnGround
+			and dir.y > 0.0
+			and dir.x != 0.0
+			and absf(state.beforeDashSpeed.x) > player.DashSpeed
+			and signf(state.beforeDashSpeed.x) == signf(dir.x)
+		)
 
 		PlayerEvents.broadcast_dash_direction(player, dir)
 
@@ -148,6 +158,9 @@ func DashUpdate(delta: float) -> int:
 			return player.StNormal
 
 		return player.StDash
+
+	if state.onGround and ApplyUltraLanding():
+		return player.StNormal
 
 	# Normal jump press during the dash.
 	if super_jump.CanSuperJump():
@@ -220,3 +233,30 @@ func _run_dash_hitstop(duration: float) -> void:
 	await player.get_tree().create_timer(duration, true, false, true).timeout
 
 	Engine.time_scale = (previous_time_scale)
+
+
+func ApplyUltraLanding() -> bool:
+	if not player.UltraAssist or not state.ultraDashEligible:
+		return false
+	if state.DashDir.y <= 0.0 or state.DashDir.x == 0.0 or state.Speed.y <= 0.0:
+		return false
+	if absf(state.Speed.x) <= player.DashSpeed or signf(state.Speed.x) != signf(state.DashDir.x):
+		state.ultraDashEligible = false
+		return false
+	# Consume before doing anything else: collision and ground probes may both run.
+	state.ultraDashEligible = false
+	state.Speed.x *= player.DodgeSlideSpeedMult
+	state.Speed.y = 0.0
+	state.DashDir = Vector2(signf(state.DashDir.x), 0.0)
+	state.StateMachineState = player.StNormal
+	state.dashTimer = 0.0
+	state.dashPending = false
+	state.onGround = true
+	state.jumpGraceTimer = player.JumpGraceTime
+	state.ultraGroundGraceTimer = player.UltraGroundGrace
+	state.Ducking = true
+	# Process an already-buffered jump only after awarding the landing multiplier.
+	if state.jump_pressed:
+		movement.player_jump.Jump()
+	movement.emit_movement_state(&"ULTRA")
+	return true

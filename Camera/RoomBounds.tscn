@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Camera/CameraBounds.gd" id="Bounds"]
+
+[sub_resource type="RectangleShape2D" id="Room"]
+size = Vector2(320, 180)
+
+[node name="CameraBounds" type="Area2D" node_paths=PackedStringArray("bounds_shape")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("Bounds")
+bounds_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(160, 90)
+shape = SubResource("Room")
+disabled = true

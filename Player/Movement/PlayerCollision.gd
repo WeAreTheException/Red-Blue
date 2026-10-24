@@ -170,6 +170,9 @@ func OnCollideV(_collision: KinematicCollision2D = null) -> void:
 
 						return
 
+		if player.movement.player_dash.ApplyUltraLanding():
+			return
+
 		# Dash Slide
 		if state.DashDir.x != 0.0 and state.DashDir.y > 0.0 and state.Speed.y > 0.0:
 			# If this was an active dash that began
@@ -267,8 +270,8 @@ func solid_at(
 	query.transform = collider.global_transform
 	query.transform.origin += offset
 	if shape_position != Vector2.INF:
-		query.transform = player.global_transform
-		query.transform.origin += player.global_transform.basis_xform(shape_position) + offset
+		# Keep the collider's authored scale/rotation when checking the standing shape.
+		query.transform.origin = player.global_transform * shape_position + offset
 	query.collision_mask = player.collision_mask
 	query.exclude = [player.get_rid()]
 	for hit in player.get_world_2d().direct_space_state.intersect_shape(query, 64):

@@ -274,3 +274,8 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if movement.player_input != null and movement.movement_enabled:
 		movement.player_input.capture_event(event)
+
+
+@export_group("Ultra Assistance")
+@export var UltraAssist: bool = true
+@export_range(0.0, 0.2, 0.01) var UltraGroundGrace: float = 0.06

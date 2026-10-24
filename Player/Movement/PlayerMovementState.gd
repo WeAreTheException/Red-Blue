@@ -82,3 +82,7 @@ var movement_phase: StringName = &""
 
 var dash_landed_from_air: bool = false
 var dash_refilled_after_air_landing: bool = false
+
+# One eligibility token per airborne, high-speed down-diagonal dash.
+var ultraDashEligible: bool = false
+var ultraGroundGraceTimer: float = 0.0

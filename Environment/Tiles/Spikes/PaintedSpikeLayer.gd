@@ -174,6 +174,8 @@ func refresh_attached_colors() -> void:
 
 func _refresh_gradient_materials() -> void:
 	_gradient_refresh_queued = false
+	if not is_inside_tree():
+		return
 	get_tree().call_group("painted_color_regions", "refresh_spike_corners")
 	_gradient_materials.clear()
 	if tile_set == null or not _uses_authored_colors() or not match_block_gradient:

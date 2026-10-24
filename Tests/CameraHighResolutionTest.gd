@@ -91,6 +91,24 @@ func run() -> void:
 			if absf(step) > 0.001:
 				previous_step = step
 		check(reversals <= 1, "look-ahead release settles without oscillation " + str(direction))
+	# Equal framing error: walking eases gently, fast movement catches up sooner.
+	player.position.x = 80.0
+	follow._look_ahead_x = 0.0
+	follow._follow_position = Vector2.ZERO
+	player.velocity.x = 90.0
+	follow._update_horizontal_follow(1.0 / 60.0)
+	var walk_step := follow._follow_position.x
+	check(walk_step < 6.0, "walking eases into a large framing change")
+	follow._follow_position = Vector2.ZERO
+	player.velocity.x = 240.0
+	follow._update_horizontal_follow(1.0 / 60.0)
+	check(follow._follow_position.x > walk_step, "dash response stays faster than walking")
+	follow._follow_position = Vector2.ZERO
+	for frame in range(180):
+		player.position.x = (frame + 1) * 4.0
+		follow._update_look_ahead(1.0 / 60.0)
+		follow._update_horizontal_follow(1.0 / 60.0)
+	check(player.position.x - follow._follow_position.x < 60.0, "sustained fast traversal stays comfortably onscreen")
 	var shake := follow.camera as CameraShake
 	for zoom in [Vector2(6, 6), Vector2(3, 4), Vector2(4.8, 4.8), Vector2.ONE]:
 		follow.camera.zoom = zoom

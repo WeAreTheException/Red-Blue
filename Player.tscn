@@ -3,3 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="1"]
 
 [node name="Player" unique_id=489423423 instance=ExtResource("1")]
+scale = Vector2(1.2, 1.2)
+
+[node name="CollisionShape2D" parent="." index="3" unique_id=1814494775]
+position = Vector2(0, -6.2500005)

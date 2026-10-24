@@ -1,9 +1,10 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="Script" path="res://Environment/Tiles/Spikes/PaintedSpikeLayer.gd" id="Layer"]
-[ext_resource type="TileSet" path="res://Environment/Tiles/Spikes/NeutralSpikeBrush.tres" id="Tiles"]
-[node name="NormalSpikes" type="TileMapLayer"]
+[gd_scene format=3 uid="uid://bioi21x85htu3"]
+
+[ext_resource type="Script" uid="uid://b2y7cp2n3gnt4" path="res://Environment/Tiles/Spikes/PaintedSpikeLayer.gd" id="Layer"]
+[ext_resource type="TileSet" uid="uid://dn8ukj5fkauiv" path="res://Environment/Tiles/Spikes/NeutralSpikeBrush.tres" id="Tiles"]
+
+[node name="NormalSpikes" type="TileMapLayer" unique_id=287432869]
 texture_filter = 1
-collision_enabled = false
 tile_set = ExtResource("Tiles")
+collision_enabled = false
 script = ExtResource("Layer")
-affiliation = 2

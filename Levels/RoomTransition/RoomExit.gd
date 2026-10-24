@@ -9,6 +9,9 @@ enum ExitDirection { ANY, LEFT, RIGHT, UP, DOWN }
 
 @export var destination_room: PackedScene
 
+# Direct references avoid circular PackedScene dependencies for return doors.
+@export var destination_room_node: Node2D
+
 @export var destination_spawn_id: StringName = &"default"
 
 @export_group("Entry")
@@ -16,6 +19,9 @@ enum ExitDirection { ANY, LEFT, RIGHT, UP, DOWN }
 @export var required_direction: ExitDirection = ExitDirection.ANY
 
 @export var minimum_entry_speed: float = 1.0
+
+# Side doors keep the crossing height instead of pulling the player to spawn height.
+@export var preserve_crossing_height: bool = true
 
 @export_group("Debug")
 
@@ -25,6 +31,7 @@ var _triggered: bool = false
 
 
 func _ready() -> void:
+	process_physics_priority = 90
 	body_entered.connect(_on_body_entered)
 
 	body_exited.connect(_on_body_exited)
@@ -49,17 +56,38 @@ func _on_body_entered(body: Node2D) -> void:
 		get_tree().get_first_node_in_group(ROOM_MANAGER_GROUP) as RoomManager
 	)
 
-	if room_manager == null:
-		push_error("RoomExit: RoomManager not found.")
-
+	# Unconnected exits are inert when running a room by itself.
+	if room_manager == null or (destination_room_node == null and destination_room == null):
 		return
 
 	_triggered = true
 
 	if print_debug:
-		print("ROOM EXIT -> ", destination_room, " | SPAWN: ", destination_spawn_id)
+		print(
+			"ROOM EXIT -> ",
+			destination_room_node.name if destination_room_node != null else str(destination_room),
+			" | SPAWN: ",
+			destination_spawn_id
+		)
 
-	room_manager.transition_to_room(destination_room, destination_spawn_id)
+	if destination_room_node != null:
+		room_manager.transition_to_room_node(
+			destination_room_node,
+			destination_spawn_id,
+			(
+				preserve_crossing_height
+				and required_direction in [ExitDirection.LEFT, ExitDirection.RIGHT]
+			)
+		)
+	else:
+		room_manager.transition_to_room(
+			destination_room,
+			destination_spawn_id,
+			(
+				preserve_crossing_height
+				and required_direction in [ExitDirection.LEFT, ExitDirection.RIGHT]
+			)
+		)
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -87,3 +115,12 @@ func _is_correct_direction(player: PlayerRoot) -> bool:
 
 		_:
 			return true
+
+
+func _physics_process(_delta: float) -> void:
+	# Recheck players who entered slowly and then started moving through the door.
+	if _triggered:
+		return
+	for body in get_overlapping_bodies():
+		if body is PlayerRoot:
+			_on_body_entered(body)

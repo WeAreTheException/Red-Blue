@@ -5,6 +5,9 @@ class_name RespawnMarker
 
 @export var spawn_id: StringName = &"default"
 
+# Optional override; otherwise use the project's authored player scene.
+@export var player_scene: PackedScene
+
 @export_group("Debug")
 
 @export var print_debug: bool = false
@@ -12,6 +15,8 @@ class_name RespawnMarker
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	add_to_group("respawn_markers")
+	call_deferred("_spawn_if_missing")
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -24,3 +29,56 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if print_debug:
 		print("RESPAWN POINT SET -> ", name, " | ", global_position)
+
+
+func ensure_player(parent: Node = null) -> PlayerRoot:
+	var existing := PlayerLocator.get_player()
+	if existing != null:
+		return existing
+	if parent == null:
+		parent = _scene_root()
+	var scene := player_scene if player_scene != null else load("res://Player.tscn") as PackedScene
+	var spawned := scene.instantiate() as PlayerRoot
+	if spawned == null:
+		push_error("RespawnMarker: Player scene must have a PlayerRoot root.")
+		return null
+	spawned.name = "Player"
+	spawned.process_mode = Node.PROCESS_MODE_PAUSABLE
+	spawned.position = (
+		(parent as Node2D).to_local(global_position) if parent is Node2D else global_position
+	)
+	spawned.respawn_point = self
+	parent.add_child(spawned)
+	return spawned
+
+
+func _spawn_if_missing() -> void:
+	if PlayerLocator.get_player() != null:
+		return
+	# A chapter manager chooses its starting room and marker, independently of ready order.
+	if get_tree().get_first_node_in_group("room_manager") != null:
+		return
+	var scene := _scene_root()
+	var selected: RespawnMarker = null
+	for node in get_tree().get_nodes_in_group("respawn_markers"):
+		if not scene.is_ancestor_of(node):
+			continue
+		if selected == null:
+			selected = node as RespawnMarker
+		if node.spawn_id == &"default":
+			selected = node as RespawnMarker
+			break
+	if selected != self:
+		return
+	ensure_player(scene)
+	get_tree().call_group("camera_follow", "snap_to_player")
+
+
+func _scene_root() -> Node:
+	var scene := get_tree().current_scene
+	if scene != null and scene.is_ancestor_of(self):
+		return scene
+	var top: Node = self
+	while top.get_parent() != get_tree().root:
+		top = top.get_parent()
+	return top

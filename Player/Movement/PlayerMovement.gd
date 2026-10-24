@@ -174,6 +174,8 @@ func _build_movement_runtime() -> void:
 
 
 func _normal_update(delta: float) -> void:
+	if movement_state.onGround and player_dash.ApplyUltraLanding():
+		return
 	player_posture.update_normal()
 	if movement_state.wasOnGround and not movement_state.onGround and movement_state.Speed.y >= 0.0:
 		movement_state.Speed.y = minf(movement_state.Speed.y, player_platform.lift_boost.y)
@@ -198,6 +200,7 @@ func _normal_update(delta: float) -> void:
 
 
 func _update_timers(delta: float) -> void:
+	movement_state.ultraGroundGraceTimer = maxf(0.0, movement_state.ultraGroundGraceTimer - delta)
 	if movement_state.dashCooldownTimer > 0.0:
 		movement_state.dashCooldownTimer -= (delta)
 

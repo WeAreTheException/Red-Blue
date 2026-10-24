@@ -23,7 +23,12 @@ func setup(
 	normal_position = collider.position
 	duck_shape = normal_shape.duplicate() as RectangleShape2D
 	duck_shape.size.y = minf(player.DuckHeight, normal_shape.size.y)
-	duck_position = normal_position + Vector2(0, (normal_shape.size.y - duck_shape.size.y) * 0.5)
+	duck_position = (
+		normal_position
+		+ collider.transform.basis_xform(
+			Vector2(0, (normal_shape.size.y - duck_shape.size.y) * 0.5)
+		)
+	)
 	sync()
 
 
