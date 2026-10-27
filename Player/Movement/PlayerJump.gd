@@ -37,6 +37,7 @@ func update(_delta: float) -> bool:
 func Jump() -> void:
 	if not movement.player_posture.set_ducking(false):
 		return
+	state.wavedashJumpTimer = 0.0
 	movement.player_input.consume_jump()
 	movement.player_grab.cancel_hop()
 	state.jumpGraceTimer = 0.0

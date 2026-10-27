@@ -46,6 +46,7 @@ func DashBegin() -> void:
 	state.ultraGroundGraceTimer = 0.0
 	state.dashStartedOnGround = (state.onGround)
 
+	state.wavedashJumpTimer = 0.0
 	state.dash_landed_from_air = false
 	state.dash_refilled_after_air_landing = false
 
@@ -165,6 +166,9 @@ func DashUpdate(delta: float) -> int:
 	if state.onGround and ApplyUltraLanding():
 		return player.StNormal
 
+	if state.onGround:
+		ApplyWavedashLanding()
+
 	# Normal jump press during the dash.
 	if super_jump.CanSuperJump():
 		super_jump.SuperJump()
@@ -240,6 +244,34 @@ func _run_dash_hitstop(duration: float) -> void:
 	await player.get_tree().create_timer(duration, true, false, true).timeout
 
 	Engine.time_scale = (previous_time_scale)
+
+
+func ApplyWavedashLanding() -> bool:
+	# The dash may have ended one frame before the floor probe/collision lands.
+	# Use the remaining dash attack window to recognize that same landing.
+	if (
+		state.dashStartedOnGround
+		or state.dashAttackTimer <= 0.0
+		or state.DashDir.x == 0.0
+		or state.DashDir.y <= 0.0
+		or state.Speed.y <= 0.0
+	):
+		return false
+	state.dash_landed_from_air = true
+	# Ground probes can refill the dash earlier in this same tick.
+	state.dash_refilled_after_air_landing = (
+		state.Dashes > 0 and state.dashRefillCooldownTimer <= 0.0
+	)
+	# Keep the existing active-dash jump window, then grant the short grace.
+	var remaining_dash := state.dashTimer if state.StateMachineState == player.StDash else 0.0
+	state.wavedashJumpTimer = maxf(0.0, remaining_dash) + player.WavedashJumpGrace
+	state.DashDir = Vector2(signf(state.DashDir.x), 0.0)
+	state.Speed.x *= player.DodgeSlideSpeedMult
+	state.Speed.y = 0.0
+	state.Ducking = true
+	state.onGround = true
+	state.jumpGraceTimer = player.JumpGraceTime
+	return true
 
 
 func ApplyUltraLanding() -> bool:

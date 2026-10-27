@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="BlueSpikes"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="Bounds"]
-[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="NormalSpikes"]
+[ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="NormalSpikes"]
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="Player"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/SolidTerrain.tscn" id="SolidTerrain"]
 [ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="Spike2Brush"]

@@ -94,7 +94,7 @@ player_collision_shape = NodePath("../../CollisionShape2D")
 travel_acceleration = 750.0
 max_travel_speed = 160.0
 exit_speed = 70.0
-pre_ejection_pause_time = 0.05
+ejection_hitstop_time = 0.04
 ejection_hazard_grace_time = 0.1
 
 [node name="SFX" type="Node" parent="." unique_id=1936697543 node_paths=PackedStringArray("dash_sfx")]

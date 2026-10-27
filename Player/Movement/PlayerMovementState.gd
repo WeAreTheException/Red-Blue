@@ -80,6 +80,7 @@ var movement_phase: StringName = &""
 # These do NOT create a new movement state.
 # They only remember how the current SuperJump was reached.
 
+var wavedashJumpTimer: float = 0.0
 var dash_landed_from_air: bool = false
 var dash_refilled_after_air_landing: bool = false
 

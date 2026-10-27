@@ -15,16 +15,6 @@ func setup(
 
 
 func update(delta: float) -> void:
-	var mult: float = 1.0 if state.onGround else player.AirMult
-
-	if state.onGround and player.InCold:
-		mult *= 0.3
-
-	var max_run: float = player.MaxRun
-
-	if player.InSpace:
-		max_run *= player.SpacePhysicsMult
-
 	var ultra_grace := (
 		player.UltraAssist
 		and state.onGround
@@ -32,18 +22,9 @@ func update(delta: float) -> void:
 		and state.moveX != 0
 		and signf(state.Speed.x) == state.moveX
 	)
-	if ultra_grace:
-		pass
-	elif state.Ducking and state.onGround:
-		state.Speed.x = move_toward(state.Speed.x, 0.0, player.DuckFriction * delta)
-	elif abs(state.Speed.x) > max_run and sign(state.Speed.x) == state.moveX:
-		state.Speed.x = move_toward(
-			state.Speed.x, max_run * state.moveX, player.RunReduce * mult * delta
-		)
-
-	else:
-		state.Speed.x = move_toward(
-			state.Speed.x, max_run * state.moveX, player.RunAccel * mult * delta
+	if not ultra_grace:
+		state.Speed.x = horizontal_velocity(
+			state.Speed.x, state.moveX, delta, state.onGround, state.Ducking
 		)
 
 	var mf: float = player.MaxFall
@@ -94,3 +75,25 @@ func update(delta: float) -> void:
 		state.Speed.y = move_toward(
 			state.Speed.y, current_max, player.Gravity * gravity_mult * delta
 		)
+
+
+func horizontal_velocity(
+	speed: float,
+	direction: int,
+	delta: float,
+	grounded: bool,
+	ducking: bool,
+	target_speed: float = -1.0
+) -> float:
+	# Shared steering/braking for normal movement and color-block travel.
+	var mult := 1.0 if grounded else player.AirMult
+	if grounded and player.InCold:
+		mult *= 0.3
+	var max_run := player.MaxRun if target_speed < 0.0 else target_speed
+	if player.InSpace:
+		max_run *= player.SpacePhysicsMult
+	if ducking and grounded:
+		return move_toward(speed, 0.0, player.DuckFriction * delta)
+	if absf(speed) > max_run and signf(speed) == direction:
+		return move_toward(speed, max_run * direction, player.RunReduce * mult * delta)
+	return move_toward(speed, max_run * direction, player.RunAccel * mult * delta)

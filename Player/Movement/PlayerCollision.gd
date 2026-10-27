@@ -173,6 +173,8 @@ func OnCollideV(_collision: KinematicCollision2D = null) -> void:
 		if player.movement.player_dash.ApplyUltraLanding():
 			return
 
+		player.movement.player_dash.ApplyWavedashLanding()
+
 		# Dash Slide
 		if state.DashDir.x != 0.0 and state.DashDir.y > 0.0 and state.Speed.y > 0.0:
 			# If this was an active dash that began

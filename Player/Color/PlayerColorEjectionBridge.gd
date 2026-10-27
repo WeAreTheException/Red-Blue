@@ -6,9 +6,7 @@ const ACTION_RIGHT: StringName = &"RIGHT"
 const ACTION_JUMP: StringName = &"JUMP"
 const ACTION_DOWN: StringName = &"DOWN"
 
-enum EntryTier { NORMAL, FULL, FAST }
-enum ExitPhase { NONE, HOP, NO_HOP, NORMAL_JUMP, SUPER_JUMP, FAST_SUPER_JUMP }
-var entry_tier: EntryTier = EntryTier.NORMAL
+enum ExitPhase { NONE, HOP, NO_HOP, BLOCK_JUMP }
 var exit_phase: ExitPhase = ExitPhase.NONE
 var _entry_velocity := Vector2.ZERO
 var _entry_up_speed := 0.0
@@ -34,17 +32,14 @@ signal ejection_debug_changed(
 @export var max_travel_speed: float = 160.0
 @export var exit_speed: float = 70.0
 
-@export_range(0.0, 5.0, 0.01) var pre_ejection_pause_time: float = 0.5
+@export_range(0.0, 0.15, 0.005) var ejection_hitstop_time: float = 0.04
+@export_range(0.0, 0.15, 0.005) var ejection_exit_hitstop_time: float = 0.03
 
 @export_group("Inside Block Control")
 
 @export var horizontal_travel_speed: float = 60.0
 
 @export_group("Exit Hop And Jump")
-
-@export var normal_jump_up_speed: float = 110.0
-@export var super_jump_up_speed: float = 160.0
-@export var super_jump_horizontal_speed: float = 260.0
 
 @export_range(0.0, 0.5, 0.01) var ejection_jump_window: float = 0.10
 
@@ -118,23 +113,15 @@ func begin_color_transaction() -> void:
 	_last_travel_speed = 0.0
 	cancel_exit_window()
 
-	_ejection_jump_buffer_timer = 0.0
-
 	var state := player.movement.movement_state
+	# Capture a jump just before the swap too. The ordinary input helper is
+	# suspended during travel, so this bridge owns the timed exit buffer.
+	_ejection_jump_buffer_timer = minf(state.jump_buffer_timer, ejection_jump_window)
 
 	_pre_speed = (state.Speed)
 	_entry_velocity = _velocity_after_dash(state)
 	_entry_up_speed = maxf(0.0, -_entry_velocity.y)
-	entry_tier = EntryTier.NORMAL
-	if _entry_up_speed > max_travel_speed + 0.001:
-		entry_tier = EntryTier.FAST
-	elif is_equal_approx(_entry_up_speed, max_travel_speed):
-		entry_tier = EntryTier.FULL
-	_horizontal_speed = _entry_velocity.x
-	if not is_zero_approx(_horizontal_speed):
-		_horizontal_speed = (
-			signf(_horizontal_speed) * maxf(absf(_horizontal_speed), horizontal_travel_speed)
-		)
+	_horizontal_speed = _controlled_horizontal_speed(_entry_velocity.x)
 
 	_pre_state_machine_state = (state.StateMachineState)
 
@@ -204,30 +191,24 @@ func apply_position_correction(result: Dictionary) -> void:
 
 		return
 
-	# Fit fully inside before travelling upward.
-	if route == &"NUDGE_UP":
-		var nudge_offset: Vector2 = result.get("nudge_offset", Vector2.ZERO)
-
-		player.global_position += (nudge_offset)
-
 	if route != &"UP" and route != &"NUDGE_UP":
 		return
 
 	var distance := float(result.get("distance", 0))
-
 	if distance <= 0.0:
 		await get_tree().process_frame
 		return
 
-	# Anticipation pause.
-	if pre_ejection_pause_time > 0.0:
-		await get_tree().create_timer(pre_ejection_pause_time).timeout
-
-		if player == null:
-			return
-
+	# Freeze at the trigger, before even the initial fit correction moves us.
 	_ejection_hazard_protected = true
 	_ejection_hazard_grace_timer = 0.0
+	await _play_ejection_hitstop(ejection_hitstop_time)
+	if not is_instance_valid(player) or not is_color_transaction_active:
+		return
+	if player.get_death().is_dead:
+		return
+	if route == &"NUDGE_UP":
+		player.global_position += Vector2(result.get("nudge_offset", Vector2.ZERO))
 
 	ejection_debug_changed.emit(true, &"UP", route, int(distance), false)
 
@@ -251,22 +232,12 @@ func apply_position_correction(result: Dictionary) -> void:
 
 		var movement_amount := minf(travel_speed * delta, remaining)
 
-		var horizontal_input := Input.get_axis(ACTION_LEFT, ACTION_RIGHT)
+		_horizontal_speed = _controlled_horizontal_speed(_horizontal_speed, delta)
 
-		if not is_zero_approx(horizontal_input):
-			# Reversing gives up earned momentum; steering never creates extra speed.
-			if (
-				not is_zero_approx(_horizontal_speed)
-				and signf(horizontal_input) != signf(_horizontal_speed)
-			):
-				_horizontal_speed = horizontal_input * horizontal_travel_speed
-			else:
-				_horizontal_speed = (
-					signf(horizontal_input) * maxf(absf(_horizontal_speed), horizontal_travel_speed)
-				)
-		var desired_x := player.global_position.x + _horizontal_speed * delta
-
-		desired_x = clampf(desired_x, horizontal_min_x, horizontal_max_x)
+		var requested_x := player.global_position.x + _horizontal_speed * delta
+		var desired_x := clampf(requested_x, horizontal_min_x, horizontal_max_x)
+		if not is_equal_approx(desired_x, requested_x):
+			_horizontal_speed = 0.0
 
 		var horizontal_delta := desired_x - player.global_position.x
 
@@ -276,12 +247,49 @@ func apply_position_correction(result: Dictionary) -> void:
 
 			if bridge_horizontal_move_blocked(horizontal_offset, remaining):
 				desired_x = (player.global_position.x)
+				_horizontal_speed = 0.0
 
 		player.global_position = Vector2(desired_x, player.global_position.y - movement_amount)
 
 		remaining -= (movement_amount)
 
 	_last_travel_speed = (travel_speed)
+	# The jump opportunity is armed by finish_color_transaction only after
+	# this exit freeze finishes, so its full window remains available.
+	await _play_ejection_hitstop(ejection_exit_hitstop_time)
+
+
+func _play_ejection_hitstop(duration: float) -> void:
+	if duration <= 0.0:
+		return
+	var system := ColorSystemRoot.instance
+	if system == null:
+		return
+	var controller := system.get_node_or_null("HitstopController") as HitstopController
+	if controller == null:
+		return
+	# Dash/vine hitstop currently owns its own time-scale restore. Let it
+	# finish first so overlapping effects cannot leave the world frozen.
+	while not controller.is_hitstop_active and is_zero_approx(Engine.time_scale):
+		await get_tree().process_frame
+		if not is_color_transaction_active:
+			return
+	await controller.play_hitstop(duration)
+
+
+func _controlled_horizontal_speed(speed: float, delta: float = 0.0) -> float:
+	var direction := int(signf(Input.get_axis(ACTION_LEFT, ACTION_RIGHT)))
+	if direction == 0:
+		return 0.0
+	var grounded := player.movement.player_collision.OnGround()
+	return player.movement.player_move.horizontal_velocity(
+		speed,
+		direction,
+		delta,
+		grounded,
+		grounded and Input.is_action_pressed(ACTION_DOWN),
+		horizontal_travel_speed
+	)
 
 
 func bridge_horizontal_move_blocked(
@@ -334,7 +342,9 @@ func finish_color_transaction(had_overlap: bool) -> void:
 
 		state.Dashes = (player.MaxDashes)
 
+		_horizontal_speed = _controlled_horizontal_speed(_horizontal_speed)
 		state.Speed = Vector2(_horizontal_speed, 0.0)
+		state.wavedashJumpTimer = 0.0
 		state.DashDir = Vector2.ZERO
 		state.dashPending = false
 		state.dashTimer = 0.0
@@ -352,7 +362,7 @@ func finish_color_transaction(had_overlap: bool) -> void:
 			exit_phase = ExitPhase.HOP
 			state.Speed.y = -maxf(0.0, exit_speed)
 			state.onGround = false
-		var buffered_jump := _ejection_jump_buffer_timer > 0.0 or state.jump_buffer_timer > 0.0
+		var buffered_jump := _ejection_jump_buffer_timer > 0.0
 		_refresh_jump_input_memory()
 		if buffered_jump:
 			state.jump_pressed = true
@@ -489,6 +499,10 @@ func advance_exit_window(delta: float) -> void:
 	if player.movement.movement_state.StateMachineState != player.StNormal:
 		cancel_exit_window()
 		return
+	if is_zero_approx(Input.get_axis(ACTION_LEFT, ACTION_RIGHT)):
+		player.movement.movement_state.Speed.x = 0.0
+		player.velocity.x = 0.0
+		_horizontal_speed = 0.0
 	if exit_phase in [ExitPhase.HOP, ExitPhase.NO_HOP]:
 		_exit_window_left = maxf(0.0, _exit_window_left - delta)
 		if _exit_window_left <= 0.0:
@@ -508,35 +522,12 @@ func try_exit_jump() -> bool:
 	var state := player.movement.movement_state
 	if not state.jump_pressed or not player.movement.player_posture.set_ducking(false):
 		return false
-	player.movement.player_input.consume_jump()
-	player.movement.player_grab.cancel_hop()
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = player.VarJumpTime
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallBoostTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	var up_speed := normal_jump_up_speed
-	if entry_tier == EntryTier.NORMAL:
-		exit_phase = ExitPhase.NORMAL_JUMP
-		state.Speed.x += player.JumpHBoost * state.moveX
-	else:
-		exit_phase = (
-			ExitPhase.SUPER_JUMP if entry_tier == EntryTier.FULL else ExitPhase.FAST_SUPER_JUMP
-		)
-		up_speed = maxf(
-			super_jump_up_speed, _entry_up_speed if entry_tier == EntryTier.FAST else 0.0
-		)
-		var direction := (
-			signf(state.Speed.x) if not is_zero_approx(state.Speed.x) else float(state.Facing)
-		)
-		state.Speed.x = direction * maxf(absf(state.Speed.x), super_jump_horizontal_speed)
-	state.Speed.y = -maxf(0.0, up_speed)
-	state.onGround = false
-	state.varJumpSpeed = state.Speed.y
+	state.Speed.x = _controlled_horizontal_speed(state.Speed.x)
+	# Dream-block style: grant a jump opportunity, then use the ordinary
+	# authored jump (including its +JumpHBoost only with directional input).
+	state.moveX = int(signf(Input.get_axis(ACTION_LEFT, ACTION_RIGHT)))
+	player.movement.player_jump.Jump()
+	exit_phase = ExitPhase.BLOCK_JUMP
 	_exit_window_left = 0.0
 	player.velocity = state.Speed
-	player.movement.emit_movement_state(
-		[&"BLOCK JUMP", &"BLOCK SUPER JUMP", &"BLOCK FAST SUPER JUMP"][int(entry_tier)]
-	)
 	return true

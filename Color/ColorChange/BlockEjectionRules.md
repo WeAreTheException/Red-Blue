@@ -1,32 +1,38 @@
 # Color-block ejection
 
-The entry tier is determined once from upward entry speed, after normal dash-end
-velocity rules. Accelerating through a block never promotes the tier. A dash and
-swap during startup also resolve through the same dash-end rules.
+A successful upward ejection starts with Ejection Hitstop Time (0.04 seconds).
+The whole game freezes at the moment the swap triggers ejection, before the
+player moves. Time resumes for the upward trip. At the end, Ejection Exit Hitstop
+Time (0.03 seconds) briefly freezes the world again before the hop/jump begins.
+The exit jump window starts after this freeze; input during it is buffered.
+Plain swaps without overlap and shallow side corrections do not add hitstop.
 
-- Upward speed below Max Travel Speed: NORMAL tier.
-- Equal to Max Travel Speed: FULL tier.
-- Above it: FAST tier. Remember that entry speed but cap travel inside the block.
+Dash-end rules resolve before block travel. Upward travel starts at entry upward
+speed clamped to Max Travel Speed (160), then uses Travel Acceleration to reach
+that cap. Entry speed no longer chooses a different exit jump tier.
 
-Travel starts at entry upward speed clamped to the cap and accelerates toward it.
-Horizontal momentum above Horizontal Travel Speed is retained. Moving below that
-speed gets the minimum. With no entry motion and no horizontal input there is no
-forced sideways drift. Reversing direction gives up the fast momentum.
+Horizontal Travel Speed (60) is a steering target, not an injected minimum.
+Horizontal movement uses the ordinary Run Accel / Run Reduce and Air Mult rules.
+Supported players use ground braking; airborne players use air braking. Real
+hitstop freezes simulation time, including braking. Travel resumes ordinary drag.
+Hitting a wall or the route limit clears sideways speed. Neutral immediately
+stops sideways travel, including during the exit hop and its jump.
 
-Successful upward exits enter HOP or, while holding down, NO_HOP. Both allow one
-jump during Ejection Jump Window. Exit Speed controls only the small hop, not the
-inside travel speed. A buffered jump near exit is accepted too.
+Successful upward exits enter HOP (Exit Speed 70) or NO_HOP while holding down.
+Both grant one Ejection Jump Window (0.10 seconds), like a dream-block exit's
+short jump opportunity. A jump buffered immediately before exit also works;
+early presses expire normally rather than staying latched throughout travel.
 
-- NORMAL_JUMP: Normal Jump Up Speed and ordinary horizontal jump boost.
-- SUPER_JUMP: Super Jump Up Speed, with horizontal speed at least Super Jump Horizontal Speed.
-- FAST_SUPER_JUMP: upward speed is the greater of remembered entry upward speed and
-  Super Jump Up Speed. Faster horizontal momentum is never reduced to the minimum.
+The exit jump uses the player's ordinary jump routine: Jump Speed, variable jump
+height, Jump H Boost with directional input, and normal platform lift rules.
+There is no special 260 horizontal launch, entry-speed tier, or repeated boost.
+Normal, full-speed and fast entries all get that same controllable jump.
+Neutral produces a vertical jump and never substitutes facing direction.
 
-No automatic launch bonus, additive ejection lift, or conversion of internal travel
-speed into launch energy. Shallow corrections and swaps without overlap do not hop.
-Dash, death/respawn, or expiry cancels the exit window.
+Dash, death/respawn, or expiry cancels the exit jump window. Failed transactions
+restore the original movement; swaps without ejection keep existing behavior.
+Hazard protection during travel and its short exit grace remain in place.
 
-Shared defaults: cap 160, acceleration 750, horizontal minimum 60, hop 70,
-normal jump 110, super jump 160, super horizontal minimum 260, window 0.10 seconds.
-Instance overrides in the Inspector take priority; Player.tscn currently overrides
-Travel Acceleration to 400.
+Tune Ejection Hitstop Time, Ejection Exit Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
+Use the player's Jump Speed / Jump H Boost to tune the ordinary exit jump.
+Instance overrides take priority; Player.tscn currently sets travel acceleration 400.

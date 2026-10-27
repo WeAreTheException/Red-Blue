@@ -16,7 +16,7 @@ func setup(
 
 func CanSuperJump() -> bool:
 	return (
-		state.StateMachineState == player.StDash
+		(state.StateMachineState == player.StDash or state.wavedashJumpTimer > 0.0)
 		and is_zero_approx(state.DashDir.y)
 		and (not state.Ducking or movement.player_posture.can_stand())
 		and state.jump_pressed
@@ -29,7 +29,8 @@ func SuperJump() -> void:
 		return
 	movement.player_input.consume_jump()
 	movement.player_grab.cancel_hop()
-	var was_ducking: bool = state.Ducking
+	var was_ducking: bool = state.Ducking or state.wavedashJumpTimer > 0.0
+	state.wavedashJumpTimer = 0.0
 
 	var was_wavedash: bool = (
 		was_ducking and state.dash_landed_from_air and state.dash_refilled_after_air_landing
@@ -48,7 +49,7 @@ func SuperJump() -> void:
 
 	state.Speed += movement.get_lift_boost()
 
-	if state.Ducking:
+	if was_ducking:
 		state.Ducking = false
 
 		state.Speed.x *= (player.DuckSuperJumpXMult)

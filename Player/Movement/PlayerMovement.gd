@@ -185,6 +185,11 @@ func _normal_update(delta: float) -> void:
 		return
 	if movement_state.onGround and player_dash.ApplyUltraLanding():
 		return
+	if movement_state.onGround:
+		player_dash.ApplyWavedashLanding()
+	if movement_state.wavedashJumpTimer > 0.0 and player_super_jump.CanSuperJump():
+		player_super_jump.SuperJump()
+		return
 	player_posture.update_normal()
 	if movement_state.wasOnGround and not movement_state.onGround and movement_state.Speed.y >= 0.0:
 		movement_state.Speed.y = minf(movement_state.Speed.y, player_platform.lift_boost.y)
@@ -209,6 +214,7 @@ func _normal_update(delta: float) -> void:
 
 
 func _update_timers(delta: float) -> void:
+	movement_state.wavedashJumpTimer = maxf(0.0, movement_state.wavedashJumpTimer - delta)
 	movement_state.ultraGroundGraceTimer = maxf(0.0, movement_state.ultraGroundGraceTimer - delta)
 	if movement_state.dashCooldownTimer > 0.0:
 		movement_state.dashCooldownTimer -= (delta)
