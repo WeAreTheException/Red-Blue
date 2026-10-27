@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bqyha8fh5xjur"]
+
+[ext_resource type="SpriteFrames" path="res://Collectibles/Strawberry/StrawberryFrames.tres" id="Frames"]
+[ext_resource type="Script" uid="uid://dmgw3ap0ryxbl" path="res://Collectibles/Strawberry/Strawberry.gd" id="Script"]
+
+[sub_resource type="CircleShape2D" id="Pickup"]
+radius = 6.0
+
+[node name="Strawberry" type="Area2D" unique_id=1273741383]
+z_index = 15
+collision_layer = 0
+script = ExtResource("Script")
+
+[node name="Art" type="AnimatedSprite2D" parent="." unique_id=1106936663]
+texture_filter = 1
+sprite_frames = ExtResource("Frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771189348]
+shape = SubResource("Pickup")

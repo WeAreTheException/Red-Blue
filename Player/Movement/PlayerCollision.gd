@@ -283,6 +283,19 @@ func solid_at(
 
 
 func _one_way_hit(hit: Dictionary) -> bool:
+	if hit.collider is TileMapLayer:
+		var layer: TileMapLayer = hit.collider
+		var cell := layer.get_coords_for_body_rid(hit.rid)
+		var data := layer.get_cell_tile_data(cell)
+		if data == null:
+			return false
+		var found := false
+		for physics_layer in range(layer.tile_set.get_physics_layers_count()):
+			for polygon in range(data.get_collision_polygons_count(physics_layer)):
+				found = true
+				if not data.is_collision_polygon_one_way(physics_layer, polygon):
+					return false
+		return found
 	var body := hit.collider as CollisionObject2D
 	if body == null:
 		return false

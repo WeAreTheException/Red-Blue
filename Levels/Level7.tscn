@@ -11,8 +11,7 @@
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="25_5tovk"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="25_uqeql"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="26_46cki"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_47yyk"]
 

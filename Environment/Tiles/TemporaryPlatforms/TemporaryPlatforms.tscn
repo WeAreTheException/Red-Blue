@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://pgtc0j8d1or0"]
+
+[ext_resource type="TileSet" uid="uid://c8yse0vcaf5l5" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tres" id="1"]
+[ext_resource type="Script" uid="uid://b3q7fbl6nya7o" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.gd" id="2"]
+
+[node name="TemporaryPlatforms" type="TileMapLayer" unique_id=490269471]
+texture_filter = 1
+tile_set = ExtResource("1")
+physics_quadrant_size = 1
+script = ExtResource("2")

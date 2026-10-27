@@ -33,7 +33,6 @@ signal ejection_debug_changed(
 @export var exit_speed: float = 70.0
 
 @export_range(0.0, 0.15, 0.005) var ejection_hitstop_time: float = 0.04
-@export_range(0.0, 0.15, 0.005) var ejection_exit_hitstop_time: float = 0.03
 
 @export_group("Inside Block Control")
 
@@ -109,6 +108,7 @@ func begin_color_transaction() -> void:
 
 	is_color_transaction_active = true
 
+	_stop_travel_bursts()
 	_last_ejection_result.clear()
 	_last_travel_speed = 0.0
 	cancel_exit_window()
@@ -135,6 +135,7 @@ func begin_color_transaction() -> void:
 
 
 func cancel_color_transaction() -> void:
+	_stop_travel_bursts(true)
 	if not is_color_transaction_active:
 		return
 
@@ -199,6 +200,8 @@ func apply_position_correction(result: Dictionary) -> void:
 		await get_tree().process_frame
 		return
 
+	ejection_debug_changed.emit(true, &"UP", route, int(distance), false)
+
 	# Freeze at the trigger, before even the initial fit correction moves us.
 	_ejection_hazard_protected = true
 	_ejection_hazard_grace_timer = 0.0
@@ -210,8 +213,9 @@ func apply_position_correction(result: Dictionary) -> void:
 	if route == &"NUDGE_UP":
 		player.global_position += Vector2(result.get("nudge_offset", Vector2.ZERO))
 
-	ejection_debug_changed.emit(true, &"UP", route, int(distance), false)
-
+	var bursts := player.get_node_or_null("BlockTravelBursts")
+	if bursts != null:
+		bursts.call(&"begin_travel")
 	var remaining := distance
 
 	var travel_speed := minf(_entry_up_speed, max_travel_speed)
@@ -250,13 +254,21 @@ func apply_position_correction(result: Dictionary) -> void:
 				_horizontal_speed = 0.0
 
 		player.global_position = Vector2(desired_x, player.global_position.y - movement_amount)
+		if bursts != null:
+			bursts.call(&"advance_travel", delta)
 
 		remaining -= (movement_amount)
 
+	_stop_travel_bursts()
 	_last_travel_speed = (travel_speed)
-	# The jump opportunity is armed by finish_color_transaction only after
-	# this exit freeze finishes, so its full window remains available.
-	await _play_ejection_hitstop(ejection_exit_hitstop_time)
+
+
+func _stop_travel_bursts(clear_bursts := false) -> void:
+	if not is_instance_valid(player):
+		return
+	var bursts := player.get_node_or_null("BlockTravelBursts")
+	if bursts != null:
+		bursts.call(&"stop_travel", clear_bursts)
 
 
 func _play_ejection_hitstop(duration: float) -> void:
@@ -311,6 +323,7 @@ func bridge_horizontal_move_blocked(
 
 
 func finish_color_transaction(had_overlap: bool) -> void:
+	_stop_travel_bursts()
 	if player == null:
 		return
 

@@ -55,7 +55,6 @@ func run() -> void:
 	player.set_physics_process(false)
 	bridge = player.get_ejection_bridge()
 	bridge.ejection_hitstop_time = 0
-	bridge.ejection_exit_hitstop_time = 0
 	for data in [[80.0, 110.0], [160.0, 110.0], [190.0, 110.0]]:
 		begin(Vector2(100, -data[0]))
 		await travel(96)
@@ -334,7 +333,6 @@ func horizontal_drag_checks() -> void:
 	floor_body.queue_free()
 	await get_tree().physics_frame
 	bridge.ejection_hitstop_time = 0
-	bridge.ejection_exit_hitstop_time = 0
 	begin(Vector2(325, -160))
 	state.Speed.x = 325
 	state.onGround = false
@@ -354,17 +352,8 @@ func hitstop_checks() -> void:
 		observed.starts += 1
 		observed.frozen_position = player.position
 		check(Engine.time_scale == 0.0, "hitstop freezes world")
-		if observed.starts % 2 == 1:
-			check(player.position == Vector2(0, -200), "start freeze precedes ejection movement")
-		else:
-			check(
-				is_equal_approx(player.position.y, -208.0), "exit freeze follows completed travel"
-			)
-			check(bridge._exit_window_left == 0.0, "jump window has not started during exit freeze")
-			var event := InputEventAction.new()
-			event.action = &"JUMP"
-			event.pressed = true
-			bridge._input(event)
+		check(player.position == Vector2(0, -200), "start freeze precedes ejection movement")
+
 	var on_finish := func():
 		observed.finishes += 1
 		check(player.position == observed.frozen_position, "player never travels during hitstop")
@@ -372,30 +361,22 @@ func hitstop_checks() -> void:
 	controller.hitstop_finished.connect(on_finish)
 	begin(Vector2(100, -80))
 	bridge.ejection_hitstop_time = 0.04
-	bridge.ejection_exit_hitstop_time = 0.03
 	var started := Time.get_ticks_msec()
 	await travel(8)
-	check(observed.starts == 2 and observed.finishes == 2, "one freeze at each end of ejection")
-	check(Time.get_ticks_msec() - started >= 60, "hitstop lasts real time")
+	check(observed.starts == 1 and observed.finishes == 1, "one freeze at ejection start only")
+	check(Time.get_ticks_msec() - started >= 35, "hitstop lasts real time")
 	check(Engine.time_scale == 1.0, "hitstop restores normal world time")
 	bridge.finish_color_transaction(true)
-	check(observed.starts == 2, "finishing transaction adds no third freeze")
-	check(
-		player.movement.movement_state.Speed.y == player.JumpSpeed,
-		"jump pressed during exit freeze is buffered"
-	)
-	check(
-		bridge.exit_phase == bridge.ExitPhase.BLOCK_JUMP, "exit freeze preserves jump opportunity"
-	)
+	check(observed.starts == 1, "exit adds no second freeze")
 	begin(Vector2(100, -80))
 	bridge.finish_color_transaction(false)
-	check(observed.starts == 2, "swap without overlap adds no freeze")
+	check(observed.starts == 1, "swap without overlap adds no freeze")
 	begin(Vector2(100, -80))
 	await bridge.apply_position_correction(
 		{"success": true, "route": &"SIDE_CORRECTION", "offset": Vector2(4, 0), "distance": 4}
 	)
 	bridge.finish_color_transaction(true)
-	check(observed.starts == 2, "shallow side correction adds no freeze")
+	check(observed.starts == 1, "shallow side correction adds no freeze")
 	begin(Vector2(100, -80))
 	Engine.time_scale = 0.7
 	await travel(8)
@@ -427,7 +408,6 @@ func hitstop_checks() -> void:
 	)
 	check(player.position == Vector2(0, -200), "cancelled hitstop cannot continue into travel")
 	bridge.ejection_hitstop_time = 0.0
-	bridge.ejection_exit_hitstop_time = 0.0
 
 
 func jump_buffer_checks() -> void:

@@ -1,0 +1,63 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ccst0prsqi4dr"]
+
+[ext_resource type="Texture2D" uid="uid://bj3o2g006770h" path="res://Collectibles/Strawberry/Art/collect/f0.png" id="collect0"]
+[ext_resource type="Texture2D" uid="uid://fb0hpta1h0tt" path="res://Collectibles/Strawberry/Art/collect/f1.png" id="collect1"]
+[ext_resource type="Texture2D" uid="uid://vfyra77mk36r" path="res://Collectibles/Strawberry/Art/collect/f2.png" id="collect2"]
+[ext_resource type="Texture2D" uid="uid://6did7ubb38r4" path="res://Collectibles/Strawberry/Art/collect/f3.png" id="collect3"]
+[ext_resource type="Texture2D" uid="uid://blxdyfiwajbbk" path="res://Collectibles/Strawberry/Art/collect/f4.png" id="collect4"]
+[ext_resource type="Texture2D" uid="uid://drxxuvobr7vh7" path="res://Collectibles/Strawberry/Art/noFlash/f0.png" id="idle0"]
+[ext_resource type="Texture2D" uid="uid://cxblx75aq2viv" path="res://Collectibles/Strawberry/Art/noFlash/f1.png" id="idle1"]
+[ext_resource type="Texture2D" uid="uid://bkik0dxk3uovg" path="res://Collectibles/Strawberry/Art/noFlash/f2.png" id="idle2"]
+[ext_resource type="Texture2D" uid="uid://d0nitl7147xm1" path="res://Collectibles/Strawberry/Art/noFlash/f3.png" id="idle3"]
+[ext_resource type="Texture2D" uid="uid://dv1iuurs8um7g" path="res://Collectibles/Strawberry/Art/noFlash/f4.png" id="idle4"]
+[ext_resource type="Texture2D" uid="uid://d27rf7askkc3f" path="res://Collectibles/Strawberry/Art/noFlash/f5.png" id="idle5"]
+[ext_resource type="Texture2D" uid="uid://b45atm64ajiq2" path="res://Collectibles/Strawberry/Art/noFlash/f6.png" id="idle6"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.07,
+"texture": ExtResource("collect0")
+}, {
+"duration": 0.07,
+"texture": ExtResource("collect1")
+}, {
+"duration": 0.07,
+"texture": ExtResource("collect2")
+}, {
+"duration": 0.07,
+"texture": ExtResource("collect3")
+}, {
+"duration": 0.07,
+"texture": ExtResource("collect4")
+}],
+"loop": false,
+"name": &"collect",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": ExtResource("idle0")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle1")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle2")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle3")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle4")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle5")
+}, {
+"duration": 0.1,
+"texture": ExtResource("idle6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}]

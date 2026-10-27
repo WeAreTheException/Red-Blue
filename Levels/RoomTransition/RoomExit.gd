@@ -12,7 +12,14 @@ enum ExitDirection { ANY, LEFT, RIGHT, UP, DOWN }
 # Direct references avoid circular PackedScene dependencies for return doors.
 @export var destination_room_node: Node2D
 
+# Set in the individual level scene; resolved against Rooms at runtime.
+@export var destination_room_name: StringName = &""
+
 @export var destination_spawn_id: StringName = &"default"
+
+# Automatic follows Rooms child order; override special exits as needed.
+@export_enum("Automatic (Forward Only)", "Complete Level", "Do Not Complete")
+var strawberry_completion: int = 0
 
 @export_group("Entry")
 
@@ -56,8 +63,16 @@ func _on_body_entered(body: Node2D) -> void:
 		get_tree().get_first_node_in_group(ROOM_MANAGER_GROUP) as RoomManager
 	)
 
-	# Unconnected exits are inert when running a room by itself.
-	if room_manager == null or (destination_room_node == null and destination_room == null):
+	# Level-owned names keep the chapter free of editable-child overrides.
+	if room_manager == null:
+		return
+	var destination := destination_room_node
+	if destination == null and not destination_room_name.is_empty():
+		destination = (
+			room_manager.get_node_or_null(NodePath(String(destination_room_name))) as Node2D
+		)
+	# Unconnected exits are inert when a level is run by itself.
+	if destination == null and destination_room == null:
 		return
 
 	_triggered = true
@@ -65,19 +80,20 @@ func _on_body_entered(body: Node2D) -> void:
 	if print_debug:
 		print(
 			"ROOM EXIT -> ",
-			destination_room_node.name if destination_room_node != null else str(destination_room),
+			destination.name if destination != null else str(destination_room),
 			" | SPAWN: ",
 			destination_spawn_id
 		)
 
-	if destination_room_node != null:
+	if destination != null:
 		room_manager.transition_to_room_node(
-			destination_room_node,
+			destination,
 			destination_spawn_id,
 			(
 				preserve_crossing_height
 				and required_direction in [ExitDirection.LEFT, ExitDirection.RIGHT]
-			)
+			),
+			strawberry_completion
 		)
 	else:
 		room_manager.transition_to_room(
@@ -86,7 +102,8 @@ func _on_body_entered(body: Node2D) -> void:
 			(
 				preserve_crossing_height
 				and required_direction in [ExitDirection.LEFT, ExitDirection.RIGHT]
-			)
+			),
+			strawberry_completion
 		)
 
 

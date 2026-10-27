@@ -15,7 +15,7 @@ enum TransitionVelocityMode { PRESERVE, CLEAR }
 
 @export_group("Starting Room")
 
-@export var starting_spawn_id: StringName = &"from_left"
+@export var starting_spawn_id: StringName = &"default"
 
 @export_group("Room Transition")
 
@@ -53,7 +53,10 @@ func _ready() -> void:
 
 
 func transition_to_room(
-	room_scene: PackedScene, spawn_id: StringName, preserve_height: bool = false
+	room_scene: PackedScene,
+	spawn_id: StringName,
+	preserve_height: bool = false,
+	completion_mode: int = 0
 ) -> void:
 	if room_scene == null:
 		push_error("RoomManager: Destination room missing.")
@@ -62,11 +65,14 @@ func transition_to_room(
 	if room == null:
 		push_error("RoomManager: Loaded destination room not found: " + room_scene.resource_path)
 		return
-	transition_to_room_node(room, spawn_id, preserve_height)
+	transition_to_room_node(room, spawn_id, preserve_height, completion_mode)
 
 
 func transition_to_room_node(
-	destination_room: Node2D, spawn_id: StringName, preserve_height: bool = false
+	destination_room: Node2D,
+	spawn_id: StringName,
+	preserve_height: bool = false,
+	completion_mode: int = 0
 ) -> void:
 	if _transitioning or destination_room == null or player == null:
 		return
@@ -101,6 +107,7 @@ func transition_to_room_node(
 
 		return
 
+	var source_room := _current_room
 	_transitioning = true
 	var saved_velocity := player.movement.movement_state.Speed
 	_previous_pause = get_tree().paused
@@ -146,6 +153,15 @@ func transition_to_room_node(
 	player.movement.player_input.consume_dash()
 	camera_follow._room_transition_locked = false
 	camera_follow.process_mode = _camera_process_mode
+	# Bank only after the destination and checkpoint are established and the
+	# entire pan/settle succeeded. Return doors do not complete a level.
+	var completes_level := completion_mode == 1
+	if completion_mode == 0 and is_instance_valid(source_room):
+		completes_level = destination_room.get_index() > source_room.get_index()
+	if completes_level:
+		var progress := get_node_or_null("/root/StrawberryProgress")
+		if progress != null:
+			progress.call(&"complete_level", player, source_room)
 	get_tree().paused = _previous_pause
 	_transitioning = false
 	transition_finished.emit()
@@ -175,6 +191,10 @@ func _place_player_at_start() -> void:
 		return
 
 	var spawn: RespawnMarker = _find_spawn(current_room, starting_spawn_id)
+	if spawn == null:
+		spawn = _find_spawn(current_room, &"default")
+	if spawn == null:
+		spawn = _find_spawn(current_room, &"")
 
 	if spawn == null:
 		push_error("RoomManager: Spawn not found: " + String(starting_spawn_id))
@@ -222,7 +242,7 @@ func _find_spawn(node: Node, target_spawn_id: StringName) -> RespawnMarker:
 	if node is RespawnMarker:
 		var spawn: RespawnMarker = node as RespawnMarker
 
-		if spawn.spawn_id == target_spawn_id:
+		if target_spawn_id.is_empty() or spawn.spawn_id == target_spawn_id:
 			return spawn
 
 	for child: Node in node.get_children():

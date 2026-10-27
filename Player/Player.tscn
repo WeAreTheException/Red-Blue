@@ -14,6 +14,8 @@
 [ext_resource type="Shader" path="res://Shaders/PlayerDress.gdshader" id="DressShader"]
 [ext_resource type="Script" uid="uid://dqnv4ha3xtu6d" path="res://Player/Visuals/PlayerSweat.gd" id="SweatScript"]
 
+[ext_resource type="Script" path="res://Player/Visuals/PlayerBlockBursts.gd" id="BlockBurstsScript"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
 
@@ -86,7 +88,7 @@ script = ExtResource("3_xv7f0")
 [node name="PlayerColorController" type="Node" parent="Color" unique_id=89466885 node_paths=PackedStringArray("player_visual")]
 script = ExtResource("9_nkd7i")
 player_visual = NodePath("../../CharacterArt")
-inside_block_color = Color(0.67481464, 0.67481464, 0.6748146, 0.59607846)
+inside_block_opacity = 0.45
 
 [node name="PlayerColorEjectionBridge" type="Node" parent="Color" unique_id=1092228563 node_paths=PackedStringArray("player_collision_shape")]
 script = ExtResource("10_erifg")
@@ -108,3 +110,6 @@ pitch_scale = 1.1
 
 [node name="Sweat" type="AnimatedSprite2D" parent="." unique_id=229881646]
 script = ExtResource("SweatScript")
+
+[node name="BlockTravelBursts" type="Node2D" parent="."]
+script = ExtResource("BlockBurstsScript")

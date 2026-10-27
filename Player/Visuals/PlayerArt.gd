@@ -62,6 +62,14 @@ func _update_dress() -> void:
 	modulate.a = color.a
 
 
+func set_block_tint(active: bool, tint: Color = Color.WHITE, opacity: float = 0.45) -> void:
+	if _dress == null:
+		return
+	_dress.set_shader_parameter("block_tint_enabled", active)
+	_dress.set_shader_parameter("block_tint_color", tint)
+	_dress.set_shader_parameter("block_tint_opacity", opacity)
+
+
 func set_ducked(duck: bool, height_ratio: float = 1.0) -> void:
 	scale = Vector2(
 		_standing_scale.x, _standing_scale.y * height_ratio if duck else _standing_scale.y

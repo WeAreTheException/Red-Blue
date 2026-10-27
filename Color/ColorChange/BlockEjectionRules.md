@@ -2,9 +2,8 @@
 
 A successful upward ejection starts with Ejection Hitstop Time (0.04 seconds).
 The whole game freezes at the moment the swap triggers ejection, before the
-player moves. Time resumes for the upward trip. At the end, Ejection Exit Hitstop
-Time (0.03 seconds) briefly freezes the world again before the hop/jump begins.
-The exit jump window starts after this freeze; input during it is buffered.
+player moves. Time resumes for the upward trip and exit; there is no exit hitstop.
+The exit jump window begins immediately at the end of travel.
 Plain swaps without overlap and shallow side corrections do not add hitstop.
 
 Dash-end rules resolve before block travel. Upward travel starts at entry upward
@@ -33,6 +32,6 @@ Dash, death/respawn, or expiry cancels the exit jump window. Failed transactions
 restore the original movement; swaps without ejection keep existing behavior.
 Hazard protection during travel and its short exit grace remain in place.
 
-Tune Ejection Hitstop Time, Ejection Exit Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
+Tune Ejection Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
 Use the player's Jump Speed / Jump H Boost to tune the ordinary exit jump.
 Instance overrides take priority; Player.tscn currently sets travel acceleration 400.

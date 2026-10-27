@@ -15,7 +15,7 @@ const ACTION_SWAP: StringName = &"SWAP"
 
 @export var blue_color: Color = Color("72f8ff")
 
-@export var inside_block_color: Color = Color.WHITE
+@export_range(0.0, 1.0, 0.05) var inside_block_opacity: float = 0.45
 
 var color_state: ColorState = null
 var color_system: ColorSystemRoot = null
@@ -23,11 +23,26 @@ var color_system: ColorSystemRoot = null
 var ejection_bridge: PlayerColorEjectionBridge = null
 
 var _inside_color_block: bool = false
+var _incoming_color: int = ColorState.PlayerColor.RED
+var _immersion_color := Color("cd5f2a")
 
 
 func _ready() -> void:
 	_connect_to_color_system()
 	_connect_to_ejection_bridge()
+
+
+func _process(_delta: float) -> void:
+	if not _inside_color_block:
+		return
+	if (
+		not ejection_bridge.is_color_transaction_active
+		or ejection_bridge.player.get_death().is_dead
+	):
+		_inside_color_block = false
+		_apply_player_color(color_state.current_color)
+		return
+	_apply_inside_block_color()
 
 
 func _input(event: InputEvent) -> void:
@@ -88,6 +103,10 @@ func _connect_to_ejection_bridge() -> void:
 
 
 func _on_color_transaction_started(_previous_color: int, new_color: int) -> void:
+	_incoming_color = new_color
+	_immersion_color = (
+		Color("cd5f2a") if new_color == ColorState.PlayerColor.RED else Color("0098b9")
+	)
 	if _inside_color_block:
 		return
 
@@ -123,18 +142,12 @@ func _on_ejection_debug_changed(
 ) -> void:
 	var real_ejection := route_name == &"UP" or route_name == &"NUDGE_UP"
 
-	# Ignore SIDE_CORRECTION completely.
-	if not real_ejection:
-		return
-
-	if is_ejecting:
+	if is_ejecting and real_ejection:
 		_inside_color_block = true
-
 		_apply_inside_block_color()
-
-	else:
+	elif not is_ejecting and _inside_color_block:
+		# Also handle cancellation's NONE route, not only successful exits.
 		_inside_color_block = false
-
 		if color_state != null:
 			_apply_player_color(color_state.current_color)
 
@@ -143,13 +156,24 @@ func _apply_inside_block_color() -> void:
 	if player_visual == null:
 		return
 
-	player_visual.color = (inside_block_color)
+	var at := ejection_bridge.player_collision_shape.global_position
+	for reactive in color_system._reactives:
+		if not is_instance_valid(reactive) or not reactive is PaintedColorRegion:
+			continue
+		if reactive.affiliation != _incoming_color or reactive.rectangles.is_empty():
+			continue
+		var gradient: Dictionary = reactive.gradient_attachment(at, at)
+		if not gradient.is_empty():
+			_immersion_color = gradient.top.lerp(gradient.bottom, gradient.amount)
+			break
+	player_visual.set_block_tint(true, _immersion_color, inside_block_opacity)
 
 
 func _apply_player_color(player_color: int) -> void:
 	if player_visual == null:
 		return
 
+	player_visual.set_block_tint(false)
 	if player_color == ColorState.PlayerColor.BLUE:
 		player_visual.color = (blue_color)
 

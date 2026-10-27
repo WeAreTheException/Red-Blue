@@ -4,10 +4,17 @@ Each level owns its terrain, CameraBounds, entry/respawn markers, RoomExit areas
 and the CollisionShape2D children of those exits. Edit doorway positions and shapes
 in the individual level scene.
 
-The chapter owns room placement, RoomManager, and destination references on each
-instanced room's exits. Select an exit through Editable Children and set its
-Destination Room Node to the other room instance. Destination Spawn Id must match
-an entry marker in that room. Keep one shared player; a spawn can create it if absent.
+The chapter contains room instances, RoomManager, and chapter-wide music/settings.
+Room instances do not need Editable Children. Edit each RoomExit in its own level:
+set Destination Room Name to the destination's direct child name under Rooms, and
+Destination Spawn Id to that level's entry marker ID. Existing direct references
+and PackedScene destinations remain supported for older scenes.
+
+RoomManager starts in the first child under Rooms. It finds that room's default
+spawn, creates the authored res://Player.tscn only if no player already exists,
+and binds the initial checkpoint/camera. Reordering Rooms changes the starting
+level automatically. If a room has no default marker, the first marker is used.
+Edit player size in Player.tscn; the chapter does not supply a scale override.
 
 ## Automatic room boundary death
 
