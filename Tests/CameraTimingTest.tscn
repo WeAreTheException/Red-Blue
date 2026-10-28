@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://chvgf1oyganig"]
-
-[ext_resource type="Script" uid="uid://cuen41dudk8tm" path="res://Tests/CameraTimingTest.gd" id="1"]
-
-[node name="CameraTimingTest" type="Node" unique_id=1347095326]
-script = ExtResource("1")

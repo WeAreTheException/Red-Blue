@@ -21,6 +21,11 @@ signal ejection_debug_changed(
 	color_boost_applied: bool
 )
 
+# Presentation lifecycle begins after hitstop and ends on every travel exit path.
+signal ejection_travel_started
+signal ejection_travel_finished
+var _travel_effects_active := false
+
 @export_group("Player")
 
 @export var player_collision_shape: CollisionShape2D
@@ -198,6 +203,8 @@ func apply_position_correction(result: Dictionary) -> void:
 	var bursts := player.get_node_or_null("BlockTravelBursts")
 	if bursts != null:
 		bursts.call(&"begin_travel")
+	_travel_effects_active = true
+	ejection_travel_started.emit()
 	var remaining := distance
 
 	var travel_speed := minf(_entry_up_speed, max_travel_speed)
@@ -255,6 +262,9 @@ func apply_position_correction(result: Dictionary) -> void:
 
 
 func _stop_travel_bursts(clear_bursts := false) -> void:
+	if _travel_effects_active:
+		_travel_effects_active = false
+		ejection_travel_finished.emit()
 	if not is_instance_valid(player):
 		return
 	var bursts := player.get_node_or_null("BlockTravelBursts")

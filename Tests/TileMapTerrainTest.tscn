@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://c2e5um164o4kt"]
-
-[ext_resource type="Script" uid="uid://cr7sat8qk8s4t" path="res://Tests/TileMapTerrainTest.gd" id="1"]
-
-[node name="TileMapTerrainTest" type="Node" unique_id=77281013]
-script = ExtResource("1")

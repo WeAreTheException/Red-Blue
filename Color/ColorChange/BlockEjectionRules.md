@@ -42,3 +42,17 @@ avoid a ceiling. Death ends forced travel and does not grant the exit hop/jump.
 Tune Ejection Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
 Use the player's Jump Speed / Jump H Boost to tune the ordinary exit jump.
 Instance overrides take priority; Player.tscn currently sets travel acceleration 400.
+
+## Ejection audio
+
+Player/EjectionLoop plays Sound/ColorBlock1.wav as one continuous forward loop
+while forced upward travel is active. It begins after the start hitstop, fades
+out over 0.035 seconds on exit/cancel, and stops immediately on death or scene
+removal. Plain color swaps and shallow side corrections do not start the loop.
+Playback pauses during hitstop and uses a private AudioStreamWAV loop resource,
+so the source sound and unrelated audio are unchanged.
+
+Tune Loop Volume Db (default +4), Fade In Time (0.015), Fade Out Time (0.035),
+and the AudioStreamPlayer's normal Pitch Scale (1.0) on Player/EjectionLoop.
+There is no automatic pitch ramp or added echo/reverb bus. Any existing texture
+or ambience baked into the user's sample is preserved.

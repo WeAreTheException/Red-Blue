@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://byenoqovhqy8s"]
-
-[ext_resource type="Script" uid="uid://xvfo7cwktfcw" path="res://Tests/CameraHighResolutionTest.gd" id="1"]
-
-[node name="CameraHighResolutionTest" type="Node" unique_id=642366545]
-script = ExtResource("1")

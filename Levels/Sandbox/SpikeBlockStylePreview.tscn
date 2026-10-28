@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://si411tsya7gt"]
-
-[ext_resource type="Script" uid="uid://dox1ta684jk5v" path="res://Environment/Tiles/Spikes/Preview/SpikeBlockStylePreview.gd" id="1"]
-
-[node name="SpikeBlockStylePreview" type="Node2D" unique_id=1795742827]
-script = ExtResource("1")

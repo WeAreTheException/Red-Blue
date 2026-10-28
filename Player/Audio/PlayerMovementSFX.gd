@@ -1,64 +1,160 @@
 extends Node
 class_name PlayerMovementSFX
 
-@export_group("Movement SFX")
-
+# Retained for compatibility with existing player scene overrides.
 @export var dash_sfx: AudioStreamPlayer
 @export var jump_sfx: AudioStreamPlayer
 @export var landed_sfx: AudioStreamPlayer
-
-var player: PlayerRoot = null
-
+@export var movement_volume_db := -9.0
+var player: PlayerRoot
+var sounds: Dictionary = {}
+var voice: AudioStreamPlayer
+var slide: AudioStreamPlayer
+var step_distance := 0.0
+var hand_time := 0.0
+var previous_position := Vector2.ZERO
+var ducked := false
+var last_sample := ""
+const DIRECTORY := "res://Sound/Sfx/Movement/"
+const SURFACES := {"snow":"04_snow", "grass":"07_grass", "dirt":"00_dirt", "wood":"03_wood", "stone":"01_brick", "dream":"02_dreamblockactive"}
 
 func _ready() -> void:
 	player = get_parent() as PlayerRoot
+	voice = AudioStreamPlayer.new()
+	voice.max_polyphony = 8
+	voice.volume_db = movement_volume_db
+	add_child(voice)
+	slide = AudioStreamPlayer.new()
+	slide.volume_db = movement_volume_db - 9.0
+	add_child(slide)
+	for file in ResourceLoader.list_directory(DIRECTORY):
+		if file.ends_with(".wav"):
+			sounds[file] = load(DIRECTORY + file)
+	var sample := sounds.get("wallslide_general.wav") as AudioStreamWAV
+	if sample != null:
+		sample = sample.duplicate()
+		sample.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		sample.loop_end = roundi(sample.get_length() * sample.mix_rate)
+		slide.stream = sample
+	var events := get_node("/root/PlayerEvents")
+	events.movement_state_changed.connect(_on_action)
+	events.dash_direction_set.connect(_on_dash_direction)
+	events.climb_started.connect(_on_grab)
+	events.climb_ended.connect(_on_release)
+	events.climb_hopped.connect(_on_hop)
+	events.player_died.connect(_on_death)
+	events.player_respawned.connect(_on_respawn)
+	previous_position = player.global_position
 
-	if player == null:
-		push_error("PlayerMovementSFX must be a direct child of PlayerRoot.")
+func play_sound(prefix: String) -> void:
+	var choices: Array[String] = []
+	for file: String in sounds:
+		if file == prefix + ".wav" or (file.begins_with(prefix + "_") and (file.trim_prefix(prefix + "_").left(1).is_valid_int() or prefix == "jump_superwall")):
+			choices.append(file)
+	if choices.is_empty():
 		return
+	if choices.size() > 1:
+		choices.erase(last_sample)
+	last_sample = choices.pick_random()
+	voice.stream = sounds[last_sample]
+	voice.play()
 
-	_connect_player_events()
+func _surface(wall: bool = false) -> String:
+	var state := player.movement.movement_state
+	var shape := player.get_node("CollisionShape2D") as CollisionShape2D
+	var rectangle := shape.shape as RectangleShape2D
+	var half := rectangle.size * shape.global_scale.abs() * 0.5
+	var center := shape.global_position
+	var direction := Vector2(float(state.Facing), 0) if wall else Vector2.DOWN
+	var edge := center + direction * (half.x if wall else half.y)
+	for offset in [0.0, -2.0, 2.0]:
+		var tangent := Vector2(0, offset) if wall else Vector2(offset, 0)
+		var query := PhysicsRayQueryParameters2D.create(edge + tangent - direction * 2, edge + tangent + direction * 5, player.collision_mask, [player.get_rid()])
+		var hit := player.get_world_2d().direct_space_state.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var body: Object = hit.collider
+		if body is TileMapLayer:
+			var layer := body as TileMapLayer
+			var cell := layer.local_to_map(layer.to_local(hit.position + direction * 0.5))
+			var data := layer.get_cell_tile_data(cell)
+			if data != null and layer.tile_set.get_custom_data_layer_by_name("surface") >= 0:
+				var material := str(data.get_custom_data("surface"))
+				if SURFACES.has(material):
+					return SURFACES[material]
+		if body is PaintedColorRegion:
+			return "02_dreamblockactive"
+	return "01_brick"
 
-
-func _connect_player_events() -> void:
-	var player_events := get_node_or_null("/root/PlayerEvents")
-
-	if player_events == null:
-		push_error("PlayerMovementSFX could not find PlayerEvents.")
+func _on_action(who: PlayerRoot, action: StringName) -> void:
+	if who != player:
 		return
+	match action:
+		&"JUMP": play_sound("jump")
+		&"SUPER JUMP": play_sound("jump_super")
+		&"WAVEDASH", &"HYPER JUMP": play_sound("jump_superslide")
+		&"WALL JUMP": play_sound("jump_wall_left" if player.movement.movement_state.Facing < 0 else "jump_wall_right")
+		&"SUPER WALL JUMP", &"HYPER WALL JUMP": play_sound("jump_superwall")
+		&"LANDED":
+			play_sound("land_" + _surface())
+			step_distance = 0.0
 
-	player_events.dashed.connect(_on_dashed)
+func _on_dash_direction(who: PlayerRoot, _direction: Vector2) -> void:
+	if who == player and dash_sfx != null:
+		dash_sfx.play()
 
-	player_events.jumped.connect(_on_jumped)
+func _on_grab(who: PlayerRoot) -> void:
+	if who == player:
+		play_sound("grab_" + _surface(true))
+		hand_time = 0.0
 
-	player_events.landed.connect(_on_landed)
+func _on_release(who: PlayerRoot) -> void:
+	if who == player and not player.get_death().is_dead:
+		play_sound("grab_letgo")
 
+func _on_hop(who: PlayerRoot) -> void:
+	if who == player:
+		play_sound("climb_ledge")
 
-func _on_dashed(event_player: PlayerRoot) -> void:
-	if event_player != player:
+func _on_death(who: PlayerRoot) -> void:
+	if who == player:
+		voice.stop()
+		slide.stop()
+		play_sound("death")
+
+func _on_respawn(who: PlayerRoot) -> void:
+	if who == player:
+		step_distance = 0.0
+		previous_position = player.global_position
+		play_sound("revive")
+
+func _physics_process(delta: float) -> void:
+	var distance := player.global_position.distance_to(previous_position)
+	previous_position = player.global_position
+	if player.movement.movement_state == null:
 		return
-
-	if dash_sfx == null:
-		return
-
-	dash_sfx.play()
-
-
-func _on_jumped(event_player: PlayerRoot) -> void:
-	if event_player != player:
-		return
-
-	if jump_sfx == null:
-		return
-
-	jump_sfx.play()
-
-
-func _on_landed(event_player: PlayerRoot) -> void:
-	if event_player != player:
-		return
-
-	if landed_sfx == null:
-		return
-
-	landed_sfx.play()
+	var state := player.movement.movement_state
+	var bridge := player.get_ejection_bridge()
+	var active := player.movement.movement_enabled and not player.get_death().is_dead and not bridge.is_color_transaction_active
+	if active and state.Ducking != ducked and state.onGround:
+		play_sound("duck" if state.Ducking else "stand")
+	ducked = state.Ducking
+	if active and state.onGround and state.StateMachineState == player.StNormal and not state.Ducking and absf(state.Speed.x) > 15 and distance < 20:
+		step_distance += distance
+		if step_distance >= 16:
+			step_distance = fmod(step_distance, 16.0)
+			play_sound("foot_" + _surface())
+	else:
+		step_distance = 0.0
+	if active and state.StateMachineState == player.StClimb and absf(state.Speed.y) > 5:
+		hand_time += delta
+		if hand_time >= 0.3:
+			hand_time = 0
+			play_sound("handhold_" + _surface(true))
+	else:
+		hand_time = 0
+	var sliding := active and not state.onGround and state.wallSlideDir != 0 and state.Speed.y > 0
+	if sliding and not slide.playing:
+		slide.play()
+	elif not sliding:
+		slide.stop()

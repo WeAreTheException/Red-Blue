@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bblc8uatwssb0"]
-
-[ext_resource type="Script" uid="uid://cjv40w115dluh" path="res://Tests/SpikeTilesTest.gd" id="1"]
-
-[node name="Test" type="Node" unique_id=1687013162]
-script = ExtResource("1")

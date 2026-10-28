@@ -1,34 +1,39 @@
 extends Sprite2D
 class_name PlayerArt
 
-const DRESS_SHADER: Shader = preload("res://Shaders/PlayerDress.gdshader")
-const ART_TEXTURE: Texture2D = preload("res://Shaders/CharacterAttempt1-Finished.png")
+const DRESS_SHADER: Shader = preload("res://Shaders/PlayerTemplate.gdshader")
+const ART_TEXTURE: Texture2D = preload("res://Player/Art/Template/Idle.png")
+const DEFAULT_FRAMES: SpriteFrames = preload("res://Player/Art/Template/CharacterFrames.tres")
 
-# Transform > Scale in the editor is the source of truth.
-var _standing_scale := Vector2(0.25, 0.25)
-var _standing_position := Vector2.ZERO
-var art_scale: float:
-	get:
-		return _standing_scale.x
+@export var sprite_frames: SpriteFrames = DEFAULT_FRAMES
 @export var color: Color = Color("f2ab37"):
 	set(value):
 		color = value
 		_update_dress()
 
+var art_scale: float:
+	get:
+		return scale.x
 var player: PlayerRoot
+var animation: StringName = &"idle"
+var animation_frame := 0
 var _dress: ShaderMaterial
+var _frame_elapsed := 0.0
+var _animation_finished := false
+var _ducked := false
+var _last_facing := 1
+var _turning := false
+var _was_grounded := true
+var _air_time := 0.0
+var _landing_left := 0.0
+var _immersed := false
 
 
 func _ready() -> void:
 	player = get_parent() as PlayerRoot
-	_standing_scale = scale
-	_standing_position = position
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if texture == null:
 		texture = ART_TEXTURE
-		centered = false
-		offset = Vector2(-texture.get_width() * 0.5, -texture.get_height())
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# Preserve Inspector shader settings, while repairing an accidentally replaced shader.
 	if material is ShaderMaterial and (material as ShaderMaterial).shader == DRESS_SHADER:
 		_dress = material.duplicate() as ShaderMaterial
 	else:
@@ -47,22 +52,165 @@ func _ready() -> void:
 			_dress.set_shader_parameter(key, crt_defaults[key])
 	material = _dress
 	_update_dress()
-	set_ducked(false)
-	_process(0.0)
+	_show_frame()
 
 
-func _process(_delta: float) -> void:
-	if player != null and player.movement != null and player.movement.movement_state != null:
-		flip_h = player.movement.movement_state.Facing > 0
+func _process(delta: float) -> void:
+	if player == null or player.movement == null or player.movement.movement_state == null:
+		return
+	if player.get_death() != null and player.get_death().is_dead:
+		return
+	var state := player.movement.movement_state
+	if _dress != null:
+		_dress.set_shader_parameter("dash_available", state.Dashes > 0)
+	var grounded := state.onGround
+	if grounded:
+		if not _was_grounded:
+			_landing_left = 0.08
+		_air_time = 0.0
+	else:
+		_air_time += delta
+	_landing_left = maxf(0.0, _landing_left - delta)
+	_was_grounded = grounded
+	var desired := _movement_animation(state)
+	if state.Facing != _last_facing:
+		_last_facing = state.Facing
+		if desired in [&"walk", &"jog", &"run"]:
+			_play(&"run_turn", true)
+			_turning = true
+		elif desired in [&"crouch", &"crouch_sneak"]:
+			_play(&"crouch_turn", true)
+			_turning = true
+		elif desired == &"jump":
+			_play(&"jump_turn", true)
+			_turning = true
+	# Turn strips are authored from right to left; ordinary frames face right.
+	var turn_matches := (
+		(animation == &"run_turn" and desired in [&"walk", &"jog", &"run"])
+		or (animation == &"crouch_turn" and desired in [&"crouch", &"crouch_sneak"])
+		or (animation == &"jump_turn" and desired == &"jump")
+	)
+	if _turning and not _animation_finished and turn_matches:
+		flip_h = state.Facing > 0
+		_advance_animation(delta)
+		return
+	_turning = false
+	if desired == &"wall_slide":
+		# This source pose faces left, unlike the pack's ordinary right-facing poses.
+		var wall_direction := state.wallSlideDir if state.wallSlideDir != 0 else state.Facing
+		if state.StateMachineState == player.StClimb and player.movement.player_grab.climb_dir != 0:
+			wall_direction = player.movement.player_grab.climb_dir
+		flip_h = wall_direction > 0
+	else:
+		flip_h = state.Facing < 0
+	_play(desired)
+	if desired == &"jump":
+		# Jump strip: launch, rise, apex, fall, landing. Match the actual motion
+		# rather than playing a complete jump on a fixed timer.
+		var pose := 3
+		if _immersed:
+			pose = 1
+		elif grounded:
+			pose = 4
+		elif _air_time < 0.07 and state.Speed.y < -25.0:
+			pose = 0
+		elif state.Speed.y < -25.0:
+			pose = 1
+		elif state.Speed.y < 25.0:
+			pose = 2
+		_set_pose(pose)
+	else:
+		_advance_animation(delta)
+
+
+func _movement_animation(state: PlayerMovementState) -> StringName:
+	if _immersed:
+		return &"jump"
+	if state.StateMachineState == player.StDash:
+		return &"dash"
+	if state.StateMachineState in [player.StClimb, player.StVine]:
+		return &"wall_slide"
+	# Horizontal collision zeroes Speed on only the ticks that attempt a whole
+	# pixel step. Subpixel acceleration between those ticks is not actual walking.
+	if (
+		state.onGround
+		and state.moveX != 0
+		and player.movement.player_collision.wall_contact(state.moveX, 1.0)
+	):
+		return &"crouch" if _ducked or state.Ducking else &"idle"
+	if _ducked or state.Ducking:
+		return &"crouch_sneak" if state.onGround and absf(state.Speed.x) > 1.0 else &"crouch"
+	if not state.onGround:
+		if state.wallSlideDir != 0 and state.Speed.y >= 0:
+			return &"wall_slide"
+		return &"jump"
+	if _landing_left > 0.0 and absf(state.Speed.x) < 1.0:
+		return &"jump"
+	var speed := absf(state.Speed.x)
+	if speed < 1.0:
+		return &"idle"
+	if speed < player.MaxRun * 0.45:
+		return &"walk"
+	if speed < player.MaxRun * 0.85:
+		return &"jog"
+	return &"run"
+
+
+func _play(next: StringName, restart := false) -> void:
+	if not sprite_frames.has_animation(next):
+		next = &"idle"
+	if next == animation and not restart:
+		return
+	animation = next
+	animation_frame = 0
+	_frame_elapsed = 0.0
+	_animation_finished = false
+	_show_frame()
+
+
+func _set_pose(pose: int) -> void:
+	animation_frame = clampi(pose, 0, sprite_frames.get_frame_count(animation) - 1)
+	_frame_elapsed = 0.0
+	_show_frame()
+
+
+func _advance_animation(delta: float) -> void:
+	if _animation_finished:
+		return
+	_frame_elapsed += delta
+	var speed := sprite_frames.get_animation_speed(animation)
+	if speed <= 0.0:
+		return
+	var duration := sprite_frames.get_frame_duration(animation, animation_frame) / speed
+	while _frame_elapsed >= duration:
+		_frame_elapsed -= duration
+		if animation_frame + 1 < sprite_frames.get_frame_count(animation):
+			animation_frame += 1
+		elif sprite_frames.get_animation_loop(animation):
+			animation_frame = 0
+		else:
+			_animation_finished = true
+			break
+		duration = sprite_frames.get_frame_duration(animation, animation_frame) / speed
+	_show_frame()
+
+
+func _show_frame() -> void:
+	if sprite_frames != null and sprite_frames.has_animation(animation):
+		texture = sprite_frames.get_frame_texture(animation, animation_frame)
 
 
 func _update_dress() -> void:
 	if _dress != null:
 		_dress.set_shader_parameter("dress_color", color)
+		_dress.set_shader_parameter(
+			"highlight_color", Color("d8ddfa") if color.b > color.r else Color("faf5d8")
+		)
 	modulate.a = color.a
 
 
 func set_block_tint(active: bool, tint: Color = Color.WHITE, opacity: float = 0.45) -> void:
+	_immersed = active
 	if _dress == null:
 		return
 	_dress.set_shader_parameter("block_tint_enabled", active)
@@ -70,15 +218,9 @@ func set_block_tint(active: bool, tint: Color = Color.WHITE, opacity: float = 0.
 	_dress.set_shader_parameter("block_tint_opacity", opacity)
 
 
-func set_ducked(duck: bool, height_ratio: float = 1.0) -> void:
-	scale = Vector2(
-		_standing_scale.x, _standing_scale.y * height_ratio if duck else _standing_scale.y
-	)
-	# Crouch around the authored feet even when the sprite offset was edited.
-	position = (
-		_standing_position
-		+ Vector2(0, get_rect().end.y * (_standing_scale.y - scale.y)).rotated(rotation)
-	)
+func set_ducked(duck: bool, _height_ratio: float = 1.0) -> void:
+	# Crouch is supplied animation artwork, never a vertically squashed sprite.
+	_ducked = duck
 
 
 func effect_origin() -> Vector2:

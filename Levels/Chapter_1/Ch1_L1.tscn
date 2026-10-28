@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="5_jyf6j"]
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_qregf"]
-[ext_resource type="Shader" uid="uid://b00khmkcujoy1" path="res://Levels/Sandbox/CRT.gdshader" id="8_lnvw1"]
 [ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="8_rmolo"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="9_4de80"]
 [ext_resource type="TileSet" uid="uid://fi1ux6xtsgyb" path="res://Color/PaintedBlocks/BlockBrush.tres" id="9_anj05"]
@@ -16,14 +15,6 @@ size = Vector2(320, 180)
 
 [sub_resource type="RectangleShape2D" id="Door"]
 size = Vector2(8, 72)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nhhs7"]
-shader = ExtResource("8_lnvw1")
-shader_parameter/scanlines = 0.12
-shader_parameter/scanline_size = 8.0
-shader_parameter/mask_strength = 0.08
-shader_parameter/vignette = 0.0
-shader_parameter/brightness = 1.07
 
 [node name="Ch1_L1" type="Node2D" unique_id=812557695]
 
@@ -97,13 +88,6 @@ required_direction = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToL2" unique_id=195223213]
 shape = SubResource("Door")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1430674727]
-material = SubResource("ShaderMaterial_nhhs7")
-offset_left = 6.0
-offset_top = 191.0
-offset_right = 326.0
-offset_bottom = 371.0
 
 [node name="Strawberry" parent="." unique_id=495652042 instance=ExtResource("Strawberry")]
 position = Vector2(96, 48)
