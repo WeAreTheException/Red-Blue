@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bwtesybt2htgu" path="res://Levels/Chapter_1/Ch1_L2.tscn" id="3_7b1f4"]
 [ext_resource type="PackedScene" uid="uid://cikdsjqoi6inm" path="res://Levels/Chapter_1/Ch1_L1.tscn" id="5_1hxrq"]
-[ext_resource type="PackedScene" uid="uid://cor0qh5v2rcal" path="res://Levels/Chapter_1/Ch1_L1B.tscn" id="5_55r17"]
-[ext_resource type="PackedScene" uid="uid://d15qyxqoa4t0v" path="res://Levels/Chapter_1/Ch1_L1A.tscn" id="5_bgjvy"]
+[ext_resource type="PackedScene" uid="uid://cor0qh5v2rcal" path="res://Levels/Chapter_1/Ch1_L3B.tscn" id="5_55r17"]
+[ext_resource type="PackedScene" uid="uid://d15qyxqoa4t0v" path="res://Levels/Chapter_1/Ch1_L1B.tscn" id="5_bgjvy"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_ghrd1"]
 [ext_resource type="PackedScene" uid="uid://dfmuctpme2c72" path="res://Levels/Chapter_1/Ch1_L1C.tscn" id="7_bgjvy"]
 [ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]

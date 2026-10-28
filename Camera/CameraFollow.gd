@@ -38,7 +38,6 @@ const CAMERA_FOLLOW_GROUP: StringName = &"camera_follow"
 
 var player: PlayerRoot = null
 var current_bounds: CameraBounds = null
-var _last_boundary_bounds: CameraBounds = null
 
 var _follow_position: Vector2 = Vector2.ZERO
 
@@ -101,11 +100,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if is_instance_valid(current_bounds):
-		_last_boundary_bounds = current_bounds
 	_update_follow_targets(delta)
 	_advance_follow(delta)
-	_check_room_boundary()
 
 
 func _update_follow_targets(delta: float) -> void:
@@ -168,6 +164,8 @@ func _update_follow_targets(delta: float) -> void:
 
 	if current_bounds.vertical_mode == CameraBounds.VerticalMode.DEAD_ZONE:
 		_update_vertical_target()
+	elif current_bounds.vertical_mode == CameraBounds.VerticalMode.FOLLOW:
+		_vertical_target_y = player.global_position.y
 
 
 func _advance_follow(delta: float) -> void:
@@ -826,27 +824,3 @@ func _find_bounds_for_player() -> CameraBounds:
 
 func _world_deadband(axis: int) -> float:
 	return maxf(0.0, position_deadband_px) / maxf(0.001, absf(camera.zoom[axis]))
-
-
-func _check_room_boundary() -> void:
-	if not camera.enabled or not is_instance_valid(player):
-		return
-	if (
-		_room_transition_locked
-		or _room_transitioning
-		or _destination_bounds_hold
-		or get_tree().paused
-	):
-		return
-	var bounds := current_bounds if is_instance_valid(current_bounds) else _last_boundary_bounds
-	for manager in get_tree().get_nodes_in_group("room_manager"):
-		if manager is RoomManager and manager.player == player:
-			if manager._transitioning:
-				return
-			bounds = manager.get_active_bounds()
-			break
-	if not is_instance_valid(bounds) or not bounds.should_kill_player(player):
-		return
-	var death := player.get_death()
-	if death != null and not death.is_dead:
-		death.die()

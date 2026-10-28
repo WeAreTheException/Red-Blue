@@ -88,6 +88,12 @@ func would_kill(player: PlayerRoot, forced_contact := false) -> bool:
 		for point in polygon.polygon:
 			strip = strip.expand(point)
 		strip = polygon.global_transform * strip
+		# Exempt only spikes mounted on the region currently ejecting the player.
+		# Bodies may contain tiles from several separate blocks, so test each strip.
+		var bridge := player.get_ejection_bridge()
+		var mount_probe := strip.get_center() - facing * 2.0
+		if bridge != null and bridge.is_source_spike(affiliation, mount_probe):
+			continue
 		if hurt.intersects(strip) and (forced_contact or facing.y > -0.5 or feet <= strip.end.y):
 			return true
 	return false

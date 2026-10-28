@@ -65,6 +65,27 @@ var _last_ejection_result: Dictionary = {}
 var _last_travel_speed: float = 0.0
 
 var _ejection_jump_buffer_timer: float = 0.0
+var _ejection_source_regions: Array[Node] = []
+
+
+func set_ejection_sources(regions: Array[Node]) -> void:
+	_ejection_source_regions.assign(regions)
+
+
+func is_source_spike(spike_affiliation: int, world_probe: Vector2) -> bool:
+	if not is_color_transaction_active:
+		return false
+	if _last_ejection_result.get("route", &"NONE") not in [&"UP", &"NUDGE_UP"]:
+		return false
+	for region in _ejection_source_regions:
+		if not is_instance_valid(region) or not region is PaintedColorRegion:
+			continue
+		if region.affiliation != spike_affiliation:
+			continue
+		for rectangle in region.rectangles:
+			if rectangle.has_point(region.to_local(world_probe)):
+				return true
+	return false
 
 
 func _ready() -> void:
@@ -106,6 +127,7 @@ func begin_color_transaction() -> void:
 	_stop_travel_bursts()
 	_last_ejection_result.clear()
 	_last_travel_speed = 0.0
+	_ejection_source_regions.clear()
 	cancel_exit_window()
 
 	var state := player.movement.movement_state
@@ -348,10 +370,10 @@ func finish_color_transaction(had_overlap: bool) -> void:
 	if not is_color_transaction_active:
 		return
 
-	# The swap activates colored spikes after travel. Check them before granting a hop.
+	# Other spikes remain lethal at the exit, before the hop is granted.
+	# CelesteSpike excludes only strips attached to this ejection's source.
 	if had_overlap and _last_ejection_result.get("route", &"NONE") in [&"UP", &"NUDGE_UP"]:
 		CelesteSpike.check_player(player, true)
-
 	if player.get_death().is_dead:
 		_ejection_jump_buffer_timer = 0.0
 

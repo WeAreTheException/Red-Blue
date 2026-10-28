@@ -139,6 +139,7 @@ func _run_color_transaction(previous_color: int, new_color: int) -> void:
 
 			return
 
+		player_ejection_bridge.set_ejection_sources(overlapping)
 		await player_ejection_bridge.apply_position_correction(ejection_result)
 
 		for reactive in overlapping:

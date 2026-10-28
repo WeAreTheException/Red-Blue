@@ -17,13 +17,6 @@ enum VerticalMode { LOCKED, DEAD_ZONE, FOLLOW }
 
 @export var vertical_mode: VerticalMode = VerticalMode.DEAD_ZONE
 
-@export_group("Room Boundary")
-
-@export var kill_outside_room: bool = true
-
-# Optional world-space allowance beyond the authored playable rectangle.
-@export_range(0.0, 64.0, 1.0) var boundary_margin: float = 0.0
-
 @export_group("Horizontal Step")
 
 # How far the player can move from the current
@@ -147,15 +140,3 @@ func _find_bounds_shape() -> CollisionShape2D:
 			return child as CollisionShape2D
 
 	return null
-
-
-func should_kill_player(player: PlayerRoot) -> bool:
-	if not kill_outside_room or player == null:
-		return false
-	var collider := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if collider == null or not collider.shape is RectangleShape2D:
-		return false
-	var size := (collider.shape as RectangleShape2D).size
-	var body := collider.global_transform * Rect2(-size * 0.5, size)
-	# A head or foot crossing the edge is allowed; the body must fully leave.
-	return not get_global_rect().grow(boundary_margin).intersects(body, true)
