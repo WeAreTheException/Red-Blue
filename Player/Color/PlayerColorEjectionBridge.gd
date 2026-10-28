@@ -42,10 +42,6 @@ signal ejection_debug_changed(
 
 @export_range(0.0, 0.5, 0.01) var ejection_jump_window: float = 0.10
 
-@export_group("Ejection Hazard Protection")
-
-@export var ejection_hazard_grace_time: float = 0.08
-
 var player: PlayerRoot = null
 
 var is_color_transaction_active: bool = false
@@ -60,9 +56,6 @@ var _last_ejection_result: Dictionary = {}
 var _last_travel_speed: float = 0.0
 
 var _ejection_jump_buffer_timer: float = 0.0
-
-var _ejection_hazard_protected: bool = false
-var _ejection_hazard_grace_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -90,13 +83,6 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if _ejection_jump_buffer_timer > 0.0:
 		_ejection_jump_buffer_timer = maxf(0.0, _ejection_jump_buffer_timer - delta)
-
-	if _ejection_hazard_grace_timer > 0.0:
-		_ejection_hazard_grace_timer -= delta
-
-		if _ejection_hazard_grace_timer <= 0.0:
-			_ejection_hazard_protected = false
-			_ejection_hazard_grace_timer = 0.0
 
 
 func begin_color_transaction() -> void:
@@ -152,8 +138,6 @@ func cancel_color_transaction() -> void:
 
 	_ejection_jump_buffer_timer = 0.0
 
-	_clear_ejection_hazard_protection()
-
 	_restore_player_physics()
 
 	is_color_transaction_active = false
@@ -203,8 +187,6 @@ func apply_position_correction(result: Dictionary) -> void:
 	ejection_debug_changed.emit(true, &"UP", route, int(distance), false)
 
 	# Freeze at the trigger, before even the initial fit correction moves us.
-	_ejection_hazard_protected = true
-	_ejection_hazard_grace_timer = 0.0
 	await _play_ejection_hitstop(ejection_hitstop_time)
 	if not is_instance_valid(player) or not is_color_transaction_active:
 		return
@@ -227,7 +209,11 @@ func apply_position_correction(result: Dictionary) -> void:
 	while remaining > 0.0:
 		await get_tree().physics_frame
 
-		if player == null:
+		if not is_instance_valid(player) or not is_color_transaction_active:
+			_stop_travel_bursts(true)
+			return
+		if player.get_death().is_dead:
+			_stop_travel_bursts(true)
 			return
 
 		var delta := get_physics_process_delta_time()
@@ -253,7 +239,12 @@ func apply_position_correction(result: Dictionary) -> void:
 				desired_x = (player.global_position.x)
 				_horizontal_speed = 0.0
 
-		player.global_position = Vector2(desired_x, player.global_position.y - movement_amount)
+		player.movement.movement_state.Speed = Vector2(_horizontal_speed, -travel_speed)
+		player.velocity = player.movement.movement_state.Speed
+		player.global_position.x = desired_x
+		if not _move_ejection_up(movement_amount):
+			_stop_travel_bursts(true)
+			return
 		if bursts != null:
 			bursts.call(&"advance_travel", delta)
 
@@ -305,7 +296,7 @@ func _controlled_horizontal_speed(speed: float, delta: float = 0.0) -> float:
 
 
 func bridge_horizontal_move_blocked(
-	horizontal_offset: Vector2, remaining_up_distance: float
+	horizontal_offset: Vector2, _remaining_up_distance: float
 ) -> bool:
 	if player == null:
 		return true
@@ -313,13 +304,26 @@ func bridge_horizontal_move_blocked(
 	if route_blocked_by_active_world(horizontal_offset):
 		return true
 
-	# Only allow steering to an X position
-	# where the rest of the upward route
-	# is still clear.
-	if route_blocked_by_active_world_from(horizontal_offset, Vector2.UP * remaining_up_distance):
-		return true
-
 	return false
+
+
+func _move_ejection_up(distance: float) -> bool:
+	# Check every world pixel so thin hazard strips cannot be skipped at high speed.
+	var remaining := distance
+	while remaining > 0.0:
+		CelesteSpike.check_player(player, true)
+		if player.get_death().is_dead:
+			return false
+		var step := minf(1.0, remaining)
+		var hit := player.move_and_collide(Vector2.UP * step)
+		if hit != null:
+			player.get_death().die()
+			return false
+		CelesteSpike.check_player(player, true)
+		if player.get_death().is_dead:
+			return false
+		remaining -= step
+	return true
 
 
 func finish_color_transaction(had_overlap: bool) -> void:
@@ -330,16 +334,19 @@ func finish_color_transaction(had_overlap: bool) -> void:
 	if not is_color_transaction_active:
 		return
 
-	if player_death != null and player_death.is_dead:
-		_ejection_jump_buffer_timer = 0.0
+	# The swap activates colored spikes after travel. Check them before granting a hop.
+	if had_overlap and _last_ejection_result.get("route", &"NONE") in [&"UP", &"NUDGE_UP"]:
+		CelesteSpike.check_player(player, true)
 
-		_clear_ejection_hazard_protection()
+	if player.get_death().is_dead:
+		_ejection_jump_buffer_timer = 0.0
 
 		_restore_player_physics()
 
 		is_color_transaction_active = false
 
 		_last_ejection_result.clear()
+		ejection_debug_changed.emit(false, &"NONE", &"NONE", 0, false)
 
 		return
 
@@ -383,16 +390,12 @@ func finish_color_transaction(had_overlap: bool) -> void:
 			try_exit_jump()
 		player.velocity = state.Speed
 
-		_start_ejection_hazard_grace()
-
 	else:
 		state.Speed = (_pre_speed)
 
 		state.StateMachineState = (_pre_state_machine_state)
 
 		state.LiftBoost = (_pre_lift_boost)
-
-		_clear_ejection_hazard_protection()
 
 	if route != &"UP" and route != &"NUDGE_UP":
 		_refresh_jump_input_memory()
@@ -423,36 +426,6 @@ func route_blocked_by_active_world(offset: Vector2) -> bool:
 		return true
 
 	return player.test_move(player.global_transform, offset)
-
-
-func route_blocked_by_active_world_from(start_offset: Vector2, movement_offset: Vector2) -> bool:
-	if player == null:
-		return true
-
-	var test_transform: Transform2D = player.global_transform
-
-	test_transform.origin += (start_offset)
-
-	return player.test_move(test_transform, movement_offset)
-
-
-func is_hazard_protected() -> bool:
-	return _ejection_hazard_protected
-
-
-func _start_ejection_hazard_grace() -> void:
-	if ejection_hazard_grace_time <= 0.0:
-		_clear_ejection_hazard_protection()
-		return
-
-	_ejection_hazard_protected = true
-
-	_ejection_hazard_grace_timer = (ejection_hazard_grace_time)
-
-
-func _clear_ejection_hazard_protection() -> void:
-	_ejection_hazard_protected = false
-	_ejection_hazard_grace_timer = 0.0
 
 
 func _refresh_jump_input_memory() -> void:

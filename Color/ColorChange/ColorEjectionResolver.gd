@@ -175,9 +175,7 @@ func _find_fitted_up_route(
 				if _overlaps_any_pending(bridge, pending_reactives, final_offset):
 					continue
 
-				if bridge.route_blocked_by_active_world_from(nudge_offset, up_offset):
-					continue
-
+				# Solids and spikes do not veto ejection. Travel resolves lethal contact.
 				if nudge_offset == Vector2.ZERO:
 					return {
 						"success": true,

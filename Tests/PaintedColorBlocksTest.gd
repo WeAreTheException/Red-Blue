@@ -166,7 +166,7 @@ func run() -> void:
 		not player.movement.player_collision.solid_at(Vector2.ZERO), "ejected player is not trapped"
 	)
 	park(Vector2(-144, 72))
-	check(await change_to(ColorState.PlayerColor.RED), "prepare rollback")
+	check(await change_to(ColorState.PlayerColor.RED), "prepare lethal ejection")
 	var ceiling := StaticBody2D.new()
 	ceiling.collision_layer = 2
 	var shape := CollisionShape2D.new()
@@ -178,17 +178,27 @@ func run() -> void:
 	room.add_child(ceiling)
 	await get_tree().physics_frame
 	park(Vector2(-48, 64))
-	check(not await change_to(ColorState.PlayerColor.BLUE), "blocked ejection rolls back")
+	var death_count := [0]
+	var died := func(): death_count[0] += 1
+	player.get_death().death_started.connect(died)
+	check(await change_to(ColorState.PlayerColor.BLUE), "ceiling does not cancel the color switch")
+	check(death_count[0] == 1, "blocked ejection kills on ceiling contact")
+	player.get_death().death_started.disconnect(died)
 	check(
-		system.color_state.current_color == ColorState.PlayerColor.RED,
-		"rollback preserves previous color"
+		system.color_state.current_color == ColorState.PlayerColor.BLUE,
+		"lethal ejection still commits requested color"
 	)
 	check(
-		not blue.regions[0].is_active and red.regions[0].is_active,
-		"rollback restores block collision states"
+		blue.regions[0].is_active and not red.regions[0].is_active,
+		"lethal ejection commits block collision states"
 	)
-	check(not player.get_ejection_bridge().is_color_transaction_active, "rollback releases player")
+	check(
+		not player.get_ejection_bridge().is_color_transaction_active,
+		"lethal ejection releases transaction"
+	)
 	ceiling.queue_free()
+	if player.get_death().is_dead:
+		await player.get_death().respawn_finished
 	park(Vector2(-144, 72))
 	blue.set_cell(Vector2i(17, 8), 0, Vector2i.ZERO)
 	blue.set_cell(Vector2i(18, 9), 0, Vector2i.ZERO)

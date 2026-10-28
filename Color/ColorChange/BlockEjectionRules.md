@@ -30,7 +30,14 @@ Neutral produces a vertical jump and never substitutes facing direction.
 
 Dash, death/respawn, or expiry cancels the exit jump window. Failed transactions
 restore the original movement; swaps without ejection keep existing behavior.
-Hazard protection during travel and its short exit grace remain in place.
+Upward routes are not rejected or shifted sideways to avoid overhead solids or
+spikes. Upward travel uses collision sweeps: hitting a solid ceiling kills the
+player instead of passing through it. Active spike strips kill on contact during
+forced upward travel, including contact from the back; the usual directional
+spike rules remain unchanged during ordinary movement. There is no ejection
+hazard immunity or exit grace. Inactive colored hazards remain harmless.
+Horizontal steering still respects immediate walls, but does not look ahead to
+avoid a ceiling. Death ends forced travel and does not grant the exit hop/jump.
 
 Tune Ejection Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
 Use the player's Jump Speed / Jump H Boost to tune the ordinary exit jump.

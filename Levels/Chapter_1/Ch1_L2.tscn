@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://bwtesybt2htgu"]
 
-[ext_resource type="TileSet" path="res://Environment/Tiles/SolidTerrain.tres" id="SolidCollision"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="3_76m0i"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="3_nohu4"]
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="4_nohu4"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_r0icx"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="6_3wpvx"]
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="Exit"]
+[ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="SolidCollision"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nohu4"]
 size = Vector2(552, 180)
@@ -71,9 +71,9 @@ spawn_id = &"from_left"
 position = Vector2(4, 124)
 collision_layer = 0
 script = ExtResource("Exit")
+destination_room_name = &"Ch1_L1"
 destination_spawn_id = &"from_right"
 required_direction = 1
-destination_room_name = &"Ch1_L1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToL1" unique_id=168130763]
 shape = SubResource("Door")

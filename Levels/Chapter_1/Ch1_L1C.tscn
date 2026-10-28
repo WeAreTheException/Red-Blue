@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dfmuctpme2c72"]
 
-[ext_resource type="TileSet" path="res://Environment/Tiles/SolidTerrain.tres" id="1_h15hf"]
+[ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="1_h15hf"]
 [ext_resource type="TileSet" uid="uid://fi1ux6xtsgyb" path="res://Color/PaintedBlocks/BlockBrush.tres" id="2_7wcd7"]
 [ext_resource type="Script" uid="uid://ccsoqld806wu0" path="res://Color/PaintedBlocks/PaintedColorLayer.gd" id="3_6d0v6"]
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="4_utaiy"]

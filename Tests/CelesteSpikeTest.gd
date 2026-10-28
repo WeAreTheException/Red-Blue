@@ -96,12 +96,10 @@ func run() -> void:
 	check(up.would_kill(player), "next pixel reaches spike hurtbox")
 	var bridge := player.get_ejection_bridge()
 	ColorSystemRoot.instance.player_ejection_bridge = bridge
-	bridge._ejection_hazard_protected = true
+	bridge.begin_color_transaction()
 	up._try_hit_player(player)
-	check(not player.get_death().is_dead, "ejection protection preserved")
-	bridge._clear_ejection_hazard_protection()
-	up._try_hit_player(player)
-	check(player.get_death().is_dead, "stationary overlap triggers real death")
+	check(player.get_death().is_dead, "color transaction gives no spike immunity")
+	bridge.finish_color_transaction(false)
 	await player.get_death().respawn_finished
 	player.set_physics_process(false)
 	check(player.player_visual.visible, "spike death restores character art")

@@ -71,7 +71,7 @@ func facing_direction() -> Vector2:
 	return Vector2(0.0, signf(axis.y))
 
 
-func would_kill(player: PlayerRoot) -> bool:
+func would_kill(player: PlayerRoot, forced_contact := false) -> bool:
 	if not hostile or not is_active or player == null or player.movement == null:
 		return false
 	var state := player.movement.movement_state
@@ -79,7 +79,7 @@ func would_kill(player: PlayerRoot) -> bool:
 		return false
 	var facing := facing_direction()
 	# Inclusive zero, no epsilon, and actual player Speed (not input or carry).
-	if state.Speed.dot(facing) > 0.0:
+	if not forced_contact and state.Speed.dot(facing) > 0.0:
 		return false
 	var hurt := player_rect(player, true)
 	var feet := player_rect(player, false).end.y
@@ -88,7 +88,7 @@ func would_kill(player: PlayerRoot) -> bool:
 		for point in polygon.polygon:
 			strip = strip.expand(point)
 		strip = polygon.global_transform * strip
-		if hurt.intersects(strip) and (facing.y > -0.5 or feet <= strip.end.y):
+		if hurt.intersects(strip) and (forced_contact or facing.y > -0.5 or feet <= strip.end.y):
 			return true
 	return false
 
@@ -98,9 +98,9 @@ func _try_hit_player(player: PlayerRoot, _incoming_speed: Vector2 = Vector2.INF)
 		_hit_player(player)
 
 
-static func check_player(player: PlayerRoot) -> void:
+static func check_player(player: PlayerRoot, forced_contact := false) -> void:
 	# PlayerCollider in Celeste evaluates after player movement. Do not wait
 	# for the next physics broad-phase update to notice a newly entered strip.
 	for spike in player.get_tree().get_nodes_in_group("spike_hazards"):
-		if spike is CelesteSpike:
-			spike._try_hit_player(player)
+		if spike is CelesteSpike and spike.would_kill(player, forced_contact):
+			spike._hit_player(player)

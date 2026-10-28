@@ -102,13 +102,13 @@ func run() -> void:
 	await get_tree().physics_frame
 	var bridge := player.get_ejection_bridge()
 	ColorSystemRoot.instance.player_ejection_bridge = bridge
-	bridge._ejection_hazard_protected = true
-	bridge._ejection_hazard_grace_timer = 1.0
+	bridge.begin_color_transaction()
 	player.position = Vector2(0, -12)
 	player.movement.movement_state.Speed.y = 120
 	player.movement.player_collision.MoveVExact(20)
-	check(deaths == 0, "color-ejection grace still protects solid contact")
-	bridge._clear_ejection_hazard_protection()
+	check(deaths == 1, "color ejection does not protect against lethal solid contact")
+	bridge.finish_color_transaction(true)
+	await finish_death()
 	await fresh()
 	hostile_body(PI * 0.5)
 	await get_tree().physics_frame
