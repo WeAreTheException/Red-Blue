@@ -75,13 +75,30 @@ func _surface(wall: bool = false) -> String:
 			continue
 		var body: Object = hit.collider
 		if body is TileMapLayer:
-			var layer := body as TileMapLayer
-			var cell := layer.local_to_map(layer.to_local(hit.position + direction * 0.5))
-			var data := layer.get_cell_tile_data(cell)
-			if data != null and layer.tile_set.get_custom_data_layer_by_name("surface") >= 0:
-				var material := str(data.get_custom_data("surface"))
-				if SURFACES.has(material):
-					return SURFACES[material]
+			# Physics quadrants merge tile bodies. Resolve at the contact point,
+			# and prefer the visually upper layer when authored grounds overlap.
+			var point := PhysicsPointQueryParameters2D.new()
+			point.position = hit.position + direction * 0.5
+			point.collision_mask = player.collision_mask
+			point.exclude = [player.get_rid()]
+			var chosen: TileMapLayer = null
+			var material := ""
+			for contact in player.get_world_2d().direct_space_state.intersect_point(point, 32):
+				var layer := contact.collider as TileMapLayer
+				if layer == null or layer.tile_set.get_custom_data_layer_by_name("surface") < 0:
+					continue
+				var cell := layer.local_to_map(layer.to_local(point.position))
+				var data := layer.get_cell_tile_data(cell)
+				if data == null:
+					continue
+				var surface := str(data.get_custom_data("surface"))
+				if not SURFACES.has(surface):
+					continue
+				if chosen == null or layer.z_index > chosen.z_index or (layer.z_index == chosen.z_index and layer.is_greater_than(chosen)):
+					chosen = layer
+					material = surface
+			if chosen != null:
+				return SURFACES[material]
 		if body is PaintedColorRegion:
 			return "02_dreamblockactive"
 	return "01_brick"

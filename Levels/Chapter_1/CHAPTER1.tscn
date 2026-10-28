@@ -25,7 +25,7 @@ position = Vector2(872, -184)
 position = Vector2(1504, -600)
 
 [node name="Ch1_L4B" parent="." unique_id=1595032869 instance=ExtResource("7_bgjvy")]
-position = Vector2(880, -376)
+position = Vector2(1183, -400)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
 stream = ExtResource("5_ghrd1")
