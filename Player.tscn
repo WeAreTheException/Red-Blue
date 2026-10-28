@@ -13,6 +13,8 @@ position = Vector2(0, -6.2500005)
 
 [node name="PlayerColorEjectionBridge" parent="Color" parent_id_path=PackedInt32Array(1115754549) index="1" unique_id=1092228563]
 travel_acceleration = 400.0
+ejection_jump_window = 0.2
+exit_jump_v_boost = 60.0
 
 [node name="Dash" parent="SFX" parent_id_path=PackedInt32Array(1936697543) index="0" unique_id=843461466]
 volume_db = 10.0

@@ -46,6 +46,10 @@ var _travel_effects_active := false
 @export_group("Exit Hop And Jump")
 
 @export_range(0.0, 0.5, 0.01) var ejection_jump_window: float = 0.10
+## Extra horizontal speed on the single exit jump, added after ordinary Jump H Boost.
+@export_range(0.0, 100.0, 1.0) var exit_jump_h_boost: float = 20.0
+## Extra upward speed on the exit jump; positive values increase jump height.
+@export_range(0.0, 100.0, 1.0) var exit_jump_v_boost: float = 15.0
 
 var player: PlayerRoot = null
 
@@ -519,10 +523,13 @@ func try_exit_jump() -> bool:
 	if not state.jump_pressed or not player.movement.player_posture.set_ducking(false):
 		return false
 	state.Speed.x = _controlled_horizontal_speed(state.Speed.x)
-	# Dream-block style: grant a jump opportunity, then use the ordinary
-	# authored jump (including its +JumpHBoost only with directional input).
+	# Dream-block style: add a fixed directional boost to the authored jump.
+	# Neutral input stays vertical; consuming the window prevents repeated boosts.
 	state.moveX = int(signf(Input.get_axis(ACTION_LEFT, ACTION_RIGHT)))
 	player.movement.player_jump.Jump()
+	state.Speed.x += exit_jump_h_boost * state.moveX
+	state.Speed.y -= exit_jump_v_boost
+	state.varJumpSpeed = state.Speed.y
 	exit_phase = ExitPhase.BLOCK_JUMP
 	_exit_window_left = 0.0
 	player.velocity = state.Speed

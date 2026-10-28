@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="7_03upu"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="8_qcq1f"]
 [ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="9_xq3nn"]
-[ext_resource type="PackedScene" uid="uid://cf726x1fn61kt" path="res://Environment/Tiles/Adve/map.tmx" id="10_xq3nn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pftuc"]
 size = Vector2(320, 180)
@@ -92,5 +91,3 @@ required_direction = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToL2" unique_id=195223213]
 shape = SubResource("Door")
-
-[node name="ExampleMap" parent="." unique_id=1995508446 instance=ExtResource("10_xq3nn")]

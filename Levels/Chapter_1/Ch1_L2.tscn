@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="4_nohu4"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_r0icx"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="6_3wpvx"]
+[ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="8_73dfn"]
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="Exit"]
 [ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="SolidCollision"]
 
@@ -77,3 +78,6 @@ required_direction = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToL1" unique_id=168130763]
 shape = SubResource("Door")
+
+[node name="TemporaryPlatforms" parent="." unique_id=490269471 instance=ExtResource("8_73dfn")]
+tile_map_data = PackedByteArray("AAAuAAcAAAAAAAAAAAAvAAcAAAAAAAAAAAAqAAsAAAAAAAAAAAArAAsAAAAAAAAAAAAtAAcAAAAAAAAAAAApAAsAAAAAAAAAAAA=")

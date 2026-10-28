@@ -24,7 +24,11 @@ early presses expire normally rather than staying latched throughout travel.
 
 The exit jump uses the player's ordinary jump routine: Jump Speed, variable jump
 height, Jump H Boost with directional input, and normal platform lift rules.
-There is no special 260 horizontal launch, entry-speed tier, or repeated boost.
+Exit Jump H Boost adds another 20 horizontal speed in the held direction, once
+per exit jump. Exit Jump V Boost adds 15 upward speed, including with neutral
+input. Variable jump height uses the boosted speed, so holding/releasing jump
+still controls the rise. Both are fixed additions, not multipliers. There is no special
+260 horizontal launch, entry-speed tier, or repeated boost.
 Normal, full-speed and fast entries all get that same controllable jump.
 Neutral produces a vertical jump and never substitutes facing direction.
 
@@ -40,7 +44,9 @@ Horizontal steering still respects immediate walls, but does not look ahead to
 avoid a ceiling. Death ends forced travel and does not grant the exit hop/jump.
 
 Tune Ejection Hitstop Time and Ejection Jump Window on PlayerColorEjectionBridge.
-Use the player's Jump Speed / Jump H Boost to tune the ordinary exit jump.
+Tune Exit Jump H Boost (default 20) and Exit Jump V Boost (default 15) on
+the same bridge. Larger positive V values jump higher; zero disables that extra
+boost. The ordinary Jump Speed remains the base for exit and regular jumps.
 Instance overrides take priority; Player.tscn currently sets travel acceleration 400.
 
 ## Ejection audio
