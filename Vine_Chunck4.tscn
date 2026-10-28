@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c7y621mfx3o22"]
 
-[ext_resource type="PackedScene" path="res://Player/Player.tscn" id="PlayerScene"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="1_4fml5"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="1_pnm65"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="3_84a1s"]
@@ -9,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bta8p4lk11qdy" path="res://Environment/Platform/BlueSpikeSpike.png" id="23_54aa1"]
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="24_y6v66"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="25_cowjx"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="PlayerScene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01xxr"]
 size = Vector2(556, 180)
@@ -37,18 +36,11 @@ metadata/_edit_lock_ = true
 
 [node name="Player2" parent="." unique_id=11131634 node_paths=PackedStringArray("respawn_point") instance=ExtResource("PlayerScene")]
 top_level = true
-z_index = 10
-position = Vector2(-56, -24)
-collision_mask = 2
+position = Vector2(-96, 72)
 respawn_point = NodePath("../Spawn")
 
-[node name="PlayerColorEjectionBridge" parent="Player2/Color"]
-travel_acceleration = 2000.0
-exit_speed = 200.0
-lift_boost_cap = 20.0
-
 [node name="Spawn" type="Node2D" parent="." unique_id=1170315573]
-position = Vector2(-56, -24)
+position = Vector2(-96, 72)
 
 [node name="Area2D" type="Area2D" parent="Spawn" unique_id=1695351515]
 script = ExtResource("3_84a1s")

@@ -76,6 +76,13 @@ func update(delta: float) -> void:
 	player_collision.update_wall_speed_retention(delta)
 	player_grab.update_hop()
 
+	# Held grab can catch a vine during ordinary movement or an active dash.
+	if (
+		movement_state.StateMachineState in [player.StNormal, player.StDash]
+		and player_vine.CanGrab()
+	):
+		player_vine.StartGrab()
+
 	match movement_state.StateMachineState:
 		player.StNormal:
 			_normal_update(delta)
@@ -123,6 +130,8 @@ func update(delta: float) -> void:
 
 
 func _build_movement_runtime() -> void:
+	if player_vine != null:
+		player_vine.ForceDetach(false)
 	if player_posture != null:
 		player_posture.reset()
 	var exit_bridge := player.get_ejection_bridge()
@@ -180,6 +189,8 @@ func _build_movement_runtime() -> void:
 
 
 func _normal_update(delta: float) -> void:
+	if player_vine.try_release_jump():
+		return
 	var exit_bridge := player.get_ejection_bridge()
 	if exit_bridge != null and exit_bridge.try_exit_jump():
 		return
@@ -193,10 +204,6 @@ func _normal_update(delta: float) -> void:
 	player_posture.update_normal()
 	if movement_state.wasOnGround and not movement_state.onGround and movement_state.Speed.y >= 0.0:
 		movement_state.Speed.y = minf(movement_state.Speed.y, player_platform.lift_boost.y)
-	if player_vine.CanGrab():
-		player_vine.StartGrab()
-		return
-
 	if player_grab.CanGrab():
 		player_grab.StartGrab()
 		return

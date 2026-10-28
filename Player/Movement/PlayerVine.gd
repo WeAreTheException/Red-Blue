@@ -1,23 +1,20 @@
 extends RefCounted
 class_name PlayerVine
 
-const GRAB_SIDE_EPSILON: float = 1.0
-const GRAB_SPEED_EPSILON: float = 1.0
-
 var player: PlayerRoot
 var movement: PlayerMovement
 var state: PlayerMovementState
 var dash: PlayerDash
-
-var candidate_vine: VineSwing = null
-var active_vine: VineSwing = null
-
-var _candidate_inside: bool = false
+var candidate_vine: VineSwing
+var active_vine: VineSwing
+var _grab_distance: float = 0.0
 var _grab_grace_timer: float = 0.0
-
+var _grab_buffer_timer: float = 0.0
 var _regrab_lock_timer: float = 0.0
-
-var _grab_sequence_running: bool = false
+var _release_jump_timer: float = 0.0
+var _attach_left: float = 0.0
+var _grab_was_down: bool = false
+var _locked_vine: WeakRef
 
 
 func setup(
@@ -32,336 +29,181 @@ func setup(
 	dash = source_dash
 
 
+func _hand_offset() -> Vector2:
+	# Follow the authored collider and player scale, not an assumed sprite size.
+	var posture := movement.player_posture
+	var local_hand := (
+		posture.normal_position
+		+ posture.collider.transform.basis_xform(Vector2(0, -posture.normal_shape.size.y * 0.3))
+	)
+	return player.global_transform.basis_xform(local_hand)
+
+
 func update_grace(delta: float) -> void:
-	if _regrab_lock_timer > 0.0:
-		_regrab_lock_timer = maxf(0.0, _regrab_lock_timer - delta)
-
-	if _candidate_inside:
-		return
-
-	if _grab_grace_timer <= 0.0:
-		return
-
-	_grab_grace_timer -= delta
-
-	if _grab_grace_timer <= 0.0:
-		_grab_grace_timer = 0.0
-
-		if active_vine == null:
-			candidate_vine = null
-
-
-func enter_vine_area(vine: VineSwing) -> void:
-	candidate_vine = vine
-
-	_candidate_inside = true
-
-	_grab_grace_timer = (player.VineGrabGraceTime)
-
-
-func exit_vine_area(vine: VineSwing) -> void:
-	if candidate_vine != vine:
-		return
-
-	_candidate_inside = false
-
-	_grab_grace_timer = (player.VineGrabGraceTime)
+	_regrab_lock_timer = maxf(0.0, _regrab_lock_timer - delta)
+	_release_jump_timer = maxf(0.0, _release_jump_timer - delta)
+	_grab_grace_timer = maxf(0.0, _grab_grace_timer - delta)
+	_grab_buffer_timer = maxf(0.0, _grab_buffer_timer - delta)
+	if state.grab_check and not _grab_was_down:
+		_grab_buffer_timer = player.VineGrabGraceTime
+	_grab_was_down = state.grab_check
+	if is_instance_valid(active_vine):
+		if state.StateMachineState == player.StVine:
+			return
+		active_vine.release(player)
+	active_vine = null
+	var hand := player.global_position + _hand_offset()
+	var nearest: VineSwing = null
+	var nearest_gap := INF
+	for node in player.get_tree().get_nodes_in_group("swing_vines"):
+		var vine := node as VineSwing
+		var distance := vine.closest_distance(hand)
+		var gap := hand.distance_to(vine.grab_point(distance))
+		if gap <= vine.grab_radius and gap < nearest_gap:
+			nearest = vine
+			nearest_gap = gap
+	if nearest != null:
+		candidate_vine = nearest
+		_grab_grace_timer = player.VineGrabGraceTime
+	elif _grab_grace_timer <= 0.0:
+		candidate_vine = null
 
 
 func CanGrab() -> bool:
-	if _regrab_lock_timer > 0.0:
+	if is_instance_valid(active_vine):
 		return false
-
-	if active_vine != null:
+	if not is_instance_valid(candidate_vine) or _grab_grace_timer <= 0.0:
 		return false
-
-	if candidate_vine == null:
+	if (
+		_regrab_lock_timer > 0.0
+		and _locked_vine != null
+		and _locked_vine.get_ref() == candidate_vine
+	):
 		return false
-
-	if not is_instance_valid(candidate_vine):
-		candidate_vine = null
+	if not state.grab_check and _grab_buffer_timer <= 0.0:
 		return false
-
-	if not _candidate_inside and _grab_grace_timer <= 0.0:
+	if state.StateMachineState == player.StDash and state.dashPending:
 		return false
-
-	if not state.grab_check:
+	var hand := player.global_position + _hand_offset()
+	var point := candidate_vine.grab_point(candidate_vine.closest_distance(hand))
+	# Time grace cannot teleport a fast player back across the room.
+	if hand.distance_to(point) > candidate_vine.grab_radius + 8.0:
 		return false
-
-	# Do not let the vine magnetically re-grab
-	# the player while the player is travelling
-	# horizontally AWAY from it.
-	if not _is_moving_toward_candidate_vine():
-		return false
-
-	return true
+	return (
+		movement.player_posture.can_stand()
+		and not player.test_move(player.global_transform, point - hand)
+	)
 
 
 func StartGrab() -> int:
-	if candidate_vine == null:
+	if not is_instance_valid(candidate_vine):
 		return player.StNormal
-
 	active_vine = candidate_vine
-
-	state.StateMachineState = (player.StVine)
-
-	state.Ducking = false
+	_grab_distance = active_vine.closest_distance(player.global_position + _hand_offset())
+	active_vine.attach(player, state.Speed, _grab_distance)
+	active_vine.set_control(state.moveX)
+	movement.player_posture.set_ducking(false)
+	movement.player_grab.cancel_hop()
+	var bridge := player.get_ejection_bridge()
+	if bridge != null:
+		bridge.cancel_exit_window()
+	state.StateMachineState = player.StVine
+	state.Speed = Vector2.ZERO
 	state.AutoJump = false
-
-	var entry_velocity_x: float = state.Speed.x
-
-	state.Speed = (Vector2.ZERO)
-
+	state.varJumpTimer = 0.0
+	state.jumpGraceTimer = 0.0
+	state.dashAttackTimer = 0.0
+	state.dashPending = false
+	state.wavedashJumpTimer = 0.0
+	state.ultraDashEligible = false
+	state.ultraGroundGraceTimer = 0.0
+	state.forceMoveXTimer = 0.0
 	state.onGround = false
-
-	state.movement_phase = (&"VINE")
-
+	movement.player_collision.xRemainder = 0.0
+	movement.player_collision.yRemainder = 0.0
+	_attach_left = player.VineAttachTime
+	_release_jump_timer = 0.0
+	_grab_buffer_timer = 0.0
+	state.movement_phase = &"VINE"
 	movement.emit_movement_state(&"VINE")
-
-	_begin_grab_sequence(entry_velocity_x)
-
 	return player.StVine
 
 
-func VineUpdate(_delta: float) -> int:
-	if active_vine == null:
-		return ForceDetach(false)
-
+func VineUpdate(delta: float) -> int:
 	if not is_instance_valid(active_vine):
 		active_vine = null
-
 		return ForceDetach(false)
-
-	# Initial vine grab hitstop / lerp.
-	if _grab_sequence_running:
-		state.Speed = Vector2.ZERO
-		state.onGround = false
-
-		return player.StVine
-
-	# JUMP wins over GRAB.
 	if state.jump_pressed:
 		return _detach_with_exit(true)
-
-	# Released GRAB.
 	if not state.grab_check:
 		return _detach_with_exit(false)
-
-	# DASH while remaining attached.
 	if dash.CanDash():
-		_vine_dash()
-
-	# Follow vine endpoint.
-	player.global_position = (active_vine.end_point.global_position)
-
-	state.Speed = (Vector2.ZERO)
-
+		# Dash leaves the vine and uses the ordinary dash; it never pins you to it.
+		ForceDetach(false)
+		return dash.StartDash()
+	active_vine.set_control(state.moveX)
+	_grab_distance = clampf(
+		_grab_distance + state.moveY * active_vine.climb_speed * delta, 12.0, active_vine.length
+	)
+	active_vine.set_grip_distance(_grab_distance)
+	var target := active_vine.grab_point(_grab_distance) - _hand_offset()
+	var motion := target - player.global_position
+	if _attach_left > 0.0:
+		motion *= minf(1.0, delta / maxf(delta, _attach_left))
+		_attach_left = maxf(0.0, _attach_left - delta)
+	# Swept movement, including during attach: vines cannot pull bodies through walls.
+	var steps := maxi(1, ceili(motion.length()))
+	for step in steps:
+		if player.move_and_collide(motion / steps) != null:
+			return _detach_with_exit(false)
+		CelesteSpike.check_player(player)
+		if player.get_death().is_dead:
+			return ForceDetach(false)
+	state.Speed = Vector2.ZERO
 	state.onGround = false
-
 	return player.StVine
 
 
 func ForceDetach(use_exit_velocity: bool) -> int:
-	_grab_sequence_running = false
-
-	if use_exit_velocity and active_vine != null and is_instance_valid(active_vine):
-		_apply_exit_velocity()
-
+	if use_exit_velocity and is_instance_valid(active_vine):
+		state.Speed = active_vine.release_velocity(_grab_distance, state.moveX)
 	else:
-		state.Speed = (Vector2.ZERO)
-
+		state.Speed = Vector2.ZERO
+	if is_instance_valid(active_vine):
+		active_vine.release(player)
+		_locked_vine = weakref(active_vine)
 	active_vine = null
-
-	state.StateMachineState = (player.StNormal)
-
+	_regrab_lock_timer = player.VineJumpRegrabLockTime
+	state.StateMachineState = player.StNormal
 	return player.StNormal
 
 
 func _detach_with_exit(from_jump: bool) -> int:
-	_apply_exit_velocity()
-
-	# Jumping gives a small extra upward boost.
+	ForceDetach(true)
+	state.Speed.x = clampf(state.Speed.x, -player.VineExitHSpeed, player.VineExitHSpeed)
+	_release_jump_timer = player.VineGrabGraceTime
 	if from_jump:
-		movement.player_input.consume_jump()
-		state.Speed.y += (player.VineJumpBoostY)
-
-		# Prevent instantly grabbing the same
-		# vine again while GRAB is still held.
-		_regrab_lock_timer = (player.VineJumpRegrabLockTime)
-
-	_grab_sequence_running = false
-	active_vine = null
-
-	state.StateMachineState = (player.StNormal)
-
-	if from_jump:
-		state.movement_phase = (&"JUMP")
-
-		movement.emit_movement_state(&"JUMP")
-
+		_apply_release_jump()
 	else:
-		state.movement_phase = (&"AIR_UP")
-
+		state.movement_phase = &"AIR_UP" if state.Speed.y < 0.0 else &"AIR_DOWN"
 	return player.StNormal
 
 
-func _apply_exit_velocity() -> void:
-	if active_vine == null:
-		state.Speed = (Vector2.ZERO)
-
-		return
-
-	if not active_vine.is_swinging():
-		state.Speed = (Vector2.ZERO)
-
-		return
-
-	var direction: int = active_vine.get_motion_direction()
-
-	if direction == 0:
-		direction = (state.Facing)
-
-	state.Speed.x = (player.VineExitHSpeed * float(direction))
-
-	state.Speed.y = (player.VineExitVSpeed)
-
-	state.Facing = direction
-
-
-func _vine_dash() -> void:
-	movement.player_input.consume_dash()
-	state.Dashes = max(0, state.Dashes - 1)
-
-	state.dashCooldownTimer = (player.DashCooldown)
-
-	state.dashRefillCooldownTimer = (player.DashRefillCooldown)
-
-	var direction: int = 0
-
-	if state.lastAim.x < 0.0:
-		direction = -1
-
-	elif state.lastAim.x > 0.0:
-		direction = 1
-
-	else:
-		direction = (state.Facing)
-
-	active_vine.apply_dash_impulse(direction)
-
-	state.Facing = direction
-
-	PlayerEvents.broadcast_dash_direction(player, Vector2(float(direction), 0.0))
-
-	movement.emit_movement_state(&"DASH")
-
-
-func _is_moving_toward_candidate_vine() -> bool:
-	if candidate_vine == null:
+func try_release_jump() -> bool:
+	if _release_jump_timer <= 0.0 or not state.jump_pressed:
 		return false
-
-	if not is_instance_valid(candidate_vine):
-		return false
-
-	if candidate_vine.end_point == null:
-		return true
-
-	var vine_x: float = candidate_vine.end_point.global_position.x
-
-	var player_x: float = player.global_position.x
-
-	var difference_x: float = vine_x - player_x
-
-	var speed_x: float = state.Speed.x
-
-	# Player is basically horizontally centered
-	# on the vine. Do not reject the grab.
-	if absf(difference_x) <= GRAB_SIDE_EPSILON:
-		return true
-
-	# Barely moving horizontally.
-	# Allow the grab.
-	if absf(speed_x) <= GRAB_SPEED_EPSILON:
-		return true
-
-	# Vine is to the RIGHT of player.
-	if difference_x > 0.0:
-		# Positive X means travelling toward it.
-		return speed_x > 0.0
-
-	# Vine is to the LEFT of player.
-	if difference_x < 0.0:
-		# Negative X means travelling toward it.
-		return speed_x < 0.0
-
+	_apply_release_jump()
 	return true
 
 
-func _begin_grab_sequence(entry_velocity_x: float) -> void:
-	if active_vine == null:
-		return
-
-	_grab_sequence_running = true
-
-	var grabbed_vine: VineSwing = active_vine
-
-	var target_position: Vector2 = grabbed_vine.end_point.global_position
-
-	var hitstop_time: float = maxf(0.0, player.VineGrabHitstopTime)
-
-	var attach_time: float = clampf(player.VineAttachTime, 0.0, hitstop_time)
-
-	# No hitstop:
-	# attach immediately and start swinging.
-	if hitstop_time <= 0.0:
-		player.global_position = (target_position)
-
-		_grab_sequence_running = false
-
-		grabbed_vine.begin_swing(entry_velocity_x)
-
-		return
-
-	var previous_time_scale: float = Engine.time_scale
-
-	# Freeze the entire game.
-	Engine.time_scale = 0.0
-
-	# Player still lerps to the endpoint
-	# because this tween ignores time scale.
-	if attach_time > 0.0:
-		var attach_tween: Tween = player.create_tween()
-
-		attach_tween.set_ignore_time_scale(true)
-
-		attach_tween.set_trans(Tween.TRANS_QUAD)
-
-		attach_tween.set_ease(Tween.EASE_OUT)
-
-		attach_tween.tween_property(player, "global_position", target_position, attach_time)
-
-	else:
-		player.global_position = (target_position)
-
-	# Timer ignores time scale.
-	await player.get_tree().create_timer(hitstop_time, true, false, true).timeout
-
-	if not is_instance_valid(player):
-		Engine.time_scale = (previous_time_scale)
-
-		return
-
-	Engine.time_scale = (previous_time_scale)
-
-	if active_vine == null or active_vine != grabbed_vine or not is_instance_valid(grabbed_vine):
-		_grab_sequence_running = false
-
-		return
-
-	# Guarantee exact endpoint position.
-	player.global_position = (grabbed_vine.end_point.global_position)
-
-	_grab_sequence_running = false
-
-	# Swing begins after hitstop.
-	grabbed_vine.begin_swing(entry_velocity_x)
+func _apply_release_jump() -> void:
+	movement.player_input.consume_jump()
+	_release_jump_timer = 0.0
+	# A useful jump even from rest. Rising swing speed can improve it up to a cap.
+	state.Speed.y = maxf(-180.0, minf(state.Speed.y, player.JumpSpeed) + player.VineJumpBoostY)
+	state.varJumpSpeed = state.Speed.y
+	state.varJumpTimer = player.VarJumpTime
+	state.AutoJump = false
+	state.jumpGraceTimer = 0.0
+	state.movement_phase = &"JUMP"
+	movement.emit_movement_state(&"JUMP")

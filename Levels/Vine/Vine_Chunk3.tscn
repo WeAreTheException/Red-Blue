@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://eith5ovkb844"]
 
-[ext_resource type="PackedScene" path="res://Player/Player.tscn" id="PlayerScene"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="1_f3jh2"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="6_buxdd"]
 [ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="7_7yam6"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="21_tij7t"]
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="PlayerScene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1a0v"]
 size = Vector2(32, 88)
@@ -25,14 +25,7 @@ shape = SubResource("RectangleShape2D_f1a0v")
 
 [node name="Player2" parent="." unique_id=1877493649 instance=ExtResource("PlayerScene")]
 top_level = true
-z_index = 10
 position = Vector2(-136, 80)
-collision_mask = 2
-
-[node name="PlayerColorEjectionBridge" parent="Player2/Color"]
-travel_acceleration = 2000.0
-exit_speed = 200.0
-lift_boost_cap = 20.0
 
 [node name="Neutral" type="StaticBody2D" parent="." unique_id=5205422]
 collision_layer = 2
@@ -43,9 +36,6 @@ polygon = PackedVector2Array(-160, -16, -136, -16, -136, -8, -120, -8, -120, 8, 
 
 [node name="Collision2" type="CollisionPolygon2D" parent="Neutral" unique_id=1083746093]
 polygon = PackedVector2Array(-160, -96, 88, -96, 88, -72, 32, -72, 32, -24, 24, -24, 24, -88, -40, -88, -40, -24, -48, -24, -48, -72, -80, -72, -80, -88, -144, -88, -144, -72, -160, -72)
-
-[node name="Collision3" type="CollisionPolygon2D" parent="Neutral" unique_id=930149495]
-polygon = PackedVector2Array(136, 8, 104, 48, 72, 64, 80, 8)
 
 [node name="Collision4" type="CollisionPolygon2D" parent="Neutral" unique_id=513875490]
 polygon = PackedVector2Array(160, -96, 160, -72, 144, -72, 144, -8, 136, -8, 136, -96)

@@ -191,12 +191,10 @@ const StVine: int = 3
 @export var VineGrabGraceTime: float = 0.1
 
 @export var VineAttachTime: float = 0.08
-@export var VineGrabHitstopTime: float = 0.08
 
-@export var VineJumpRegrabLockTime: float = 0.12
+@export var VineJumpRegrabLockTime: float = 0.18
 
 @export var VineExitHSpeed: float = 180.0
-@export var VineExitVSpeed: float = -90.0
 
 @export var VineJumpBoostY: float = -20.0
 

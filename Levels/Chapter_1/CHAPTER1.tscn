@@ -22,7 +22,7 @@ position = Vector2(320, -88)
 position = Vector2(872, -184)
 
 [node name="Ch1_L4" parent="Rooms" unique_id=1062168194 instance=ExtResource("5_55r17")]
-position = Vector2(1400, -288)
+position = Vector2(1504, -600)
 
 [node name="Ch1_L4B" parent="." unique_id=1595032869 instance=ExtResource("7_bgjvy")]
 position = Vector2(880, -376)
