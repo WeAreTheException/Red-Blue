@@ -20,6 +20,14 @@ size = Vector2(8, 360)
 resource_local_to_scene = true
 size = Vector2(8, 360)
 
+[sub_resource type="RectangleShape2D" id="DoorFit_ToPrevious"]
+resource_local_to_scene = true
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="DoorFit_ToNext"]
+resource_local_to_scene = true
+size = Vector2(8, 48)
+
 [node name="Ch1_L1D" type="Node2D" unique_id=1458230304]
 
 [node name="CameraBounds" parent="." unique_id=1320570031 instance=ExtResource("2_j8mhq")]
@@ -71,21 +79,30 @@ spawn_id = &"from_right"
 [node name="Exits" type="Node2D" parent="Navigation" unique_id=1025444951]
 
 [node name="ToPrevious" parent="Navigation/Exits" unique_id=2096939375 instance=ExtResource("20_pkyu4")]
-position = Vector2(2, 180)
+position = Vector2(4, 280)
 destination_room_name = &"Ch1_L6"
 destination_spawn_id = &"from_right"
 required_direction = 1
 preserve_crossing_height = false
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Navigation/Exits/ToPrevious" unique_id=1640793469]
-shape = SubResource("RectangleShape2D_04cdj")
-
 [node name="ToNext" parent="Navigation/Exits" unique_id=1125290669 instance=ExtResource("20_pkyu4")]
-position = Vector2(318, 180)
+position = Vector2(316, 304)
 destination_room_name = &"Ch1_L3C"
 destination_spawn_id = &"from_left"
 required_direction = 2
 preserve_crossing_height = false
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Navigation/Exits/ToNext" unique_id=1411940309]
-shape = SubResource("RectangleShape2D_pit4p")
+[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
+shape = SubResource("DoorFit_ToPrevious")
+
+[node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
+shape = SubResource("DoorFit_ToNext")
+
+
+[editable path="Navigation/Spawns/FromLeft"]
+
+[editable path="Navigation/Spawns/FromRight"]
+
+[editable path="Navigation/Exits/ToPrevious"]
+
+[editable path="Navigation/Exits/ToNext"]

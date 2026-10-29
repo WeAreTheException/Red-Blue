@@ -1,5 +1,11 @@
+@tool
 extends Area2D
 class_name RespawnMarker
+
+@export_tool_button("Snap marker to 8px grid") var snap_marker: Callable = _snap_marker
+
+func _snap_marker() -> void:
+	position = position.snapped(Vector2(8, 8))
 
 @export_group("Room Spawn")
 
@@ -14,6 +20,7 @@ class_name RespawnMarker
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
 	body_entered.connect(_on_body_entered)
 	add_to_group("respawn_markers")
 	call_deferred("_spawn_if_missing")

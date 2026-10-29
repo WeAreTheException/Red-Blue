@@ -658,6 +658,8 @@ func _apply_camera_position() -> void:
 
 
 func _on_viewport_size_changed() -> void:
+	if _room_transition_locked or _room_transitioning:
+		return
 	if is_instance_valid(player) and is_instance_valid(current_bounds):
 		_initialize_follow()
 

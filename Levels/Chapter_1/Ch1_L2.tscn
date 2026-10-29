@@ -23,11 +23,11 @@ size = Vector2(552, 180)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yceso"]
 resource_local_to_scene = true
-size = Vector2(8, 180)
+size = Vector2(8, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c2wiy"]
 resource_local_to_scene = true
-size = Vector2(8, 180)
+size = Vector2(8, 48)
 
 [node name="Ch1_L2" type="Node2D" unique_id=1251900099]
 
@@ -124,7 +124,7 @@ spawn_id = &"from_right"
 [node name="Exits" type="Node2D" parent="Navigation" unique_id=1472909917]
 
 [node name="ToPrevious" type="Area2D" parent="Navigation/Exits" unique_id=704431125 instance=ExtResource("16_f57ip")]
-position = Vector2(2, 92)
+position = Vector2(4, 144)
 collision_layer = 0
 script = ExtResource("Exit")
 destination_room_name = &"Ch1_L0"
@@ -137,7 +137,7 @@ print_debug = false
 shape = SubResource("RectangleShape2D_yceso")
 
 [node name="ToNext" type="Area2D" parent="Navigation/Exits" unique_id=1543702253 instance=ExtResource("16_f57ip")]
-position = Vector2(550, 92)
+position = Vector2(548, 33)
 collision_layer = 0
 script = ExtResource("Exit")
 destination_room_name = &"Ch1_L0B"
@@ -148,3 +148,11 @@ print_debug = false
 
 [node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
 shape = SubResource("RectangleShape2D_c2wiy")
+
+[editable path="Navigation/Spawns/FromLeft"]
+
+[editable path="Navigation/Spawns/FromRight"]
+
+[editable path="Navigation/Exits/ToPrevious"]
+
+[editable path="Navigation/Exits/ToNext"]
