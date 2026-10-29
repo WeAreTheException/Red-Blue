@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="6_dlqvk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jw5m"]
-size = Vector2(336, 302)
+size = Vector2(336, 182)
 
 [node name="Ch1_L0B" type="Node2D" unique_id=62565134]
 
@@ -48,7 +48,7 @@ horizontal_mode = 2
 vertical_mode = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraBounds" unique_id=810294449]
-position = Vector2(160, 31)
+position = Vector2(160, 91)
 shape = SubResource("RectangleShape2D_3jw5m")
 disabled = true
 metadata/_edit_lock_ = true

@@ -1,15 +1,12 @@
 [gd_scene format=3 uid="uid://bl6p3718hkj0l"]
 
-[ext_resource type="PackedScene" path="res://Player/Player.tscn" id="PlayerScene"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="2_sw3n2"]
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="3_deks5"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="4_qnt5d"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="17_3137x"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="17_bftdo"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w4mp"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="PlayerScene"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_85tw7"]
 
@@ -26,17 +23,7 @@ position = Vector2(-144, 64)
 
 [node name="Player2" parent="." unique_id=1505753523 node_paths=PackedStringArray("respawn_point") instance=ExtResource("PlayerScene")]
 position = Vector2(-144, 64)
-collision_mask = 2
 respawn_point = NodePath("../Spawn")
-
-[node name="DashPixel" parent="Player2"]
-position = Vector2(-128, -56)
-
-
-[node name="PlayerColorEjectionBridge" parent="Player2/Color"]
-travel_acceleration = 2000.0
-exit_speed = 200.0
-lift_boost_cap = 20.0
 
 [node name="Environment" type="Node2D" parent="." unique_id=1324450890]
 
