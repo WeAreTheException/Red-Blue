@@ -11,6 +11,10 @@ size = Vector2(320, 190)
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=195153400 node_paths=PackedStringArray("bounds_shape")]
 position = Vector2(-296, 0)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("1_y6nxm")
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_trigger_distance_px = 200.0

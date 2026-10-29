@@ -77,6 +77,7 @@ func set_spikes_active(active: bool) -> void:
 
 
 func _queue_rebuild() -> void:
+	_ensure_current_brush()
 	_refresh_tint()
 	if (
 		tile_set != null
@@ -169,8 +170,24 @@ func _uses_authored_colors() -> bool:
 	return tile_set != null and bool(tile_set.get_meta("authored_colors", false))
 
 
+func _ensure_current_brush() -> void:
+	# An open editor can retain the retired Standard brush after scene resources
+	# change on disk. Migrate those cached instances as well as saved overrides.
+	if tile_set == null or _uses_authored_colors():
+		return
+	var path := "res://Environment/Tiles/Spikes/NeutralSpikeBrush.tres"
+	if affiliation == ColorState.Affiliation.RED:
+		path = "res://Environment/Tiles/Spikes/YellowSpikeBrush.tres"
+	elif affiliation == ColorState.Affiliation.BLUE:
+		path = "res://Environment/Tiles/Spikes/BlueSpikeBrush.tres"
+	var current := ResourceLoader.load(path, "TileSet", ResourceLoader.CACHE_MODE_REPLACE) as TileSet
+	if current != null:
+		tile_set = current
+
+
 func _sync_authored_rotations() -> void:
 	_rotation_sync_queued = false
+	_ensure_current_brush()
 	if tile_set == null or not bool(tile_set.get_meta("authored_rotations", false)):
 		return
 	var surfaces: Array[TileMapLayer] = []
