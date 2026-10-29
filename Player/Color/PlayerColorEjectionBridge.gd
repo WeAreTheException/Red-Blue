@@ -556,3 +556,7 @@ func try_exit_jump() -> bool:
 	_exit_window_left = 0.0
 	player.velocity = state.Speed
 	return true
+
+
+func is_travel_camera_active() -> bool:
+	return _travel_effects_active and is_color_transaction_active and is_instance_valid(player) and not player.get_death().is_dead

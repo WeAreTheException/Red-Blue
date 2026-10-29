@@ -1,27 +1,31 @@
 [gd_scene format=4 uid="uid://cor0qh5v2rcal"]
 
-[ext_resource type="TileSet" path="res://Environment/Tiles/SolidTerrain.tres" id="1_mluhq"]
-[ext_resource type="TileSet" path="res://Color/PaintedBlocks/BlockBrush.tres" id="2_qcq1f"]
-[ext_resource type="Script" path="res://Color/PaintedBlocks/PaintedColorLayer.gd" id="3_xq3nn"]
-[ext_resource type="Script" path="res://Camera/CameraBounds.gd" id="4_mvn8h"]
-[ext_resource type="Script" path="res://Player/Respawn/RespawnMarker.gd" id="5_2iaca"]
-[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_c8rr3"]
-[ext_resource type="TileSet" path="res://Environment/Tiles/Spikes/NeutralSpikeBrush.tres" id="6_nlx1f"]
-[ext_resource type="Script" path="res://Levels/RoomTransition/RoomExit.gd" id="7_03upu"]
-[ext_resource type="Script" path="res://Environment/Tiles/Spikes/PaintedSpikeLayer.gd" id="7_efs5m"]
+[ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="1_mluhq"]
+[ext_resource type="TileSet" uid="uid://fi1ux6xtsgyb" path="res://Color/PaintedBlocks/BlockBrush.tres" id="2_qcq1f"]
+[ext_resource type="Script" uid="uid://ccsoqld806wu0" path="res://Color/PaintedBlocks/PaintedColorLayer.gd" id="3_xq3nn"]
+[ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="4_mvn8h"]
+[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="5_2iaca"]
+[ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_c8rr3"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="8_qcq1f"]
-[ext_resource type="TileSet" path="res://Environment/Tiles/Spikes/YellowSpikeBrush.tres" id="9_xq3nn"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="11_4k2jr"]
 [ext_resource type="PackedScene" path="res://Levels/RoomTransition/RoomExit.tscn" id="12_rvsm0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pftuc"]
 size = Vector2(320, 180)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsyuh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_347q0"]
+resource_local_to_scene = true
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u24cn"]
+resource_local_to_scene = true
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tm835"]
 resource_local_to_scene = true
 size = Vector2(8, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2rd7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3n6m"]
 resource_local_to_scene = true
 size = Vector2(8, 48)
 
@@ -65,7 +69,7 @@ collision_enabled = false
 script = ExtResource("3_xq3nn")
 
 [node name="BlueBLocks" type="TileMapLayer" parent="Environment" unique_id=853530706]
-self_modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0.44705883, 0.972549, 1, 1)
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAIAAwAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAAKAA8AAAAAAAAAAAAKABAAAAAAAAAAAAAKABEAAAAAAAAAAAAJABEAAAAAAAAAAAAIABEAAAAAAAAAAAAIABAAAAAAAAAAAAAIAA8AAAAAAAAAAAAIAA4AAAAAAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAJAA8AAAAAAAAAAAAJABAAAAAAAAAAAAA=")
 tile_set = ExtResource("2_qcq1f")
@@ -73,20 +77,11 @@ collision_enabled = false
 script = ExtResource("3_xq3nn")
 affiliation = 1
 
-[node name="NormalSpikes" type="TileMapLayer" parent="Environment" unique_id=836270309 instance=ExtResource("6_c8rr3")]
-texture_filter = 1
-tile_map_data = PackedByteArray("AAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAcAAAAAAAAAAAAaAAcAAAAAAAAAAAAbAAcAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAASABUAAAAAAAAAAAATABUAAAAAAAAAAAAaAAwAAgAAAAAAAQAdAA8AAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAgAA0AAAAAAAAAAAAhAA0AAAAAAAAAAAAiAA0AAAAAAAAAAAAcABAAAwAAAAAAAQAcABEAAwAAAAAAAQABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAAcAAcAAAAAAAAAAAAZAAwAAgAAAAAAAQAQABAAAgAAAAAAAQAFAAUAAQAAAAAAAQAbAAoAAgAAAAAAAQAVAA4AAgAAAAAAAQAXAA0AAgAAAAAAAQAWAAwAAgAAAAAAAQA=")
-tile_set = ExtResource("6_nlx1f")
-collision_enabled = false
-script = ExtResource("7_efs5m")
+[node name="NormalSpikes" parent="Environment" unique_id=836270309 instance=ExtResource("6_c8rr3")]
+tile_map_data = PackedByteArray("AAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAcAAAAAAAAAAAAaAAcAAAAAAAAAAAAbAAcAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAASABUAAAAAAAAAAAATABUAAAAAAAAAAAAdAA8AAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAgAA0AAAAAAAAAAAAhAA0AAAAAAAAAAAAiAA0AAAAAAAAAAAAcABAAAwAAAAAAAQAcABEAAwAAAAAAAQABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAAcAAcAAAAAAAAAAAAQABAAAgAAAAAAAQAFAAUAAQAAAAAAAQAVAA4AAgAAAAAAAQAXAA0AAgAAAAAAAQAWAAwAAgAAAAAAAQAZAA0AAQAAAAAAAQAZAAwAAQAAAAAAAQAbAAsAAQAAAAAAAQAbAAoAAQAAAAAAAQAcAAkAAQAAAAAAAQA=")
 
-[node name="YellowSpikes" type="TileMapLayer" parent="Environment" unique_id=1697608475 instance=ExtResource("8_qcq1f")]
-texture_filter = 1
+[node name="YellowSpikes" parent="Environment" unique_id=1697608475 instance=ExtResource("8_qcq1f")]
 tile_map_data = PackedByteArray("AAAWAA8AAwAAAAAAAQAWABAAAwAAAAAAAQAWABEAAwAAAAAAAQAWABIAAwAAAAAAAQA=")
-tile_set = ExtResource("9_xq3nn")
-collision_enabled = false
-script = ExtResource("7_efs5m")
-affiliation = 0
 
 [node name="Navigation" type="Node2D" parent="." unique_id=851967605]
 
@@ -105,50 +100,43 @@ collision_mask = 0
 script = ExtResource("5_2iaca")
 spawn_id = &"checkpoint_0"
 
-[node name="FromLeft" type="Area2D" parent="Navigation/Spawns" unique_id=745978178 instance=ExtResource("11_4k2jr")]
+[node name="FromLeft" parent="Navigation/Spawns" unique_id=745978178 instance=ExtResource("11_4k2jr")]
 position = Vector2(16, 176)
-collision_layer = 0
-script = ExtResource("5_2iaca")
 spawn_id = &"from_left"
 
-[node name="FromRight" type="Area2D" parent="Navigation/Spawns" unique_id=1654894055 instance=ExtResource("11_4k2jr")]
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromLeft" index="0"]
+shape = SubResource("RectangleShape2D_347q0")
+
+[node name="FromRight" parent="Navigation/Spawns" unique_id=1654894055 instance=ExtResource("11_4k2jr")]
 position = Vector2(304, 97)
-collision_layer = 0
-script = ExtResource("5_2iaca")
 spawn_id = &"from_right"
+
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromRight" index="0"]
+shape = SubResource("RectangleShape2D_u24cn")
 
 [node name="Exits" type="Node2D" parent="Navigation" unique_id=2089278030]
 
-[node name="ToPrevious" type="Area2D" parent="Navigation/Exits" unique_id=140443096 instance=ExtResource("12_rvsm0")]
+[node name="ToPrevious" parent="Navigation/Exits" unique_id=140443096 instance=ExtResource("12_rvsm0")]
 position = Vector2(4, 160)
-collision_layer = 0
-script = ExtResource("7_03upu")
 destination_room_name = &"Ch1_L3C"
 destination_spawn_id = &"from_right"
-preserve_crossing_height = false
 required_direction = 1
-print_debug = false
+preserve_crossing_height = false
 
 [node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
-shape = SubResource("RectangleShape2D_fsyuh")
+shape = SubResource("RectangleShape2D_tm835")
 
-[node name="ToNext" type="Area2D" parent="Navigation/Exits" unique_id=1697860488 instance=ExtResource("12_rvsm0")]
+[node name="ToNext" parent="Navigation/Exits" unique_id=1697860488 instance=ExtResource("12_rvsm0")]
 position = Vector2(316, 81)
-collision_layer = 0
-script = ExtResource("7_03upu")
 destination_room_name = &"Ch1_L5"
 destination_spawn_id = &"from_left"
-preserve_crossing_height = false
 required_direction = 2
-print_debug = false
+preserve_crossing_height = false
 
 [node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
-shape = SubResource("RectangleShape2D_n2rd7")
+shape = SubResource("RectangleShape2D_s3n6m")
 
 [editable path="Navigation/Spawns/FromLeft"]
-
 [editable path="Navigation/Spawns/FromRight"]
-
 [editable path="Navigation/Exits/ToPrevious"]
-
 [editable path="Navigation/Exits/ToNext"]

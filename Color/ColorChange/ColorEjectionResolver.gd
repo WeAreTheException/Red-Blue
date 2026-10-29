@@ -167,7 +167,7 @@ func _find_fitted_up_route(
 			if not bool(fit_result.get("success", false)):
 				continue
 
-			for up_distance in range(1, max_eject_distance + 1):
+			for up_distance in range(1, _up_search_distance(bridge, pending_reactives) + 1):
 				var up_offset := Vector2.UP * float(up_distance)
 
 				var final_offset := nudge_offset + up_offset
@@ -551,3 +551,33 @@ func _failed_result() -> Dictionary:
 		"distance": 0,
 		"offset": Vector2.ZERO,
 	}
+
+
+func _up_search_distance(bridge: PlayerColorEjectionBridge, pending: Array[Node]) -> int:
+	var collider := bridge.get_player_collision_shape()
+	if collider == null or collider.shape == null:
+		return max_eject_distance
+	var player_bounds := _get_shape_world_bounds(collider.shape, collider.global_transform)
+	var top := player_bounds.position.y
+	for reactive in pending:
+		if not is_instance_valid(reactive):
+			continue
+		var bounds_list: Array[Rect2] = []
+		if reactive.has_method("get_collision_shapes"):
+			for value in reactive.call("get_collision_shapes"):
+				var shape := value as CollisionShape2D
+				if shape != null and shape.shape != null:
+					bounds_list.append(_get_shape_world_bounds(shape.shape, shape.global_transform))
+		if reactive.has_method("get_collision_polygons"):
+			for value in reactive.call("get_collision_polygons"):
+				var polygon := value as CollisionPolygon2D
+				if polygon != null and polygon.polygon.size() >= 3:
+					bounds_list.append(_get_polygon_world_bounds(polygon))
+		for bounds in bounds_list:
+			if (
+				bounds.end.x >= player_bounds.position.x - max_nudge_distance
+				and bounds.position.x <= player_bounds.end.x + max_nudge_distance
+			):
+				top = minf(top, bounds.position.y)
+	# Keep the legacy minimum, but never reject a tall block solely for its height.
+	return maxi(max_eject_distance, ceili(player_bounds.end.y - top) + 2)

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://q5pi4nl4r1vb" path="res://Camera/CameraShake.gd" id="1_npc1t"]
 [ext_resource type="Script" uid="uid://cu8ji35aa3tpe" path="res://Camera/CameraFollow.gd" id="2_88gwk"]
 
+[ext_resource type="Script" path="res://Camera/VerticalFramingGuide.gd" id="FramingGuide"]
+
 [node name="Camera" type="Node2D" unique_id=752428712 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_88gwk")
 camera = NodePath("Camera2D")
@@ -13,3 +15,6 @@ process_callback = 0
 script = ExtResource("1_npc1t")
 
 [node name="Screenshot" type="Node" parent="." unique_id=648322733]
+
+[node name="VerticalFramingGuide" type="Node2D" parent="."]
+script = ExtResource("FramingGuide")

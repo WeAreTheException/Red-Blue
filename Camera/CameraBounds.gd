@@ -33,73 +33,69 @@ enum VerticalMode { LOCKED, DEAD_ZONE, FOLLOW }
 
 @export var bounds_shape: CollisionShape2D
 
-@export_group("Camera Movement")
+# Legacy scene values are retained for loading old levels, but no longer control follow.
 
-@export var horizontal_mode: HorizontalMode = HorizontalMode.STEP
+@export_storage var horizontal_mode: HorizontalMode = HorizontalMode.STEP
 
-@export var vertical_mode: VerticalMode = VerticalMode.DEAD_ZONE
+@export_storage var vertical_mode: VerticalMode = VerticalMode.DEAD_ZONE
 
-@export_group("Horizontal Step")
 
 # How far the player can move from the current
 # camera center before the next chunk begins.
-@export var horizontal_trigger_distance_px: float = 100.0
+@export_storage var horizontal_trigger_distance_px: float = 100.0
 
 # How far the camera moves per chunk.
-@export var horizontal_step_distance_px: float = 160.0
+@export_storage var horizontal_step_distance_px: float = 160.0
 
 # Normal cinematic duration of a camera chunk.
-@export var horizontal_step_time: float = 1.5
+@export_storage var horizontal_step_time: float = 1.5
 
-@export_group("Horizontal Look Ahead")
 
 # Look-ahead affects when the next chunk triggers
 # in STEP mode.
 #
 # In FOLLOW mode, it offsets the follow target
 # after the player leaves the follow dead zone.
-@export var horizontal_look_ahead_px: float = 8.0
+@export_storage var horizontal_look_ahead_px: float = 8.0
 
 # Tiny horizontal velocities are ignored.
-@export var look_ahead_velocity_threshold: float = 15.0
+@export_storage var look_ahead_velocity_threshold: float = 15.0
 
 # How quickly look-ahead builds while moving.
-@export var look_ahead_response_speed: float = 24.0
+@export_storage var look_ahead_response_speed: float = 24.0
 
 # How quickly look-ahead returns to zero
 # when horizontal movement stops.
-@export var look_ahead_release_speed: float = 16.0
+@export_storage var look_ahead_release_speed: float = 16.0
 
-@export_group("Horizontal Follow")
 
 # How far the player can move left/right
 # before FOLLOW begins moving the camera.
-@export var horizontal_follow_dead_zone_px: float = 12.0
+@export_storage var horizontal_follow_dead_zone_px: float = 12.0
 
-@export var horizontal_follow_speed: float = 4.60517
+@export_storage var horizontal_follow_speed: float = 4.60517
 
 # Keep fast traversal framed without making ordinary walking equally reactive.
-@export var fast_horizontal_follow_speed: float = 8.0
+@export_storage var fast_horizontal_follow_speed: float = 8.0
 
-@export_group("Catch Up")
 
 # Once the player gets this far from the
 # actual camera center, speed up the chunk.
-@export var catch_up_distance_px: float = 115.0
+@export_storage var catch_up_distance_px: float = 115.0
 
-@export var catch_up_multiplier: float = 2.25
+@export_storage var catch_up_multiplier: float = 2.25
 
 # Emergency distance before the player gets
 # dangerously close to leaving the screen.
-@export var emergency_catch_up_distance_px: float = 140.0
+@export_storage var emergency_catch_up_distance_px: float = 140.0
 
-@export var emergency_catch_up_multiplier: float = 5.0
+@export_storage var emergency_catch_up_multiplier: float = 5.0
 
 # Damps the transition into and out of catch-up.
-@export var catch_up_response_speed: float = 12.0
+@export_storage var catch_up_response_speed: float = 12.0
 
 # Emergency catch-up reacts more quickly.
-@export var emergency_catch_up_response_speed: float = 28.0
+@export_storage var emergency_catch_up_response_speed: float = 28.0
 
 @export_group("Debug")
 

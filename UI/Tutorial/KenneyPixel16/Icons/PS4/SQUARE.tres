@@ -1,0 +1,6 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+[ext_resource type="Texture2D" path="res://UI/Tutorial/KenneyPixel16/tilemap_packed.png" id="Atlas"]
+[resource]
+atlas = ExtResource("Atlas")
+region = Rect2(176, 0, 16, 16)
+filter_clip = true

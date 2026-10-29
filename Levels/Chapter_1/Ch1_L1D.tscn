@@ -12,19 +12,19 @@
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="19_ben5d"]
 [ext_resource type="PackedScene" path="res://Levels/RoomTransition/RoomExit.tscn" id="20_pkyu4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_04cdj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn0ry"]
 resource_local_to_scene = true
-size = Vector2(8, 360)
+size = Vector2(12, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit4p"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6fdk"]
 resource_local_to_scene = true
-size = Vector2(8, 360)
+size = Vector2(12, 16)
 
-[sub_resource type="RectangleShape2D" id="DoorFit_ToPrevious"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nud0s"]
 resource_local_to_scene = true
-size = Vector2(8, 48)
+size = Vector2(8, 120)
 
-[sub_resource type="RectangleShape2D" id="DoorFit_ToNext"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vtu1"]
 resource_local_to_scene = true
 size = Vector2(8, 48)
 
@@ -72,9 +72,15 @@ script = ExtResource("6_37whl")
 position = Vector2(16, 296)
 spawn_id = &"from_left"
 
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromLeft" index="0"]
+shape = SubResource("RectangleShape2D_wn0ry")
+
 [node name="FromRight" parent="Navigation/Spawns" unique_id=481090608 instance=ExtResource("19_ben5d")]
 position = Vector2(304, 320)
 spawn_id = &"from_right"
+
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromRight" index="0"]
+shape = SubResource("RectangleShape2D_v6fdk")
 
 [node name="Exits" type="Node2D" parent="Navigation" unique_id=1025444951]
 
@@ -85,6 +91,10 @@ destination_spawn_id = &"from_right"
 required_direction = 1
 preserve_crossing_height = false
 
+[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_nud0s")
+
 [node name="ToNext" parent="Navigation/Exits" unique_id=1125290669 instance=ExtResource("20_pkyu4")]
 position = Vector2(316, 304)
 destination_room_name = &"Ch1_L3C"
@@ -92,17 +102,10 @@ destination_spawn_id = &"from_left"
 required_direction = 2
 preserve_crossing_height = false
 
-[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
-shape = SubResource("DoorFit_ToPrevious")
-
 [node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
-shape = SubResource("DoorFit_ToNext")
-
+shape = SubResource("RectangleShape2D_7vtu1")
 
 [editable path="Navigation/Spawns/FromLeft"]
-
 [editable path="Navigation/Spawns/FromRight"]
-
 [editable path="Navigation/Exits/ToPrevious"]
-
 [editable path="Navigation/Exits/ToNext"]

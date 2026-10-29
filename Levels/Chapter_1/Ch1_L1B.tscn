@@ -13,13 +13,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]
 size = Vector2(320, 180)
 
-[sub_resource type="RectangleShape2D" id="DoorFit_ToPrevious"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcq1f"]
+resource_local_to_scene = true
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xq3nn"]
+resource_local_to_scene = true
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mvn8h"]
 resource_local_to_scene = true
 size = Vector2(8, 48)
 
-[sub_resource type="RectangleShape2D" id="DoorFit_ToNext"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2iaca"]
 resource_local_to_scene = true
-size = Vector2(8, 48)
+size = Vector2(8, 72)
 
 [node name="Ch1_L3" type="Node2D" unique_id=869843549]
 
@@ -84,9 +92,15 @@ spawn_id = &"checkpoint_0"
 position = Vector2(16, 144)
 spawn_id = &"from_left"
 
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromLeft" index="0"]
+shape = SubResource("RectangleShape2D_qcq1f")
+
 [node name="FromRight" parent="Navigation/Spawns" unique_id=649186645 instance=ExtResource("14_uj2v4")]
 position = Vector2(304, 73)
 spawn_id = &"from_right"
+
+[node name="CollisionShape2D" parent="Navigation/Spawns/FromRight" index="0"]
+shape = SubResource("RectangleShape2D_xq3nn")
 
 [node name="Exits" type="Node2D" parent="Navigation" unique_id=1396523845]
 
@@ -97,23 +111,21 @@ destination_spawn_id = &"from_right"
 required_direction = 1
 preserve_crossing_height = false
 
+[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
+shape = SubResource("RectangleShape2D_mvn8h")
+
 [node name="ToNext" parent="Navigation/Exits" unique_id=1362710751 instance=ExtResource("15_0x887")]
 position = Vector2(316, 57)
 destination_room_name = &"Ch1_L6"
 destination_spawn_id = &"from_left"
 required_direction = 2
 preserve_crossing_height = false
-[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
-shape = SubResource("DoorFit_ToPrevious")
 
 [node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
-shape = SubResource("DoorFit_ToNext")
-
+position = Vector2(0, -21)
+shape = SubResource("RectangleShape2D_2iaca")
 
 [editable path="Navigation/Spawns/FromLeft"]
-
 [editable path="Navigation/Spawns/FromRight"]
-
 [editable path="Navigation/Exits/ToPrevious"]
-
 [editable path="Navigation/Exits/ToNext"]
