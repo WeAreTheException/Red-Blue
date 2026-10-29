@@ -48,6 +48,7 @@ position = Vector2(3016, -464)
 position = Vector2(3336, -544)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
+process_mode = 3
 stream = ExtResource("5_ghrd1")
 volume_db = -12.156
 autoplay = true
