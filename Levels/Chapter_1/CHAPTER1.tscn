@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dfmuctpme2c72" path="res://Levels/Chapter_1/Ch1_L1C.tscn" id="7_bgjvy"]
 [ext_resource type="PackedScene" uid="uid://dv162e12dbcfq" path="res://Levels/Chapter_1/Ch1_L0.tscn" id="8_7t1c5"]
 [ext_resource type="PackedScene" uid="uid://dpx7pe60aq0ti" path="res://Levels/Chapter_1/Ch1_L0B.tscn" id="9_25xes"]
+[ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Chapter_1/Ch1_L1D.tscn" id="11_up2xp"]
 [ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
 
 [node name="Chapter1" type="Node2D" unique_id=387140258]
@@ -19,29 +20,32 @@ script = ExtResource("Manager")
 
 [node name="Starting" parent="Rooms" unique_id=812557695 instance=ExtResource("5_1hxrq")]
 
-[node name="Ch1_L0B" parent="Rooms" unique_id=1091480625 instance=ExtResource("9_25xes")]
-position = Vector2(1376, -96)
-
 [node name="Ch1_L0" parent="Rooms" unique_id=62565134 instance=ExtResource("8_7t1c5")]
 position = Vector2(328, -96)
 
 [node name="Ch1_L2" parent="Rooms" unique_id=1251900099 instance=ExtResource("3_7b1f4")]
 position = Vector2(808, -96)
 
+[node name="Ch1_L0B" parent="Rooms" unique_id=1091480625 instance=ExtResource("9_25xes")]
+position = Vector2(1376, -96)
+
 [node name="Ch1_L3" parent="Rooms" unique_id=869843549 instance=ExtResource("5_bgjvy")]
-position = Vector2(1704, -280)
-
-[node name="Ch1_L3C" parent="Rooms" unique_id=1717685613 instance=ExtResource("6_55r17")]
-position = Vector2(2337, -400)
-
-[node name="Ch1_L4" parent="Rooms" unique_id=1062168194 instance=ExtResource("5_55r17")]
-position = Vector2(2664, -632)
-
-[node name="Ch1_L5" parent="Rooms" unique_id=1421901898 instance=ExtResource("7_7t1c5")]
-position = Vector2(3084, -560)
+position = Vector2(1728, -192)
 
 [node name="Ch1_L6" parent="Rooms" unique_id=467791309 instance=ExtResource("7_bgjvy")]
-position = Vector2(2024, -352)
+position = Vector2(2048, -264)
+
+[node name="Ch1_L1D" parent="Rooms" unique_id=1458230304 instance=ExtResource("11_up2xp")]
+position = Vector2(2368, -488)
+
+[node name="Ch1_L3C" parent="Rooms" unique_id=1717685613 instance=ExtResource("6_55r17")]
+position = Vector2(2688, -288)
+
+[node name="Ch1_L4" parent="Rooms" unique_id=1062168194 instance=ExtResource("5_55r17")]
+position = Vector2(3016, -464)
+
+[node name="Ch1_L5" parent="Rooms" unique_id=1421901898 instance=ExtResource("7_7t1c5")]
+position = Vector2(3336, -544)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
 stream = ExtResource("5_ghrd1")
