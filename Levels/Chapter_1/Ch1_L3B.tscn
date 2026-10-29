@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_c8rr3"]
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="7_03upu"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="8_qcq1f"]
-[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="9_xq3nn"]
+[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpikeBrush.tres" id="9_xq3nn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pftuc"]
 size = Vector2(320, 180)

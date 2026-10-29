@@ -1,14 +1,18 @@
 [gd_resource type="TileSet" format=3 uid="uid://c8yse0vcaf5l5"]
 
-[ext_resource type="Texture2D" uid="uid://bu6n1rji3kok1" path="res://Environment/Tiles/TemporaryPlatforms/Platform.svg" id="1"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="1"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas"]
-resource_name = "Temporary platform placeholder"
+resource_name = "Temporary platform variations"
 texture = ExtResource("1")
+margins = Vector2i(136, 64)
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
-0:0/0/physics_layer_0/polygon_0/one_way = true
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 
 [resource]
 resource_name = "Temporary platforms"

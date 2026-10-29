@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="7_yaomm"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="8_280sk"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="9_6spcr"]
-[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="10_m1bmp"]
+[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpikeBrush.tres" id="10_m1bmp"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tscn" id="11_hcsgn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]

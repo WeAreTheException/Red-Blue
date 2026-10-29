@@ -59,6 +59,11 @@ func MoveHExact(amount: int) -> bool:
 
 	while move != 0:
 		var collision := player.move_and_collide(Vector2(step, 0))
+		# Thin spike strips must be checked before the next pixel can cross them.
+		CelesteSpike.check_player(player)
+		if player.get_death().is_dead:
+			xRemainder = 0.0
+			return true
 
 		if collision == null:
 			move -= step
@@ -87,6 +92,10 @@ func MoveVExact(amount: int) -> bool:
 
 	while move != 0:
 		var collision := player.move_and_collide(Vector2(0, step))
+		CelesteSpike.check_player(player)
+		if player.get_death().is_dead:
+			yRemainder = 0.0
+			return true
 
 		if collision == null:
 			move -= step
@@ -115,6 +124,7 @@ func WallJumpCheck(dir: int) -> bool:
 
 func OnCollideH(_collision: KinematicCollision2D = null) -> void:
 	_corrected_h = false
+	_notify_temporary_platform_contact(_collision)
 	if state.StateMachineState == player.StDash:
 		if is_zero_approx(state.Speed.y) and not is_zero_approx(state.Speed.x):
 			var x_dir := int(sign(state.Speed.x))
@@ -142,6 +152,7 @@ func OnCollideH(_collision: KinematicCollision2D = null) -> void:
 
 func OnCollideV(_collision: KinematicCollision2D = null) -> void:
 	_corrected_v = false
+	_notify_temporary_platform_contact(_collision)
 	if state.Speed.y > 0.0:
 		if state.StateMachineState == player.StDash and not state.dashStartedOnGround:
 			if state.Speed.x <= 0.0:
@@ -366,6 +377,14 @@ func carry_motion(displacement: Vector2, ignored_support: PhysicsBody2D = null) 
 		)
 	if added_exception and is_instance_valid(ignored_support):
 		player.remove_collision_exception_with(ignored_support)
+
+
+func _notify_temporary_platform_contact(hit: KinematicCollision2D) -> void:
+	if hit == null:
+		return
+	var layer := hit.get_collider() as TileMapLayer
+	if layer != null and layer.is_in_group("temporary_platforms"):
+		layer.call("trigger", layer.get_coords_for_body_rid(hit.get_collider_rid()))
 
 
 func _notify_hazard_contact(hit: KinematicCollision2D, incoming_speed: Vector2) -> bool:

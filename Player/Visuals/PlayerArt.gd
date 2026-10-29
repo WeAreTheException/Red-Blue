@@ -84,14 +84,14 @@ func _process(delta: float) -> void:
 		elif desired == &"jump":
 			_play(&"jump_turn", true)
 			_turning = true
-	# Turn strips are authored from right to left; ordinary frames face right.
+	# Run/jump turns finish facing left; the crouch turn finishes facing right.
 	var turn_matches := (
 		(animation == &"run_turn" and desired in [&"walk", &"jog", &"run"])
 		or (animation == &"crouch_turn" and desired in [&"crouch", &"crouch_sneak"])
 		or (animation == &"jump_turn" and desired == &"jump")
 	)
 	if _turning and not _animation_finished and turn_matches:
-		flip_h = state.Facing > 0
+		flip_h = state.Facing < 0 if animation == &"crouch_turn" else state.Facing > 0
 		_advance_animation(delta)
 		return
 	_turning = false

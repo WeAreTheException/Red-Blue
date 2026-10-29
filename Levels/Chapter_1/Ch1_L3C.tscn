@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_w0nxc"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="6_gelpv"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="7_nqojb"]
-[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpike2Brush.tres" id="8_s8j04"]
+[ext_resource type="TileSet" uid="uid://do6cssjsn7qhk" path="res://Environment/Tiles/Spikes/YellowSpikeBrush.tres" id="8_s8j04"]
 [ext_resource type="PackedScene" uid="uid://bqyha8fh5xjur" path="res://Collectibles/Strawberry/Strawberry.tscn" id="10_snfey"]
 [ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="10_v14a0"]
 

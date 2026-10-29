@@ -2,6 +2,12 @@
 extends TileMapLayer
 class_name PaintedSpikeLayer
 
+## Paint any spike direction; nearby solid tiles determine the mounting surface.
+@export var smart_orientation: bool = true:
+	set(value):
+		smart_orientation = value
+		_queue_rebuild()
+
 @export_enum("YELLOW", "BLUE", "NORMAL") var affiliation: int = ColorState.Affiliation.NEUTRAL:
 	set(value):
 		affiliation = value
@@ -26,6 +32,7 @@ var _rebuild_queued := false
 var _rotation_sync_queued := false
 var _active := true
 var _last_signature: Array = []
+var _smart_refresh_left := 0.0
 # TileMap appearance changes can emit changed too; only authored changes rebuild bodies.
 
 
@@ -37,6 +44,16 @@ func _ready() -> void:
 	changed.connect(_queue_rebuild)
 	_refresh_tint()
 	_queue_rebuild()
+
+
+func _process(delta: float) -> void:
+	# Also notice terrain edits and moved layers while authoring a room.
+	if not Engine.is_editor_hint() or not smart_orientation:
+		return
+	_smart_refresh_left -= delta
+	if _smart_refresh_left <= 0.0:
+		_smart_refresh_left = 0.25
+		_sync_authored_rotations()
 
 
 func _update_cells(_coords: Array[Vector2i], _forced_cleanup: bool) -> void:
@@ -156,13 +173,61 @@ func _sync_authored_rotations() -> void:
 	_rotation_sync_queued = false
 	if tile_set == null or not bool(tile_set.get_meta("authored_rotations", false)):
 		return
+	var surfaces: Array[TileMapLayer] = []
+	if smart_orientation and get_parent() != null:
+		_collect_mounting_layers(get_parent(), surfaces)
 	for cell in get_used_cells():
+		if smart_orientation:
+			_orient_to_surface(cell, surfaces)
 		var source := get_cell_source_id(cell)
 		var alternative := get_cell_alternative_tile(cell)
 		# Alternative 1 carries the brush's base orientation; high bits retain
 		# the painter's additional flip/transpose operations.
 		if source > 0 and source < 4 and (alternative & 4095) == 0:
 			set_cell(cell, source, get_cell_atlas_coords(cell), alternative | 1)
+
+
+func _collect_mounting_layers(node: Node, result: Array[TileMapLayer]) -> void:
+	if node is TileMapLayer and not node is PaintedSpikeLayer:
+		var layer := node as TileMapLayer
+		if layer.enabled and layer.is_visible_in_tree() and layer.tile_set != null:
+			result.append(layer)
+	for child in node.get_children():
+		_collect_mounting_layers(child, result)
+
+
+func _orient_to_surface(cell: Vector2i, surfaces: Array[TileMapLayer]) -> void:
+	var current := _cell_direction(cell)
+	var directions: Array[Vector2i] = [current]
+	for direction in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+		if direction != current:
+			directions.append(direction)
+	var best := current
+	var best_score := 0
+	for direction in directions:
+		var probe := to_global(map_to_local(cell) - Vector2(direction * tile_set.tile_size))
+		for layer in surfaces:
+			var data := layer.get_cell_tile_data(layer.local_to_map(layer.to_local(probe)))
+			if data == null:
+				continue
+			var score := 0
+			if layer is PaintedColorLayer:
+				score = 3 if layer.affiliation == affiliation else 1
+			elif layer.collision_enabled:
+				for index in range(layer.tile_set.get_physics_layers_count()):
+					if data.get_collision_polygons_count(index) > 0:
+						score = 2
+			if score > best_score:
+				best_score = score
+				best = direction
+	# Floating kill rows retain their authored direction. Ambiguous corners retain
+	# their existing facing when equally supported, avoiding oscillation.
+	if best_score == 0 or best == current:
+		return
+	var source: int = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(best)
+	if not tile_set.has_source(source):
+		return
+	set_cell(cell, source, Vector2i.ZERO, 0 if source == 0 else 1)
 
 
 func refresh_attached_colors() -> void:

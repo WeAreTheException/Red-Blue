@@ -391,7 +391,7 @@ custom_data_layer_0/name = "surface"
 custom_data_layer_0/type = 4
 sources/2 = SubResource("TileSetAtlasSource_eri6b")
 
-[node name="SnowTerrain" type="TileMapLayer" unique_id=957821618]
+[node name="SnowOnlyTerrain" type="TileMapLayer" unique_id=957821618]
 texture_filter = 1
 tile_set = SubResource("TileSet_selyo")
 

@@ -6,7 +6,7 @@ Drag these scenes from Godot's FileSystem into your level. TileMap layers start 
 |---|---|
 | Player (your authored settings) | `res://Player.tscn` |
 | Automatic spawn / checkpoint | `res://Player/Respawn/Spawn.tscn` |
-| Room camera bounds / outside-room death | `res://Camera/RoomBounds.tscn` |
+| Room camera bounds with size preset buttons | `res://Camera/RoomBounds.tscn` |
 | Room exit / transition trigger | `res://Levels/RoomTransition/RoomExit.tscn` |
 | Chapter room container | `res://Levels/RoomTransition/Rooms.tscn` |
 | Plain solid terrain | `res://Environment/Tiles/SolidTerrain.tscn` |
@@ -23,7 +23,9 @@ Drag these scenes from Godot's FileSystem into your level. TileMap layers start 
 
 For native smart terrain, select **TileMap > Terrains**, choose **Snow**, **Grass**, **Dirt**, **Wood** or **Stone**, and paint with **Connect**. Each brush stays its own material. Color blocks, spikes, and crumble platforms use their own TileMap brushes.
 
-Place Spawn at the player's feet. Its default spawn ID is `default`; a player is created only when none exists. RoomBounds starts as a 320x180 room measured from its top-left origin; resize its shape for other room sizes.
+Spikes have **Smart Orientation** enabled by default. Paint any spike brush beside solid terrain or color blocks; the spikes automatically face away from their mounting surface in the editor and at scene startup. Matching color blocks take priority. Floating spikes retain their painted direction, and equally supported corners retain their current facing. Turn Smart Orientation off on a spike layer for manual directions.
+
+Place Spawn at the player's feet. Its default spawn ID is `default`; a player is created only when none exists. Drag `Camera/RoomBounds.tscn` into a level and select its CameraBounds root. Under **Size Presets**, click **Standard (320x180)**, **Tall (320x360)**, **Wide (480x180)**, or **Wide and Tall (480x360)**. The top-left corner stays in place, each instance keeps its own shape, and larger axes use Follow while single-screen axes use Locked. Preset dimensions are saved on each instance. Camera Movement can still be changed independently; edit Room Size and Room Origin for custom bounds, or disable Use Preset Layout to resize the child shape manually. Camera bounds do not kill the player.
 
 For a chapter, instance Rooms under a Node2D chapter root and put your level instances directly under Rooms. The first child level supplies the initial spawn. Keep Spawn, RoomBounds, RoomExit and terrain inside each individual level. Set each RoomExit's Destination Room Name to the destination level's name under Rooms, and Destination Spawn Id to its entry marker. Resize the exit collision shape for the doorway. Camera and ColorSystem already autoload; do not instance extra copies.
 

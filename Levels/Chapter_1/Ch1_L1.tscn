@@ -40,6 +40,12 @@ collision_enabled = false
 script = ExtResource("10_4de80")
 affiliation = 1
 
+[node name="SnowTerrain" parent="." unique_id=710025190 instance=ExtResource("10_upk28")]
+tile_map_data = PackedByteArray("AAD//wEAAAADABEAAAA=")
+
+[node name="NormalSpikes" parent="." unique_id=836270309 instance=ExtResource("6_qregf")]
+tile_map_data = PackedByteArray("AAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAARAAkAAgAAAAAAAQAKAAkAAwAAAAAAAQAKAAoAAwAAAAAAAQAhAAkAAwAAAAAAAQAlAAsAAwAAAAAAAQAlAAwAAwAAAAAAAQAlAA0AAwAAAAAAAQAlAA4AAwAAAAAAAQAlAA8AAwAAAAAAAQAlABAAAwAAAAAAAQAlABEAAwAAAAAAAQAlABIAAwAAAAAAAQAlABMAAwAAAAAAAQA=")
+
 [node name="CameraBounds" type="Area2D" parent="." unique_id=1586680978 node_paths=PackedStringArray("bounds_shape")]
 collision_layer = 0
 collision_mask = 0
@@ -75,9 +81,6 @@ collision_mask = 0
 script = ExtResource("5_jyf6j")
 spawn_id = &"from_right"
 
-[node name="NormalSpikes" parent="." unique_id=836270309 instance=ExtResource("6_qregf")]
-tile_map_data = PackedByteArray("AAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAARAAkAAgAAAAAAAQAKAAkAAwAAAAAAAQAKAAoAAwAAAAAAAQAhAAkAAwAAAAAAAQAlAAsAAwAAAAAAAQAlAAwAAwAAAAAAAQAlAA0AAwAAAAAAAQAlAA4AAwAAAAAAAQAlAA8AAwAAAAAAAQAlABAAAwAAAAAAAQAlABEAAwAAAAAAAQAlABIAAwAAAAAAAQAlABMAAwAAAAAAAQA=")
-
 [node name="ExitToL2" type="Area2D" parent="." unique_id=1478180359]
 position = Vector2(316, 36)
 collision_layer = 0
@@ -92,6 +95,3 @@ shape = SubResource("Door")
 [node name="Strawberry" parent="." unique_id=495652042 instance=ExtResource("Strawberry")]
 position = Vector2(96, 48)
 collection_id = &"ch1_l1_strawberry"
-
-[node name="SnowTerrain" parent="." unique_id=710025190 instance=ExtResource("10_upk28")]
-tile_map_data = PackedByteArray("AAD//wEAAAADABEAAAA=")
