@@ -92,6 +92,7 @@ func _ready() -> void:
 	camera.enabled = true
 
 	camera.make_current()
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 
 	if print_debug:
 		print("CAMERA FOLLOW READY")
@@ -651,6 +652,14 @@ func _apply_camera_position() -> void:
 
 	else:
 		global_position = (_follow_position)
+	# Update the rendered viewport immediately, including before a startup pause.
+	if is_instance_valid(camera):
+		camera.force_update_scroll()
+
+
+func _on_viewport_size_changed() -> void:
+	if is_instance_valid(player) and is_instance_valid(current_bounds):
+		_initialize_follow()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -791,6 +800,13 @@ func snap_to_player() -> void:
 func _find_bounds_for_player() -> CameraBounds:
 	if player == null:
 		return null
+	# The chapter manager owns the active room. Nearby/overlapping bounds must
+	# not select a different room before its transition has completed.
+	for manager in get_tree().get_nodes_in_group("room_manager"):
+		if manager is RoomManager and manager.player == player:
+			var active: CameraBounds = manager.get_active_bounds()
+			if is_instance_valid(active):
+				return active
 
 	if (
 		current_bounds != null

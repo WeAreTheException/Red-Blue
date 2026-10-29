@@ -11,7 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://dv162e12dbcfq" path="res://Levels/Chapter_1/Ch1_L0.tscn" id="8_7t1c5"]
 [ext_resource type="PackedScene" uid="uid://dpx7pe60aq0ti" path="res://Levels/Chapter_1/Ch1_L0B.tscn" id="9_25xes"]
 [ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Chapter_1/Ch1_L1D.tscn" id="11_up2xp"]
+[ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="Finish"]
 [ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
+[ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="MusicCleanup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4hwk"]
+size = Vector2(32, 18)
 
 [node name="Chapter1" type="Node2D" unique_id=387140258]
 
@@ -42,13 +47,24 @@ position = Vector2(2368, -488)
 position = Vector2(2688, -288)
 
 [node name="Ch1_L4" parent="Rooms" unique_id=1062168194 instance=ExtResource("5_55r17")]
-position = Vector2(3016, -464)
+position = Vector2(3016, -600)
 
 [node name="Ch1_L5" parent="Rooms" unique_id=1421901898 instance=ExtResource("7_7t1c5")]
-position = Vector2(3336, -544)
+position = Vector2(3336, -680)
+
+[node name="Finish" type="Node2D" parent="." unique_id=1313409855]
+position = Vector2(3592, -536)
+script = ExtResource("Finish")
+
+[node name="Area2D" type="Area2D" parent="Finish" unique_id=388757760]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=737040593]
+position = Vector2(8, -136)
+shape = SubResource("RectangleShape2D_v4hwk")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
 process_mode = 3
 stream = ExtResource("5_ghrd1")
-volume_db = -12.156
+volume_db = -8.0
 autoplay = true
+script = ExtResource("MusicCleanup")

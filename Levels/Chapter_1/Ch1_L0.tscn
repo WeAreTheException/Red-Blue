@@ -102,7 +102,7 @@ preserve_crossing_height = false
 required_direction = 1
 print_debug = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Exits/ToPrevious" unique_id=1378328287]
+[node name="CollisionShape2D" parent="Navigation/Exits/ToPrevious" index="0"]
 shape = SubResource("RectangleShape2D_huewy")
 
 [node name="ToNext" type="Area2D" parent="Navigation/Exits" unique_id=1144731716 instance=ExtResource("14_wph7c")]
@@ -115,5 +115,5 @@ preserve_crossing_height = false
 required_direction = 2
 print_debug = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Exits/ToNext" unique_id=1421399744]
+[node name="CollisionShape2D" parent="Navigation/Exits/ToNext" index="0"]
 shape = SubResource("RectangleShape2D_i3tkx")
