@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Camera/RoomBounds.tscn" id="Bounds"]
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="Spawn"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="Terrain"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="NormalSpikes"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="YellowSpikes"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="BlueSpikes"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="YellowBlocks"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="BlueBlocks"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="TemporaryPlatforms"]
+
+[node name="LevelTemplate" type="Node2D"]
+
+[node name="CameraBounds" parent="." instance=ExtResource("Bounds")]
+room_size = Vector2(320, 180)
+
+[node name="Spawn" parent="." instance=ExtResource("Spawn")]
+position = Vector2(24, 152)
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+
+[node name="YellowBlocks" parent="Environment" instance=ExtResource("YellowBlocks")]
+
+[node name="BlueBlocks" parent="Environment" instance=ExtResource("BlueBlocks")]
+
+[node name="NormalSpikes" parent="Environment" instance=ExtResource("NormalSpikes")]
+
+[node name="YellowSpikes" parent="Environment" instance=ExtResource("YellowSpikes")]
+
+[node name="BlueSpikes" parent="Environment" instance=ExtResource("BlueSpikes")]
+
+[node name="TemporaryPlatforms" parent="Environment" instance=ExtResource("TemporaryPlatforms")]
+
+[editable path="Environment/Terrain"]

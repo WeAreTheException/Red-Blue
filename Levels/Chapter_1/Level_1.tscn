@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bs48l0s6gwxgr" path="res://Levels/Level1/Level1.png" id="21_kfv6s"]
 [ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ar1si"]
 size = Vector2(320, 8)
 
@@ -181,7 +183,7 @@ radius = 8.0
 
 [node name="Level1" type="Node2D" unique_id=1785950857]
 
-[node name="Spawn" type="Node2D" parent="." unique_id=50164995]
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(-140, 48)
 metadata/_edit_lock_ = true
 

@@ -1,17 +1,19 @@
 extends Node2D
 
 
-## Isolate the two authored rooms without altering their chapter connections.
+## Only this test uses room boundaries. Existing chapter scenes are unchanged.
 func _ready() -> void:
-	var first := get_node("Rooms/Starting/Navigation/Exit") as RoomGateway
-	var second := get_node("Rooms/Ch1_L0/Navigation/Entrance") as RoomGateway
-	first.destination_room_name = &"Ch1_L0"
-	first.destination_doorway = &"Entrance"
-	second.destination_room_name = &"Starting"
-	second.destination_doorway = &"Exit"
-	# Side crossings retain their height instead of pulling toward checkpoint Y.
-	first.preserve_crossing_height = true
-	second.preserve_crossing_height = true
-	var unused := get_node("Rooms/Ch1_L0/Navigation/Exit") as RoomGateway
-	unused.enabled = false
-	unused.destination_room_name = &""
+	_disable_doorway_triggers($Rooms)
+
+
+func _disable_doorway_triggers(node: Node) -> void:
+	if node is RoomGateway:
+		node.enabled = false
+		node.set_physics_process(false)
+		node.destination_room_name = &""
+		var trigger := node.get_node("Trigger") as Area2D
+		trigger.monitoring = false
+		trigger.collision_mask = 0
+	for child in node.get_children():
+		_disable_doorway_triggers(child)
+

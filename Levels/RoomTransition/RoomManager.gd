@@ -73,7 +73,8 @@ func transition_to_room_node(
 	spawn_id: StringName,
 	preserve_height: bool = false,
 	completion_mode: int = 0,
-	destination_marker: RespawnMarker = null
+	destination_marker: Node2D = null,
+	entry_position: Vector2 = Vector2(INF, INF)
 ) -> void:
 	if _transitioning or destination_room == null or player == null:
 		return
@@ -126,7 +127,7 @@ func transition_to_room_node(
 	camera_follow.lock_for_room_transition()
 	_pan_from = camera_follow._follow_position
 	_player_from = player.global_position
-	_player_to = destination_spawn.get_spawn_position()
+	_player_to = entry_position if entry_position.is_finite() else destination_spawn.get_spawn_position()
 	if (
 		preserve_height
 		and destination_bounds.get_global_rect().has_point(Vector2(_player_to.x, _player_from.y))
@@ -199,7 +200,7 @@ func _place_player_at_start() -> void:
 
 		return
 
-	var spawn: RespawnMarker = _find_spawn(current_room, starting_spawn_id)
+	var spawn: Node2D = _find_spawn(current_room, starting_spawn_id)
 	if spawn == null:
 		spawn = _find_spawn(current_room, &"default")
 	if spawn == null:
@@ -250,19 +251,14 @@ func _find_loaded_room(room_scene: PackedScene) -> Node2D:
 	return null
 
 
-func _find_spawn(node: Node, target_spawn_id: StringName) -> RespawnMarker:
-	if node is RespawnMarker:
-		var spawn: RespawnMarker = node as RespawnMarker
-
-		if target_spawn_id.is_empty() or spawn.spawn_id == target_spawn_id:
-			return spawn
-
-	for child: Node in node.get_children():
-		var found_spawn: RespawnMarker = _find_spawn(child, target_spawn_id)
-
-		if found_spawn != null:
-			return found_spawn
-
+func _find_spawn(node: Node, target_spawn_id: StringName) -> Node2D:
+	if node is RespawnMarker or node is RoomSpawn:
+		if target_spawn_id.is_empty() or node.get("spawn_id") == target_spawn_id:
+			return node as Node2D
+	for child in node.get_children():
+		var found := _find_spawn(child, target_spawn_id)
+		if found != null:
+			return found
 	return null
 
 

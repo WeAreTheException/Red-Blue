@@ -21,8 +21,12 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	process_physics_priority = 90
-	var trigger := get_node("Trigger") as RespawnMarker
-	trigger.spawn_point = get_node("Spawn") as Node2D
+	var trigger := get_node_or_null("Trigger") as RespawnMarker
+	if trigger == null:
+		# Legacy doorway shells are inert when their trigger has been removed.
+		set_physics_process(false)
+		return
+	trigger.spawn_point = get_node_or_null("Spawn") as Node2D
 	call_deferred("_connect_doorway")
 
 
@@ -64,7 +68,9 @@ func suppress_arrival(player: PlayerRoot) -> void:
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or _manager == null or _manager._transitioning or get_tree().paused:
 		return
-	var trigger := get_node("Trigger") as RespawnMarker
+	var trigger := get_node_or_null("Trigger") as RespawnMarker
+	if trigger == null or not trigger.monitoring:
+		return
 	var bodies := trigger.get_overlapping_bodies()
 	if _arrival_player != null:
 		if _arrival_settle_frames > 0:
@@ -106,7 +112,9 @@ func _try_cross(player: PlayerRoot) -> void:
 			room = room.get_parent()
 			if room == null:
 				return
-		var marker := _destination.get_node("Trigger") as RespawnMarker
+		var marker := _destination.get_node_or_null("Trigger") as RespawnMarker
+		if marker == null:
+			return
 		_triggered = true
 		_manager.transition_to_room_node(
 			room, marker.spawn_id, preserve_crossing_height, strawberry_completion, marker

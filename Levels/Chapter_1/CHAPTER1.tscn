@@ -12,14 +12,17 @@
 [ext_resource type="PackedScene" uid="uid://dpx7pe60aq0ti" path="res://Levels/Chapter_1/Ch1_L0B.tscn" id="9_25xes"]
 [ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Chapter_1/Ch1_L1D.tscn" id="11_up2xp"]
 [ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="Finish"]
-[ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
+[ext_resource type="Script" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="Manager"]
 [ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="MusicCleanup"]
+
+[sub_resource type="RectangleShape2D" id="ChapterFinishZone"]
+size = Vector2(32, 18)
 
 [node name="Chapter1" type="Node2D" unique_id=387140258]
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1200011252]
 script = ExtResource("Manager")
-starting_spawn_id = &"from_left"
+starting_spawn_id = &"default"
 
 [node name="Starting" parent="Rooms" unique_id=812557695 instance=ExtResource("5_1hxrq")]
 
@@ -60,3 +63,11 @@ stream = ExtResource("5_ghrd1")
 volume_db = -8.0
 autoplay = true
 script = ExtResource("MusicCleanup")
+
+[node name="Area2D" type="Area2D" parent="Finish"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D"]
+position = Vector2(8, -136)
+shape = SubResource("ChapterFinishZone")

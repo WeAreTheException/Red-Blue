@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://ckytlxbavp0xj"]
 
 [ext_resource type="Shader" uid="uid://bn7xlckeib3kx" path="res://Shaders/HalftonesReal.gdshader" id="1_n7ymb"]
-[ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="2_b8tmw"]
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="3_m4fjp"]
 [ext_resource type="Shader" uid="uid://brrnuux81p04o" path="res://Shaders/Halftones.gdshader" id="4_t70kg"]
 [ext_resource type="Texture2D" uid="uid://5ldj0fhhwgdy" path="res://Shaders/8PixelCircle.png" id="5_y120k"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="6_nkdwm"]
 [ext_resource type="Script" uid="uid://cficjfe4qtfyi" path="res://Environment/VanishTrigger.gd" id="7_ca2cu"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="9_0jddu"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="10_4h741"]
-[ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="11_23jjg"]
 
 [ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l7mtv"]
 shader = ExtResource("1_n7ymb")
@@ -33,12 +32,6 @@ shader_parameter/offset = Vector2(0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q6exc"]
 size = Vector2(360, 169)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f61kr"]
-size = Vector2(16, 40)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoeuh"]
-size = Vector2(64, 16)
 
 [node name="Level_5" type="Node2D" unique_id=2059484946]
 
@@ -341,28 +334,5 @@ shape = SubResource("RectangleShape2D_q6exc")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="Markers" type="Node2D" parent="." unique_id=2064644958]
-metadata/_edit_lock_ = true
-
-[node name="Spawn" type="Node2D" parent="Markers" unique_id=612249586]
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(-120, 40)
-
-[node name="Area2D" type="Area2D" parent="Markers/Spawn" unique_id=1332214493]
-script = ExtResource("10_4h741")
-spawn_id = &"from_bottom"
-print_debug = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/Spawn/Area2D" unique_id=1313262619]
-position = Vector2(0, -21)
-shape = SubResource("RectangleShape2D_f61kr")
-
-[node name="Exit" type="Node2D" parent="Markers" unique_id=948069896]
-position = Vector2(-20, -64)
-metadata/_edit_lock_ = true
-
-[node name="Area2D" type="Area2D" parent="Markers/Exit" unique_id=1350238655]
-script = ExtResource("11_23jjg")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/Exit/Area2D" unique_id=1145072094]
-position = Vector2(52, -16)
-shape = SubResource("RectangleShape2D_eoeuh")

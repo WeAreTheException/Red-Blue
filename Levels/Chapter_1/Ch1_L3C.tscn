@@ -8,19 +8,11 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="7_nqojb"]
 [ext_resource type="PackedScene" uid="uid://bqyha8fh5xjur" path="res://Collectibles/Strawberry/Strawberry.tscn" id="10_snfey"]
 [ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="10_v14a0"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="GatewayEntry"]
-[ext_resource type="Script" uid="uid://qi62vv6e0auv" path="res://Levels/RoomTransition/RoomGateway.gd" id="GatewayScript"]
+
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_niy8u"]
 size = Vector2(320, 360)
-
-[sub_resource type="RectangleShape2D" id="GatewayShape_4"]
-resource_local_to_scene = true
-size = Vector2(8, 64)
-
-[sub_resource type="RectangleShape2D" id="GatewayShape_2"]
-resource_local_to_scene = true
-size = Vector2(8, 40)
 
 [node name="Ch1_L3C" type="Node2D" unique_id=1717685613]
 
@@ -40,9 +32,6 @@ position = Vector2(160, -2)
 shape = SubResource("RectangleShape2D_niy8u")
 disabled = true
 metadata/_edit_lock_ = true
-
-[node name="Spawn" type="Node2D" parent="." unique_id=208546484]
-position = Vector2(8, 120)
 
 [node name="Strawberry" parent="." unique_id=1379040233 instance=ExtResource("10_snfey")]
 position = Vector2(152, 16)
@@ -69,42 +58,5 @@ tile_map_data = PackedByteArray("AAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAA
 [node name="TemporaryPlatforms" parent="Environment" unique_id=580526366 instance=ExtResource("10_v14a0")]
 tile_map_data = PackedByteArray("AAAcAAgAAAAAAAAAAAAdAAgAAAAAAAAAAAAeAAgAAAAAAAAAAAAIAPP/AAAAAAAAAAAJAPP/AAAAAAAAAAAKAPP/AAAAAAAAAAALAPP/AAAAAAAAAAAMAPP/AAAAAAAAAAAOAPP/AAAAAAAAAAANAPP/AAAAAAAAAAAHAPP/AAAAAAAAAAAGAPP/AAAAAAAAAAAFAPP/AAAAAAAAAAAEAPP/AAAAAAAAAAA=")
 
-[node name="Navigation" type="Node2D" parent="." unique_id=993710717]
-
-[node name="Entrance" type="Node2D" parent="Navigation" unique_id=28825646]
-script = ExtResource("GatewayScript")
-destination_room_name = &"Ch1_L1D"
-destination_doorway = &"Exit"
-outward_direction = Vector2(-1, 0)
-
-[node name="Trigger" type="Area2D" parent="Navigation/Entrance" unique_id=688892916 node_paths=PackedStringArray("spawn_point")]
-position = Vector2(4, 104)
-collision_layer = 0
-script = ExtResource("GatewayEntry")
-spawn_id = &"from_left"
-spawn_point = NodePath("../Spawn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Entrance/Trigger" unique_id=1615153906]
-position = Vector2(0, -16)
-shape = SubResource("GatewayShape_4")
-
-[node name="Spawn" type="Node2D" parent="Navigation/Entrance" unique_id=1855117727]
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 120)
-
-[node name="Exit" type="Node2D" parent="Navigation" unique_id=986097036]
-script = ExtResource("GatewayScript")
-destination_room_name = &"Ch1_L4"
-
-[node name="Trigger" type="Area2D" parent="Navigation/Exit" unique_id=1071007401 node_paths=PackedStringArray("spawn_point")]
-position = Vector2(316, -151)
-collision_layer = 0
-script = ExtResource("GatewayEntry")
-spawn_id = &"from_right"
-spawn_point = NodePath("../Spawn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Exit/Trigger" unique_id=1688673710]
-position = Vector2(0, -5)
-shape = SubResource("GatewayShape_2")
-
-[node name="Spawn" type="Node2D" parent="Navigation/Exit" unique_id=1733630448]
-position = Vector2(304, -135)

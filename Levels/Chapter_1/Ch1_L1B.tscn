@@ -7,19 +7,11 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="9_6spcr"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tscn" id="11_hcsgn"]
 
-[ext_resource type="Script" path="res://Levels/RoomTransition/RoomGateway.gd" id="GatewayScript"]
-[ext_resource type="Script" path="res://Player/Respawn/RespawnMarker.gd" id="GatewayEntry"]
+
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]
 size = Vector2(320, 180)
-
-[sub_resource type="RectangleShape2D" id="GatewayShape_2"]
-resource_local_to_scene = true
-size = Vector2(8, 72)
-
-[sub_resource type="RectangleShape2D" id="GatewayShape_4"]
-resource_local_to_scene = true
-size = Vector2(8, 48)
 
 [node name="Ch1_L3" type="Node2D" unique_id=869843549]
 
@@ -63,51 +55,5 @@ points = PackedVector2Array(304, -136, 304, -64)
 width = 1.0
 default_color = Color(0.7, 0.7, 0.4, 0.65)
 
-[node name="Navigation" type="Node2D" parent="." unique_id=1863384044]
-
-[node name="Entrance" type="Node2D" parent="Navigation"]
-script = ExtResource("GatewayScript")
-enabled = true
-destination_room_name = &"Ch1_L0B"
-destination_doorway = &"Exit"
-outward_direction = Vector2(-1, 0)
-preserve_crossing_height = false
-
-[node name="Trigger" type="Area2D" parent="Navigation/Entrance" node_paths=PackedStringArray("spawn_point")]
-position = Vector2(4, 128)
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("GatewayEntry")
-spawn_id = &"from_left"
-spawn_point = NodePath("../Spawn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Entrance/Trigger"]
-position = Vector2(0, 0)
-shape = SubResource("GatewayShape_4")
-
-[node name="Spawn" type="Node2D" parent="Navigation/Entrance"]
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 144)
-
-[node name="Exit" type="Node2D" parent="Navigation"]
-script = ExtResource("GatewayScript")
-enabled = true
-destination_room_name = &"Ch1_L6"
-destination_doorway = &"Entrance"
-outward_direction = Vector2(1, 0)
-preserve_crossing_height = false
-
-[node name="Trigger" type="Area2D" parent="Navigation/Exit" node_paths=PackedStringArray("spawn_point")]
-position = Vector2(316, 57)
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("GatewayEntry")
-spawn_id = &"from_right"
-spawn_point = NodePath("../Spawn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Navigation/Exit/Trigger"]
-position = Vector2(0, -21)
-shape = SubResource("GatewayShape_2")
-
-[node name="Spawn" type="Node2D" parent="Navigation/Exit"]
-position = Vector2(304, 73)
-

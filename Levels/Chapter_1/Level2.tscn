@@ -5,12 +5,10 @@
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="7_ohyp5"]
 [ext_resource type="Texture2D" uid="uid://bbmfwdcgt3qkr" path="res://Environment/Platform/RedSpike.png" id="7_wx4rb"]
 [ext_resource type="Texture2D" uid="uid://bta8p4lk11qdy" path="res://Environment/Platform/BlueSpikeSpike.png" id="8_gihsq"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="8_plqfe"]
 
 [ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2r6i"]
-size = Vector2(24, 88)
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_axrbu"]
 
@@ -20,17 +18,6 @@ size = Vector2(24, 88)
 size = Vector2(556, 180)
 
 [node name="Level3" type="Node2D" unique_id=923864493]
-
-[node name="Spawn" type="Node2D" parent="." unique_id=2013114001]
-position = Vector2(-136, 72)
-
-[node name="Area2D" type="Area2D" parent="Spawn" unique_id=1989762145]
-script = ExtResource("8_plqfe")
-spawn_id = &"from_left"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn/Area2D" unique_id=830759165]
-position = Vector2(-4, -44)
-shape = SubResource("RectangleShape2D_c2r6i")
 
 [node name="Chunk1" type="Node2D" parent="." unique_id=966147485]
 
@@ -350,3 +337,6 @@ position = Vector2(118, 1)
 shape = SubResource("RectangleShape2D_axrbu")
 disabled = true
 metadata/_edit_lock_ = true
+
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
+position = Vector2(-136, 72)

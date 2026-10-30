@@ -1,12 +1,6 @@
-[gd_scene load_steps=3 format=3]
-[ext_resource type="Script" path="res://Player/Respawn/RespawnMarker.gd" id="1"]
-[sub_resource type="RectangleShape2D" id="Trigger"]
-resource_local_to_scene = true
-size = Vector2(12,16)
-[node name="Spawn" type="Area2D"]
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("1")
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -6)
-shape = SubResource("Trigger")
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Player/Respawn/RoomSpawn.gd" id="SpawnScript"]
+
+[node name="Spawn" type="Marker2D"]
+script = ExtResource("SpawnScript")

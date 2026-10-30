@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c2l8pri7pgm10"]
 
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="1_0mr58"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="1_tfmp2"]
 [ext_resource type="PackedScene" uid="uid://cp7h8mwtch3aa" path="res://Camera/Camera.tscn" id="11_lncm8"]
 [ext_resource type="Script" uid="uid://d3u7t7gbv2n6e" path="res://Environment/EnvironmentBody.gd" id="16_l2wyi"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="17_kr07x"]
@@ -11,17 +10,13 @@
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="23_tfmp2"]
 [ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_hph6r"]
 radius = 8.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2h6i1"]
 size = Vector2(556, 180)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7rko"]
-size = Vector2(16, 64)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcssr"]
-size = Vector2(16, 40)
 
 [node name="Level4" type="Node2D" unique_id=98120481]
 
@@ -651,30 +646,6 @@ shape = SubResource("RectangleShape2D_2h6i1")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="Markers" type="Node2D" parent="." unique_id=1450956964]
-position = Vector2(160, 96)
-
-[node name="Spawn" type="Node2D" parent="Markers" unique_id=1329023077]
-position = Vector2(-136, 64)
-
-[node name="Area2D" type="Area2D" parent="Markers/Spawn" unique_id=133640363]
-script = ExtResource("1_tfmp2")
-spawn_id = &"from_left"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/Spawn/Area2D" unique_id=186782086]
-position = Vector2(0, -32)
-shape = SubResource("RectangleShape2D_n7rko")
-
-[node name="Spawn2" type="Node2D" parent="Markers" unique_id=779015203]
-position = Vector2(156, -40)
-
-[node name="Area2D" type="Area2D" parent="Markers/Spawn2" unique_id=1025465535]
-script = ExtResource("1_tfmp2")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/Spawn2/Area2D" unique_id=405087687]
-position = Vector2(0, -20)
-shape = SubResource("RectangleShape2D_lcssr")
-
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1635907230]
 position = Vector2(160, 96)
 polygon = PackedVector2Array(16, -84, 16, -96, -160, -96, -160, 96, 400, 96, 400, -96, 32, -96, 32, -84, 392, -84, 392, 84, -152, 85, -152, -84)
@@ -686,3 +657,6 @@ width = 1.0
 default_color = Color(0, 0, 0, 1)
 
 [node name="Camera" parent="." unique_id=752428712 instance=ExtResource("11_lncm8")]
+
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
+position = Vector2(316, 56)

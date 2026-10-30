@@ -2,15 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cikdsjqoi6inm" path="res://Levels/Chapter_1/Ch1_L1.tscn" id="1_iyksc"]
 [ext_resource type="PackedScene" uid="uid://dv162e12dbcfq" path="res://Levels/Chapter_1/Ch1_L0.tscn" id="2_glnuw"]
-[ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
-[ext_resource type="Script" path="res://Levels/RoomTransition/CameraTransitionTest.gd" id="Setup"]
+[ext_resource type="Script" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="Manager"]
 
 [node name="CameraTransitionTest" type="Node2D" unique_id=1034967176]
-script = ExtResource("Setup")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1383925582]
 script = ExtResource("Manager")
-starting_spawn_id = &"from_left"
+starting_spawn_id = &"default"
 
 [node name="Starting" parent="Rooms" unique_id=812557695 instance=ExtResource("1_iyksc")]
 

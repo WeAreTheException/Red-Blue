@@ -9,8 +9,8 @@
 [ext_resource type="Shader" uid="uid://b00khmkcujoy1" path="res://Shaders/CRT.gdshader" id="8_73dfn"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="9_1mhnn"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="9_2anu5"]
-[ext_resource type="Script" uid="uid://don73e2npfp5a" path="res://Player/Respawn/RespawnMarker.gd" id="10_ok26d"]
-[ext_resource type="Script" uid="uid://b2utpm0apq5cx" path="res://Levels/RoomTransition/RoomExit.gd" id="11_ltfoy"]
+
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6mj8b"]
 texture = ExtResource("1_6cqw5")
@@ -34,9 +34,6 @@ shader_parameter/brightness = 1.07
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kkla7"]
 size = Vector2(320, 180)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s38iw"]
-size = Vector2(8, 72)
 
 [node name="Ch1_L1" type="Node2D" unique_id=1251900099]
 
@@ -99,32 +96,11 @@ shape = SubResource("RectangleShape2D_kkla7")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="Spawn" type="Area2D" parent="." unique_id=1297579703]
-position = Vector2(8, 152)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("10_ok26d")
-
 [node name="ReturnMark" type="Line2D" parent="." unique_id=1322284079]
 position = Vector2(8, 152)
 points = PackedVector2Array(0, -88, 0, 0)
 width = 1.0
 default_color = Color(0.7, 0.7, 0.4, 0.65)
 
-[node name="FromLeft" type="Area2D" parent="." unique_id=287113498]
-position = Vector2(16, 152)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("10_ok26d")
-spawn_id = &"from_left"
-
-[node name="ExitToL1" type="Area2D" parent="." unique_id=1518141721]
-position = Vector2(4, 124)
-collision_layer = 0
-script = ExtResource("11_ltfoy")
-destination_spawn_id = &"from_right"
-required_direction = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToL1" unique_id=1598200595]
-position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_s38iw")
+[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
+position = Vector2(8, 152)
