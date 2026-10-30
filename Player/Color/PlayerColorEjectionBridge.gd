@@ -31,6 +31,12 @@ var _travel_effects_active := false
 @export var player_collision_shape: CollisionShape2D
 @export var player_death: PlayerDeath
 
+@export_group("Ejection Forgiveness")
+@export_range(0, 8, 1) var ejection_corner_correction: int = 4
+@export_range(0.0, 0.2, 0.01) var exit_invulnerability_time: float = 0.08
+var _exit_protection_left: float = 0.0
+var _travel_correction_x: float = 0.0
+
 @export_group("Up Ejection")
 
 @export var travel_acceleration: float = 750.0
@@ -111,6 +117,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_exit_protection_left = maxf(0.0, _exit_protection_left - delta)
 	if _ejection_jump_buffer_timer > 0.0:
 		_ejection_jump_buffer_timer = maxf(0.0, _ejection_jump_buffer_timer - delta)
 
@@ -123,6 +130,8 @@ func begin_color_transaction() -> void:
 		return
 
 	is_color_transaction_active = true
+	_exit_protection_left = 0.0
+	_travel_correction_x = 0.0
 
 	_stop_travel_bursts()
 	_last_ejection_result.clear()
@@ -258,7 +267,11 @@ func apply_position_correction(result: Dictionary) -> void:
 		_horizontal_speed = _controlled_horizontal_speed(_horizontal_speed, delta)
 
 		var requested_x := player.global_position.x + _horizontal_speed * delta
-		var desired_x := clampf(requested_x, horizontal_min_x, horizontal_max_x)
+		var desired_x := clampf(
+			requested_x,
+			horizontal_min_x + _travel_correction_x,
+			horizontal_max_x + _travel_correction_x
+		)
 		if not is_equal_approx(desired_x, requested_x):
 			_horizontal_speed = 0.0
 
@@ -284,6 +297,7 @@ func apply_position_correction(result: Dictionary) -> void:
 		remaining -= (movement_amount)
 
 	_stop_travel_bursts()
+	_exit_protection_left = exit_invulnerability_time
 	_last_travel_speed = (travel_speed)
 
 
@@ -351,6 +365,10 @@ func _move_ejection_up(distance: float) -> bool:
 		if player.get_death().is_dead:
 			return false
 		var step := minf(1.0, remaining)
+		if player.test_move(player.global_transform, Vector2.UP * step):
+			if not _try_ejection_corner_nudge(step):
+				player.get_death().die()
+				return false
 		var hit := player.move_and_collide(Vector2.UP * step)
 		if hit != null:
 			player.get_death().die()
@@ -559,4 +577,41 @@ func try_exit_jump() -> bool:
 
 
 func is_travel_camera_active() -> bool:
-	return _travel_effects_active and is_color_transaction_active and is_instance_valid(player) and not player.get_death().is_dead
+	return (
+		_travel_effects_active
+		and is_color_transaction_active
+		and is_instance_valid(player)
+		and not player.get_death().is_dead
+	)
+
+
+func has_exit_protection() -> bool:
+	return _exit_protection_left > 0.0
+
+
+func _try_ejection_corner_nudge(up_step: float) -> bool:
+	var preferred := player.movement.movement_state.moveX
+	if preferred == 0:
+		preferred = player.movement.movement_state.Facing
+	if preferred == 0:
+		preferred = 1
+	for distance in range(1, ejection_corner_correction + 1):
+		for direction in [preferred, -preferred]:
+			var offset := Vector2(distance * direction, 0)
+			if absf(_travel_correction_x + offset.x) > ejection_corner_correction:
+				continue
+			if player.test_move(player.global_transform, offset):
+				continue
+			var candidate := player.global_transform
+			candidate.origin += offset
+			if player.test_move(candidate, Vector2.UP * up_step):
+				continue
+			for pixel in distance:
+				if player.move_and_collide(Vector2(direction, 0)) != null:
+					return false
+				CelesteSpike.check_player(player, true)
+				if player.get_death().is_dead:
+					return false
+			_travel_correction_x += offset.x
+			return true
+	return false

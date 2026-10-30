@@ -19,6 +19,8 @@
 [ext_resource type="Script" path="res://Player/Audio/PlayerColorEjectionSFX.gd" id="EjectionAudio"]
 [ext_resource type="AudioStream" path="res://Sound/ColorBlock1.wav" id="EjectionLoop"]
 
+[ext_resource type="Script" path="res://Player/Visuals/Effects/DashRefill/DashRefillEffect.gd" id="DashRefillEffect"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
 
@@ -119,3 +121,6 @@ script = ExtResource("BlockBurstsScript")
 [node name="EjectionLoop" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("EjectionLoop")
 script = ExtResource("EjectionAudio")
+
+[node name="DashRefillEffect" type="Node2D" parent="."]
+script = ExtResource("DashRefillEffect")

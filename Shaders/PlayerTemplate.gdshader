@@ -16,6 +16,9 @@ uniform vec4 outline_color : source_color = vec4(0.003922, 0.078431, 0.141176, 1
 
 // The existing outside border is a dash-availability indicator.
 uniform bool dash_available = true;
+uniform float outline_refill : hint_range(0.0,1.0) = 1.0;
+uniform float outline_charge : hint_range(0.0,1.0) = 0.0;
+uniform vec4 outline_charge_color : source_color = vec4(0.94902,0.93333,0.89020,1.0);
 
 // Whole-character color immersion while travelling inside a color block.
 uniform bool block_tint_enabled = false;
@@ -29,10 +32,12 @@ void vertex() {
 }
 
 void fragment() {
-    vec4 source = texture(TEXTURE, UV);
+    vec2 texel_uv = (floor(UV / TEXTURE_PIXEL_SIZE) + vec2(0.5)) * TEXTURE_PIXEL_SIZE;
+    vec4 source = texture(TEXTURE, texel_uv);
     float value = max(source.r, max(source.g, source.b));
     float alpha = source.a;
-    if (!dash_available && value < 0.12) {
+    bool outside_border = false;
+    if (source.a > 0.5 && value < 0.12) {
         // Detect only outside border pixels, retaining eyes and interior details.
         // Clamp samples to the 16x16 frame so neighboring atlas frames cannot bleed.
         vec2 local_pixel = mod(floor(UV / TEXTURE_PIXEL_SIZE), vec2(16.0));
@@ -44,12 +49,17 @@ void fragment() {
                 vec2 pixel = local_pixel + offset;
                 float sample_alpha = 0.0;
                 if (pixel.x >= 0.0 && pixel.y >= 0.0 && pixel.x < 16.0 && pixel.y < 16.0) {
-                    sample_alpha = texture(TEXTURE, UV + offset * TEXTURE_PIXEL_SIZE).a;
+                    sample_alpha = texture(TEXTURE, texel_uv + offset * TEXTURE_PIXEL_SIZE).a;
                 }
                 neighbor_alpha = min(neighbor_alpha, sample_alpha);
             }
         }
-        if (neighbor_alpha < 0.5) { alpha = 0.0; }
+        outside_border = neighbor_alpha < 0.5;
+        if (outside_border) {
+            // Reveal whole source-pixel rows from bottom to top; no fractional dark fringe.
+            float filled_rows = floor(clamp(outline_refill,0.0,1.0) * 16.0 + 0.0001);
+            if (!dash_available || local_pixel.y < 16.0 - filled_rows) { alpha = 0.0; }
+        }
     }
     vec3 col;
     if (value < 0.12) {
@@ -70,7 +80,8 @@ void fragment() {
         float value = dot(source.rgb, vec3(0.299, 0.587, 0.114));
         col = block_tint_color.rgb * mix(0.3, 1.15, value);
     }
-    if (crt_enabled) {
+    if (outside_border) { col = mix(outline_color.rgb, outline_charge_color.rgb, outline_charge); }
+    if (crt_enabled && !outside_border) {
         float wave = 0.5 + 0.5 * cos(FRAGCOORD.y / scanline_size * 6.283185);
         col *= 1.0 - scanlines * (1.0 - wave);
         float stripe = mod(floor(FRAGCOORD.x), 3.0);

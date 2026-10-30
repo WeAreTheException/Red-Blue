@@ -5,6 +5,10 @@ const DRESS_SHADER: Shader = preload("res://Shaders/PlayerTemplate.gdshader")
 const ART_TEXTURE: Texture2D = preload("res://Player/Art/Template/Idle.png")
 const DEFAULT_FRAMES: SpriteFrames = preload("res://Player/Art/Template/CharacterFrames.tres")
 
+@export var outline_refill_time: float = 0.25
+@export var outline_settle_time: float = 0.12
+@export var outline_charge_color: Color = Color("f2eee3")
+
 @export var sprite_frames: SpriteFrames = DEFAULT_FRAMES
 @export var color: Color = Color("f2ab37"):
 	set(value):
@@ -27,6 +31,10 @@ var _was_grounded := true
 var _air_time := 0.0
 var _landing_left := 0.0
 var _immersed := false
+var _outline_progress := 1.0
+var _outline_flash := 0.0
+var _outline_previous_ready := false
+var _outline_initialized := false
 
 
 func _ready() -> void:
@@ -61,8 +69,26 @@ func _process(delta: float) -> void:
 	if player.get_death() != null and player.get_death().is_dead:
 		return
 	var state := player.movement.movement_state
+	var available := state.Dashes > 0
+	if not _outline_initialized:
+		_outline_progress = 1.0 if available else 0.0
+		_outline_initialized = true
+	elif not available:
+		_outline_progress = 0.0
+		_outline_flash = 0.0
+	elif not _outline_previous_ready:
+		_outline_progress = 0.0
+		_outline_flash = 1.0
+	else:
+		_outline_progress = minf(1.0, _outline_progress + delta / maxf(0.001, outline_refill_time))
+	if available and _outline_progress >= 1.0:
+		_outline_flash = move_toward(_outline_flash,0.0,delta/maxf(0.001,outline_settle_time))
+	_outline_previous_ready = available
 	if _dress != null:
-		_dress.set_shader_parameter("dash_available", state.Dashes > 0)
+		_dress.set_shader_parameter("dash_available", available)
+		_dress.set_shader_parameter("outline_refill", _outline_progress)
+		_dress.set_shader_parameter("outline_charge", _outline_flash)
+		_dress.set_shader_parameter("outline_charge_color", color)
 	var grounded := state.onGround
 	if grounded:
 		if not _was_grounded:
@@ -203,6 +229,7 @@ func _show_frame() -> void:
 func _update_dress() -> void:
 	if _dress != null:
 		_dress.set_shader_parameter("dress_color", color)
+		_dress.set_shader_parameter("outline_charge_color", color)
 		_dress.set_shader_parameter(
 			"highlight_color", Color("d8ddfa") if color.b > color.r else Color("faf5d8")
 		)
@@ -225,3 +252,13 @@ func set_ducked(duck: bool, _height_ratio: float = 1.0) -> void:
 
 func effect_origin() -> Vector2:
 	return to_global(get_rect().get_center())
+
+
+func begin_outline_refill() -> void:
+	_outline_progress = 0.0
+	_outline_flash = 1.0
+	_outline_previous_ready = true
+	_outline_initialized = true
+	if _dress != null:
+		_dress.set_shader_parameter("outline_refill",0.0)
+		_dress.set_shader_parameter("outline_charge",1.0)

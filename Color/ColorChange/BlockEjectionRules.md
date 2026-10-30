@@ -62,3 +62,22 @@ Tune Loop Volume Db (default +4), Fade In Time (0.015), Fade Out Time (0.035),
 and the AudioStreamPlayer's normal Pitch Scale (1.0) on Player/EjectionLoop.
 There is no automatic pitch ramp or added echo/reverb bus. Any existing texture
 or ambience baked into the user's sample is preserved.
+
+## Ejection corner forgiveness and launch grace
+
+Upward travel now tries the smallest swept horizontal correction (default maximum
+4 world pixels total per transaction) before treating a solid ceiling as lethal.
+Both directions are tried, with held horizontal direction/facing breaking ties.
+The sideways path and upward step must both be clear. The correction is carried
+into subsequent travel bounds, so steering does not snap back into the ceiling.
+Hazards remain checked on each sideways/vertical pixel. A sealed ceiling or a
+required correction beyond the budget still blocks travel and remains lethal.
+
+After successful upward travel completes, Exit Invulnerability Time grants 0.08
+seconds of protection, including the small commit/hop boundary. Failed travel,
+plain color swaps and side corrections do not grant it. A new color transaction
+clears old protection. The timer uses game delta, and death becomes active again
+when it expires. This supersedes earlier no-exit-grace notes in this document.
+
+Tune Player/Color/PlayerColorEjectionBridge > Ejection Forgiveness:
+Ejection Corner Correction (4) and Exit Invulnerability Time (0.08).

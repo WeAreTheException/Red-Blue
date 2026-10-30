@@ -75,6 +75,10 @@ func die() -> void:
 		print("PLAYER DIE BLOCKED: PLAYER MISSING")
 		return
 
+	var bridge := player.get_ejection_bridge()
+	if bridge != null and bridge.has_exit_protection():
+		return
+
 	is_dead = true
 
 	player.movement.disable_movement()
