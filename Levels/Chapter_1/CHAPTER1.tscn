@@ -15,18 +15,16 @@
 [ext_resource type="Script" uid="uid://plxu8vl6w5gy" path="res://Levels/RoomTransition/RoomManager.gd" id="Manager"]
 [ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="MusicCleanup"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4hwk"]
-size = Vector2(32, 18)
-
 [node name="Chapter1" type="Node2D" unique_id=387140258]
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1200011252]
 script = ExtResource("Manager")
+starting_spawn_id = &"from_left"
 
 [node name="Starting" parent="Rooms" unique_id=812557695 instance=ExtResource("5_1hxrq")]
 
 [node name="Ch1_L0" parent="Rooms" unique_id=62565134 instance=ExtResource("8_7t1c5")]
-position = Vector2(328, -96)
+position = Vector2(320, -96)
 
 [node name="Ch1_L2" parent="Rooms" unique_id=1251900099 instance=ExtResource("3_7b1f4")]
 position = Vector2(808, -96)
@@ -55,12 +53,6 @@ position = Vector2(3336, -680)
 [node name="Finish" type="Node2D" parent="." unique_id=1313409855]
 position = Vector2(3592, -536)
 script = ExtResource("Finish")
-
-[node name="Area2D" type="Area2D" parent="Finish" unique_id=388757760]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=737040593]
-position = Vector2(8, -136)
-shape = SubResource("RectangleShape2D_v4hwk")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
 process_mode = 3

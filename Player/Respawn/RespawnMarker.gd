@@ -12,6 +12,11 @@ func _snap_marker() -> void:
 @export var spawn_id: StringName = &"default"
 
 # Optional override; otherwise use the project's authored player scene.
+@export var spawn_point: Node2D
+
+func get_spawn_position() -> Vector2:
+	return spawn_point.global_position if is_instance_valid(spawn_point) else global_position
+
 @export var player_scene: PackedScene
 
 @export_group("Debug")
@@ -52,7 +57,7 @@ func ensure_player(parent: Node = null) -> PlayerRoot:
 	spawned.name = "Player"
 	spawned.process_mode = Node.PROCESS_MODE_PAUSABLE
 	spawned.position = (
-		(parent as Node2D).to_local(global_position) if parent is Node2D else global_position
+		(parent as Node2D).to_local(get_spawn_position()) if parent is Node2D else get_spawn_position()
 	)
 	spawned.respawn_point = self
 	parent.add_child(spawned)
@@ -71,6 +76,8 @@ func _spawn_if_missing() -> void:
 		if not scene.is_ancestor_of(node):
 			continue
 		if selected == null:
+			selected = node as RespawnMarker
+		if node.spawn_id == &"from_left" and selected.spawn_id != &"default":
 			selected = node as RespawnMarker
 		if node.spawn_id == &"default":
 			selected = node as RespawnMarker

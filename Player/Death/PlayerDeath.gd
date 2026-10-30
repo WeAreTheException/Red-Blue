@@ -11,6 +11,10 @@ var player: PlayerRoot
 var respawn: PlayerRespawn
 var feedback: DeathFeedback
 
+## Notification delay only; never holds the wipe or disables movement.
+@export_range(0.0, 3.0, 0.05) var respawn_event_delay: float = 0.5
+var _death_sequence := 0
+
 var is_dead: bool = false
 
 
@@ -80,6 +84,8 @@ func die() -> void:
 		return
 
 	is_dead = true
+	_death_sequence += 1
+	var sequence := _death_sequence
 
 	player.movement.disable_movement()
 
@@ -117,6 +123,11 @@ func die() -> void:
 
 	is_dead = false
 
+	# Gameplay and the reveal are already complete. Delay only the notification.
+	if respawn_event_delay > 0.0:
+		await get_tree().create_timer(respawn_event_delay, false).timeout
+	if sequence != _death_sequence or is_dead:
+		return
 	_broadcast_respawn()
 
 	respawn_finished.emit()
@@ -147,3 +158,4 @@ func _broadcast_respawn() -> void:
 		return
 
 	player_events.broadcast_player_respawned(player)
+

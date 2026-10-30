@@ -20,19 +20,18 @@ var _start_prompt: CanvasLayer
 var _play_accepted := false
 
 func _ready() -> void:
+ add_to_group("chapter_finish")
  process_mode = Node.PROCESS_MODE_ALWAYS
  _manager = get_node(rooms_path)
  total_strawberries = _count_strawberries(_manager)
  _area = get_node_or_null(finish_area_path) as Area2D
  if _area == null:
-  push_error("ChapterFinish: Assign an authored finish Area2D.")
-  set_process(false)
-  set_physics_process(false)
-  return
- _area.collision_layer = 0
- _area.collision_mask = 1
- _area.monitoring = true
- _area.body_entered.connect(_try_finish)
+  pass # Gateways finish chapters without a separate finish area.
+ else:
+  _area.collision_layer = 0
+  _area.collision_mask = 1
+  _area.monitoring = true
+  _area.body_entered.connect(_try_finish)
  PlayerEvents.player_died.connect(_on_death)
  _build_screen()
  _build_start_prompt()
@@ -129,7 +128,8 @@ func _has_started_moving() -> bool:
 func _physics_process(_delta: float) -> void:
  if finished or get_tree().paused: return
  _sync_finish()
- for body in _area.get_overlapping_bodies(): _try_finish(body)
+ if _area != null:
+  for body in _area.get_overlapping_bodies(): _try_finish(body)
 
 func _on_death(player: PlayerRoot) -> void:
  if not finished and player == _manager.player: total_deaths += 1
@@ -150,12 +150,13 @@ func _try_finish(body: Node2D) -> void:
  finish_run()
 
 func finish_run() -> void:
- if finished or _started_msec < 0: return
+ if finished: return
+ if _started_msec < 0: _started_msec = Time.get_ticks_msec()
  current_time = float(Time.get_ticks_msec() - _started_msec) / 1000.0
  finished = true
  var progress := get_node_or_null("/root/StrawberryProgress")
  if progress != null:
-  progress.call("complete_level", _manager.player, _last_room)
+  progress.call("complete_level", _manager.player, _manager._current_room)
   strawberries_collected = progress.earned_count
  if best_time < 0.0 or current_time < best_time:
   best_time = current_time

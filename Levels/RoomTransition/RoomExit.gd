@@ -50,6 +50,8 @@ func _fit_layout(resize: bool) -> void:
 
 @export_group("Destination")
 
+@export var complete_when_unconnected: bool = false
+
 @export var destination_room: PackedScene
 
 # Direct references avoid circular PackedScene dependencies for return doors.
@@ -121,6 +123,11 @@ func _on_body_entered(body: Node2D) -> void:
 		)
 	# Unconnected exits are inert when a level is run by itself.
 	if destination == null and destination_room == null:
+		if complete_when_unconnected and destination_room_name.is_empty():
+			var finish := get_tree().get_first_node_in_group("chapter_finish")
+			if finish != null:
+				_triggered = true
+				finish.call_deferred("finish_run")
 		return
 
 	_triggered = true

@@ -43,7 +43,6 @@ func _ready() -> void:
 	events.climb_ended.connect(_on_release)
 	events.climb_hopped.connect(_on_hop)
 	events.player_died.connect(_on_death)
-	events.player_respawned.connect(_on_respawn)
 	previous_position = player.global_position
 
 func play_sound(prefix: String) -> void:
@@ -107,6 +106,7 @@ func _on_action(who: PlayerRoot, action: StringName) -> void:
 	if who != player:
 		return
 	match action:
+		&"RESPAWN": _on_respawn(player)
 		&"JUMP": play_sound("jump")
 		&"SUPER JUMP": play_sound("jump_super")
 		&"WAVEDASH", &"HYPER JUMP": play_sound("jump_superslide")
@@ -175,3 +175,4 @@ func _physics_process(delta: float) -> void:
 		slide.play()
 	elif not sliding:
 		slide.stop()
+

@@ -17,9 +17,18 @@ func respawn() -> bool:
 
 	# Standalone player instances can respawn before touching a checkpoint.
 	if is_instance_valid(player.respawn_point):
-		player.global_position = player.respawn_point.global_position
+		player.global_position = (
+			player.respawn_point.get_spawn_position()
+			if player.respawn_point.has_method("get_spawn_position")
+			else player.respawn_point.global_position
+		)
 	else:
 		player.global_position = _initial_position
+
+	if is_instance_valid(player.respawn_point):
+		var doorway := player.respawn_point.get_parent() as RoomGateway
+		if doorway != null:
+			doorway.suppress_arrival(player)
 
 	player.velocity = Vector2.ZERO
 	player.movement.reset_movement()

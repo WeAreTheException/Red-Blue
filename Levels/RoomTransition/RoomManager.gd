@@ -72,7 +72,8 @@ func transition_to_room_node(
 	destination_room: Node2D,
 	spawn_id: StringName,
 	preserve_height: bool = false,
-	completion_mode: int = 0
+	completion_mode: int = 0,
+	destination_marker: RespawnMarker = null
 ) -> void:
 	if _transitioning or destination_room == null or player == null:
 		return
@@ -91,7 +92,12 @@ func transition_to_room_node(
 
 		return
 
-	var destination_spawn: RespawnMarker = _find_spawn(destination_room, spawn_id)
+	var destination_spawn := destination_marker
+	if destination_spawn != null and not destination_room.is_ancestor_of(destination_spawn):
+		push_error("RoomManager: Destination marker belongs to another room.")
+		return
+	if destination_spawn == null:
+		destination_spawn = _find_spawn(destination_room, spawn_id)
 
 	if destination_spawn == null:
 		push_error("RoomManager: Destination spawn not found: " + String(spawn_id))
@@ -108,6 +114,9 @@ func transition_to_room_node(
 		return
 
 	var source_room := _current_room
+	var doorway := destination_spawn.get_parent() as RoomGateway
+	if doorway != null:
+		doorway.suppress_arrival(player)
 	_transitioning = true
 	var saved_velocity := player.movement.movement_state.Speed
 	_previous_pause = get_tree().paused
@@ -117,7 +126,7 @@ func transition_to_room_node(
 	camera_follow.lock_for_room_transition()
 	_pan_from = camera_follow._follow_position
 	_player_from = player.global_position
-	_player_to = destination_spawn.global_position
+	_player_to = destination_spawn.get_spawn_position()
 	if (
 		preserve_height
 		and destination_bounds.get_global_rect().has_point(Vector2(_player_to.x, _player_from.y))
@@ -208,16 +217,19 @@ func _place_player_at_start() -> void:
 
 	_current_room = (current_room)
 
-	player.global_position = (spawn.global_position)
+	player.global_position = (spawn.get_spawn_position())
 
 	player.respawn_point = spawn
+	var doorway := spawn.get_parent() as RoomGateway
+	if doorway != null:
+		doorway.suppress_arrival(player)
 	get_tree().call_group(CAMERA_FOLLOW_GROUP, "snap_to_player")
 
 	if print_debug:
 		print("ROOM MANAGER -> STARTING ROOM: ", _current_room.name)
 
 		print(
-			"ROOM MANAGER -> PLAYER SPAWNED AT: ", starting_spawn_id, " | ", spawn.global_position
+			"ROOM MANAGER -> PLAYER SPAWNED AT: ", starting_spawn_id, " | ", spawn.get_spawn_position()
 		)
 
 
