@@ -62,6 +62,11 @@ func CanGrab() -> bool:
 	if direction == 0:
 		return false
 
+	# A wall already touching our back can be grabbed without first steering
+	# toward it. Facing still wins when walls exist on both sides.
+	if not _wall_check(direction) and collision.wall_contact(-direction, 1.0):
+		direction = -direction
+
 	# Do not grab a wall while velocity is
 	# carrying us directly away from it.
 	if int(sign(state.Speed.x)) == -direction:
