@@ -5,6 +5,8 @@
 
 [ext_resource type="Script" path="res://Camera/VerticalFramingGuide.gd" id="FramingGuide"]
 
+
+
 [node name="Camera" type="Node2D" unique_id=752428712 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_88gwk")
 camera = NodePath("Camera2D")

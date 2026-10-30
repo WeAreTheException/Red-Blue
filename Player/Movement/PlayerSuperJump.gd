@@ -30,11 +30,8 @@ func SuperJump() -> void:
 	movement.player_input.consume_jump()
 	movement.player_grab.cancel_hop()
 	var was_ducking: bool = state.Ducking or state.wavedashJumpTimer > 0.0
+	var was_wavedash: bool = was_ducking and (state.dash_landed_from_air or state.wavedashJumpTimer > 0.0)
 	state.wavedashJumpTimer = 0.0
-
-	var was_wavedash: bool = (
-		was_ducking and state.dash_landed_from_air and state.dash_refilled_after_air_landing
-	)
 
 	state.jumpGraceTimer = 0.0
 	state.varJumpTimer = player.VarJumpTime
@@ -49,7 +46,12 @@ func SuperJump() -> void:
 
 	state.Speed += movement.get_lift_boost()
 
-	if was_ducking:
+	if was_wavedash:
+		state.Ducking = false
+		var lift := movement.get_lift_boost()
+		state.Speed.x = player.WavedashJumpH * state.Facing + lift.x
+		state.Speed.y = player.JumpSpeed * player.WavedashJumpYMult + lift.y
+	elif was_ducking:
 		state.Ducking = false
 
 		state.Speed.x *= (player.DuckSuperJumpXMult)

@@ -6,6 +6,7 @@
 DuckSuperJumpXMult = 1.2
 DuckSuperJumpYMult = 0.3
 DashSpeed = 233.0
+EndDashSpeed = 90.0
 DashTime = 0.15
 
 [node name="CollisionShape2D" parent="." index="3" unique_id=1814494775]

@@ -175,6 +175,10 @@ const StVine: int = 3
 @export var DashCooldown: float = 0.2
 @export var DashRefillCooldown: float = 0.1
 @export_range(0.0, 0.15, 0.005) var WavedashJumpGrace: float = 0.06
+
+@export_group("Wavedash Jump")
+@export var WavedashJumpH: float = 270.0
+@export_range(0.1, 1.0, 0.01) var WavedashJumpYMult: float = 0.9
 @export var DashCornerCorrection: int = 4
 @export var DashVFloorSnapDist: int = 3
 @export var DashAttackTime: float = 0.3
