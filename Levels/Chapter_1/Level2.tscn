@@ -10,6 +10,7 @@
 
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_axrbu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5s6u2"]
@@ -340,3 +341,4 @@ metadata/_edit_lock_ = true
 
 [node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(-136, 72)
+

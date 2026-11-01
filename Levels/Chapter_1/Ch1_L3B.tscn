@@ -9,6 +9,7 @@
 
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pftuc"]
 size = Vector2(320, 180)
 
@@ -67,3 +68,4 @@ tile_map_data = PackedByteArray("AAD//xYAAwABAAUAAAAAABYAAwAEAAUAAAABABYAAwACAAU
 
 [node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(0, 168)
+

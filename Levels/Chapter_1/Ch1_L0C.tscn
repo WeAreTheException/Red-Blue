@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="8_yfohh"]
 [ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="9_uckh8"]
 
+
 [node name="Ch1_L0C" type="Node2D" unique_id=804956699]
 
 [node name="CameraBounds" parent="." unique_id=1550791210 instance=ExtResource("1_bomm7")]
@@ -41,3 +42,4 @@ tile_map_data = PackedByteArray("AAASABIAAwAAAAAAAQASABEAAwAAAAAAAQASABAAAwAAAAA
 warning_time = 0.35
 
 [editable path="Environment/Terrain"]
+

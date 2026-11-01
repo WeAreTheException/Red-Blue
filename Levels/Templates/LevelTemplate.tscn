@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="BlueBlocks"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="TemporaryPlatforms"]
 
+
+[ext_resource type="PackedScene" path="res://Environment/Tiles/OneWayPlatforms/OneWayPlatforms.tscn" id="OneWayPlatforms"]
+
 [node name="LevelTemplate" type="Node2D"]
 
 [node name="CameraBounds" parent="." instance=ExtResource("Bounds")]
@@ -34,4 +37,7 @@ position = Vector2(24, 152)
 
 [node name="TemporaryPlatforms" parent="Environment" instance=ExtResource("TemporaryPlatforms")]
 
+[node name="OneWayPlatforms" parent="Environment" instance=ExtResource("OneWayPlatforms")]
+
 [editable path="Environment/Terrain"]
+

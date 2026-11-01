@@ -1,11 +1,11 @@
 [gd_resource type="TileSet" format=3 uid="uid://dggtqvsxgi1hk"]
 
-[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="1_nohte"]
-[ext_resource type="Shader" uid="uid://c2qfc3m5xt77y" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="2_8x2xf"]
+[ext_resource type="Shader" uid="uid://c2qfc3m5xt77y" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="PlankCutout"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="PlankTexture"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nohte"]
 resource_name = "Snow edges, corners and fill"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 1:15/0 = 0
 1:15/0/terrain_set = 0
@@ -265,7 +265,7 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8x2xf"]
 resource_name = "Grass edges, corners and fill"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 1:8/0 = 0
 1:8/0/terrain_set = 1
@@ -524,11 +524,11 @@ texture_region_size = Vector2i(8, 8)
 7:9/0/custom_data_0 = "grass"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ggcvu"]
-shader = ExtResource("2_8x2xf")
+shader = ExtResource("PlankCutout")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wlhh5"]
 resource_name = "Decoration only - plants and icicles"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 1:7/0 = 0
 1:7/0/material = SubResource("ShaderMaterial_ggcvu")
@@ -749,7 +749,7 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iwr4v"]
 resource_name = "Dirt edges, corners and fill"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 1:1/0 = 0
 1:1/0/terrain_set = 2
@@ -1009,7 +1009,7 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kiixf"]
 resource_name = "Wood edges, corners and fill"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 9:15/0 = 0
 9:15/0/terrain_set = 3
@@ -1269,7 +1269,7 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xjqg2"]
 resource_name = "Stone edges, corners and fill"
-texture = ExtResource("1_nohte")
+texture = ExtResource("PlankTexture")
 texture_region_size = Vector2i(8, 8)
 9:1/0 = 0
 9:1/0/terrain_set = 4
@@ -1587,6 +1587,66 @@ texture_region_size = Vector2i(8, 8)
 5:13/0/material = SubResource("ShaderMaterial_ggcvu")
 5:13/0/custom_data_0 = "decoration"
 
+[sub_resource type="ShaderMaterial" id="OneWayWoodMaterial"]
+shader = ExtResource("PlankCutout")
+
+[sub_resource type="TileSetAtlasSource" id="OneWayWoodAtlas"]
+resource_name = "One-way wooden planks"
+texture = ExtResource("PlankTexture")
+margins = Vector2i(136, 16)
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/material = SubResource("OneWayWoodMaterial")
+0:0/0/terrain_set = 5
+0:0/0/terrain = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/custom_data_0 = "wood"
+1:0/0 = 0
+1:0/0/material = SubResource("OneWayWoodMaterial")
+1:0/0/terrain_set = 5
+1:0/0/terrain = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/left_side = 0
+1:0/0/custom_data_0 = "wood"
+2:0/next_alternative_id = 2
+2:0/0 = 0
+2:0/0/material = SubResource("OneWayWoodMaterial")
+2:0/0/terrain_set = 5
+2:0/0/terrain = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+2:0/0/terrains_peering_bit/right_side = 0
+2:0/0/terrains_peering_bit/left_side = 0
+2:0/0/custom_data_0 = "wood"
+2:0/1 = 1
+2:0/1/material = SubResource("OneWayWoodMaterial")
+2:0/1/terrain_set = 5
+2:0/1/terrain = 0
+2:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+2:0/1/physics_layer_0/polygon_0/one_way = true
+2:0/1/custom_data_0 = "wood"
+3:0/0 = 0
+3:0/0/material = SubResource("OneWayWoodMaterial")
+3:0/0/terrain_set = 5
+3:0/0/terrain = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+3:0/0/terrains_peering_bit/right_side = 0
+3:0/0/terrains_peering_bit/left_side = 0
+3:0/0/custom_data_0 = "wood"
+4:0/0 = 0
+4:0/0/material = SubResource("OneWayWoodMaterial")
+4:0/0/terrain_set = 5
+4:0/0/terrain = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, -2, -4, -2)
+4:0/0/physics_layer_0/polygon_0/one_way = true
+4:0/0/terrains_peering_bit/left_side = 0
+4:0/0/custom_data_0 = "wood"
+
 [resource]
 resource_name = "Snow Grass Dirt Wood Stone - Native Smart Terrain"
 tile_size = Vector2i(8, 8)
@@ -1607,6 +1667,9 @@ terrain_set_3/terrain_0/color = Color(0.5, 0.4, 0.3, 1)
 terrain_set_4/mode = 2
 terrain_set_4/terrain_0/name = "Stone"
 terrain_set_4/terrain_0/color = Color(0.5, 0.4, 0.3, 1)
+terrain_set_5/mode = 2
+terrain_set_5/terrain_0/name = "One-way Wood"
+terrain_set_5/terrain_0/color = Color(0.55, 0.3, 0.2, 1)
 custom_data_layer_0/name = "surface"
 custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_nohte")
@@ -1615,3 +1678,4 @@ sources/2 = SubResource("TileSetAtlasSource_wlhh5")
 sources/3 = SubResource("TileSetAtlasSource_iwr4v")
 sources/4 = SubResource("TileSetAtlasSource_kiixf")
 sources/5 = SubResource("TileSetAtlasSource_xjqg2")
+sources/6 = SubResource("OneWayWoodAtlas")

@@ -11,6 +11,7 @@
 
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
+
 [node name="Ch1_L1D" type="Node2D" unique_id=1458230304]
 
 [node name="CameraBounds" parent="." unique_id=1320570031 instance=ExtResource("2_j8mhq")]
@@ -43,3 +44,4 @@ tile_map_data = PackedByteArray("AAAgAB0AAAAAAAAAAAAhAB0AAAAAAAAAAAAiAB0AAAAAAAA
 
 [node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 296)
+

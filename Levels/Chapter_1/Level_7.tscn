@@ -12,6 +12,7 @@
 
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l7mtv"]
 shader = ExtResource("1_n7ymb")
 shader_parameter/circle_color = Color(0.071308844, 4.8010425e-05, 0.24910936, 1)
@@ -336,3 +337,4 @@ metadata/_edit_lock_ = true
 
 [node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
 position = Vector2(-120, 40)
+

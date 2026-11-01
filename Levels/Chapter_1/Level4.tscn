@@ -8,9 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="19_sjuhf"]
 [ext_resource type="Script" uid="uid://c2iwqxdysqv5v" path="res://Turnip/Turnip.gd" id="22_lcssr"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="23_tfmp2"]
-[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
-
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hph6r"]
 radius = 8.0
@@ -614,6 +613,17 @@ metadata/_edit_lock_ = true
 shape = SubResource("CircleShape2D_hph6r")
 metadata/_edit_lock_ = true
 
+[node name="Frame" type="Polygon2D" parent="Environment" unique_id=250070519]
+position = Vector2(160, 96)
+polygon = PackedVector2Array(-152, 96, -160, 96, -160, -96, 400, -96, 400, 96, 176, 96, -152, 96, -152, 84, 392, 84, 392, -84, -152, -84)
+
+[node name="Line2D" type="Line2D" parent="Environment/Frame" unique_id=641411197]
+visible = false
+points = PackedVector2Array(-152, -84, -152, 84, 392, 84, 392, -84, 273.69534, -84, -152, -84)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
 [node name="OneWayCollisionD" type="StaticBody2D" parent="Environment" unique_id=237672235]
 position = Vector2(160, 96)
 collision_layer = 2
@@ -623,19 +633,12 @@ collision_mask = 0
 polygon = PackedVector2Array(16, -80, 32, -80, 32, -88, 16, -88)
 one_way_collision = true
 
-[node name="Frame" type="Polygon2D" parent="." unique_id=250070519]
-position = Vector2(160, 96)
-polygon = PackedVector2Array(-152, 96, -160, 96, -160, -96, 400, -96, 400, 96, 176, 96, -152, 96, -152, 84, 392, 84, 392, -84, -152, -84)
-
-[node name="Line2D" type="Line2D" parent="Frame" unique_id=641411197]
-visible = false
-points = PackedVector2Array(-152, -84, -152, 84, 392, 84, 392, -84, 273.69534, -84, -152, -84)
-width = 1.0
-default_color = Color(0, 0, 0, 1)
-metadata/_edit_lock_ = true
-
 [node name="CameraBounds" type="Area2D" parent="." unique_id=1951539281 node_paths=PackedStringArray("bounds_shape")]
 position = Vector2(160, 96)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("1_0mr58")
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_mode = 2
@@ -658,5 +661,5 @@ default_color = Color(0, 0, 0, 1)
 
 [node name="Camera" parent="." unique_id=752428712 instance=ExtResource("11_lncm8")]
 
-[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
+[node name="Spawn" parent="." unique_id=1074609042 instance=ExtResource("CanonicalSpawn")]
 position = Vector2(316, 56)

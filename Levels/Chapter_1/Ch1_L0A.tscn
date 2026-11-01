@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bqyha8fh5xjur" path="res://Collectibles/Strawberry/Strawberry.tscn" id="7_ixgts"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
+
 [node name="Ch1_L0A" type="Node2D" unique_id=1506458337]
 
 [node name="CameraBounds" parent="." unique_id=1021484337 instance=ExtResource("1_25cwq")]
@@ -33,3 +34,4 @@ position = Vector2(24, 152)
 
 [node name="Strawberry" parent="." unique_id=1273741383 instance=ExtResource("7_ixgts")]
 position = Vector2(296, 136)
+

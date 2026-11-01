@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 [ext_resource type="TileSet" uid="uid://vf4x12g5o7jd" path="res://Environment/Tiles/SolidTerrain.tres" id="SolidCollision"]
 
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nohu4"]
 size = Vector2(552, 180)
 
@@ -62,3 +63,4 @@ tile_map_data = PackedByteArray("AAARABYAAQABAAwAAAARABUAAQABAAoAAAARABQAAQABAAk
 
 [node name="Spawn" parent="." unique_id=1986762448 instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 160)
+
