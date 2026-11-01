@@ -1,7 +1,7 @@
 # Temporary platforms
 
-Drag `TemporaryPlatforms.tscn` into your level, select it, and paint any of its three 8x8 TileMap variations. The artwork comes from the three gray tiles at sheet coordinates (17, 8), (18, 8), and (19, 8) in Adve/tiles.png. All three share the same collision and crumble behavior, and mixed variations on a connected ledge crumble together. Existing painted platforms use the first variation automatically.
+Drag TemporaryPlatforms.tscn into your level and paint its 8x8 tile variations. Every painted tile reacts independently; contact never spreads through the rest of a connected ledge. If the player's body touches multiple tiles, each touched tile gets its own timer.
 
-Touching a connected platform from above, either side, or underneath starts gentle warning shakes. The cells disappear with their collision, retain an outline, and return with collision after the respawn delay when the player is clear. Separate islands activate independently. Player respawn restores them. They are solid on every side, so they block side movement and jumps from underneath until they crumble.
+Continuous top or side contact for Warning Time makes that tile disappear with its collision. Leaving early resets only that tile's timer. Touching the underside alone does not trigger it. Once a tile disappears, its outline stays until it respawns with collision after Respawn Time, when the player is clear. Player respawn resets all tiles.
 
-Adjust Warning Time, Respawn Time, Tile Stagger, and Shake Frequency in the Inspector. Set Shake Frequency to 0 to disable vibration. See `res://BUILDING_BLOCKS.md` for the other building scenes.
+Tune Warning Time, Respawn Time and Shake Frequency in the Inspector. Existing scene overrides are preserved. Set Shake Frequency to zero to disable vibration. Tile Stagger is obsolete because tiles no longer disappear as a connected group.
