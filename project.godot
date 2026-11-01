@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Red&Blue"
-run/main_scene="res://Levels/Chapter_1/CHAPTER1.tscn"
+run/main_scene="uid://denx4b0t34s18"
 config/features=PackedStringArray("4.6", "Forward Plus")
 run/max_fps=60
 

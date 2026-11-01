@@ -11,46 +11,50 @@
 [ext_resource type="PackedScene" uid="uid://2sf6jdkmsjra" path="res://Levels/CHAPTER1Part2/Ch1_F.tscn" id="9_d1pt6"]
 [ext_resource type="PackedScene" uid="uid://cveijpg3it1t7" path="res://Levels/CHAPTER1Part2/Ch1_G.tscn" id="10_xu4x4"]
 [ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="11_83do4"]
+[ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="BoundaryManager"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_47rnm"]
 size = Vector2(56, 9)
 
 [node name="Chapter1Part2" type="Node2D" unique_id=2006630520]
 
-[node name="Ch1_L0C" parent="." unique_id=804956699 instance=ExtResource("7_tmsxu")]
+[node name="Rooms" type="Node2D" parent="." unique_id=2074483538]
+script = ExtResource("BoundaryManager")
+
+[node name="Ch1_L0C" parent="Rooms" unique_id=804956699 instance=ExtResource("7_tmsxu")]
 position = Vector2(-216, 408)
 
-[node name="Ch1_L0A" parent="." unique_id=1506458337 instance=ExtResource("5_styi1")]
+[node name="Ch1_L0A" parent="Rooms" unique_id=1506458337 instance=ExtResource("5_styi1")]
 position = Vector2(104, 312)
 
-[node name="Ch1_E" parent="." unique_id=1475275273 instance=ExtResource("8_g4p4q")]
+[node name="Ch1_E" parent="Rooms" unique_id=1475275273 instance=ExtResource("8_g4p4q")]
 position = Vector2(104, 128)
 
-[node name="Ch1_L0D" parent="." unique_id=1716226455 instance=ExtResource("6_7ruqb")]
+[node name="Ch1_L0D" parent="Rooms" unique_id=1716226455 instance=ExtResource("6_7ruqb")]
 position = Vector2(424, 48)
 
-[node name="Ch1_B" parent="." unique_id=1313388710 instance=ExtResource("2_daih4")]
+[node name="Ch1_B" parent="Rooms" unique_id=1313388710 instance=ExtResource("2_daih4")]
 position = Vector2(104, -56)
 
-[node name="Ch1_C" parent="." unique_id=889945316 instance=ExtResource("3_styi1")]
+[node name="Ch1_C" parent="Rooms" unique_id=889945316 instance=ExtResource("3_styi1")]
 position = Vector2(-216, -176)
 
-[node name="Ch1_D" parent="." unique_id=302881436 instance=ExtResource("4_daih4")]
+[node name="Ch1_D" parent="Rooms" unique_id=302881436 instance=ExtResource("4_daih4")]
 position = Vector2(-216, 8)
 
-[node name="Ch1_A" parent="." unique_id=150821964 instance=ExtResource("1_mri6h")]
+[node name="Ch1_A" parent="Rooms" unique_id=150821964 instance=ExtResource("1_mri6h")]
 position = Vector2(-456, -360)
 
-[node name="Ch1_F" parent="." unique_id=200024256 instance=ExtResource("9_d1pt6")]
+[node name="Ch1_F" parent="Rooms" unique_id=200024256 instance=ExtResource("9_d1pt6")]
 position = Vector2(-456, -440)
-rotation = 3.1415927
+rotation = -3.1415925
 scale = Vector2(1, -1)
 
-[node name="Ch1_G" parent="." unique_id=1628531272 instance=ExtResource("10_xu4x4")]
+[node name="Ch1_G" parent="Rooms" unique_id=1628531272 instance=ExtResource("10_xu4x4")]
 position = Vector2(-976, -624)
 
 [node name="Finish" type="Node2D" parent="." unique_id=190932825]
-position = Vector2(-904, -544)
+position = Vector2(-904, -624)
 script = ExtResource("11_83do4")
 
 [node name="Area2D" type="Area2D" parent="Finish" unique_id=1237145166]
