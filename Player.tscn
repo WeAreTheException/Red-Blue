@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="1"]
 
 [node name="Player" unique_id=489423423 instance=ExtResource("1")]
-Gravity = 800.0
+Gravity = 875.0
 FastMaxFall = 180.0
+VarJumpTime = 0.22
 DuckSuperJumpXMult = 1.15
 DuckSuperJumpYMult = 0.3
 ClimbInfiniteStamina = false

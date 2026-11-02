@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dpx7pe60aq0ti" path="res://Levels/Chapter_1/Ch1_L0B.tscn" id="9_25xes"]
 [ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Chapter_1/Ch1_L1D.tscn" id="11_up2xp"]
 [ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="Finish"]
-[ext_resource type="Script" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="Manager"]
+[ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="Manager"]
 [ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="MusicCleanup"]
 
 [sub_resource type="RectangleShape2D" id="ChapterFinishZone"]
@@ -22,7 +22,6 @@ size = Vector2(32, 18)
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1200011252]
 script = ExtResource("Manager")
-starting_spawn_id = &"default"
 
 [node name="Starting" parent="Rooms" unique_id=812557695 instance=ExtResource("5_1hxrq")]
 
@@ -36,7 +35,7 @@ position = Vector2(808, -96)
 position = Vector2(1376, -96)
 
 [node name="Ch1_L3" parent="Rooms" unique_id=869843549 instance=ExtResource("5_bgjvy")]
-position = Vector2(1728, -192)
+position = Vector2(1704, -191)
 
 [node name="Ch1_L6" parent="Rooms" unique_id=467791309 instance=ExtResource("7_bgjvy")]
 position = Vector2(2048, -264)
@@ -57,17 +56,16 @@ position = Vector2(3336, -680)
 position = Vector2(3592, -536)
 script = ExtResource("Finish")
 
+[node name="Area2D" type="Area2D" parent="Finish" unique_id=684320264]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=1501966998]
+position = Vector2(8, -136)
+shape = SubResource("ChapterFinishZone")
+
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=239733679]
 process_mode = 3
 stream = ExtResource("5_ghrd1")
 volume_db = -8.0
 autoplay = true
 script = ExtResource("MusicCleanup")
-
-[node name="Area2D" type="Area2D" parent="Finish"]
-collision_layer = 0
-collision_mask = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D"]
-position = Vector2(8, -136)
-shape = SubResource("ChapterFinishZone")
