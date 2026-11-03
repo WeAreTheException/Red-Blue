@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://t18w0nv2jwud"]
 
 [ext_resource type="PackedScene" uid="uid://bu43hxf2jpw7l" path="res://Levels/Demo/Demo_L1.tscn" id="1_grb21"]
-[ext_resource type="PackedScene" uid="uid://ce1240sfk2rw0" path="res://Levels/Demo/Demo_L3t.tscn" id="2_u1y42"]
+[ext_resource type="PackedScene" uid="uid://ce1240sfk2rw0" path="res://Levels/Demo/Demo_L3.tscn" id="2_u1y42"]
+[ext_resource type="PackedScene" uid="uid://c8hfe2t6xyd66" path="res://Levels/Demo/Demo_L2.tscn" id="3_rcyya"]
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
 [node name="Demo_L1" parent="." unique_id=1488475692 instance=ExtResource("1_grb21")]
 
 [node name="Demo_L3tscn" parent="." unique_id=258541408 instance=ExtResource("2_u1y42")]
-position = Vector2(384, 0)
+position = Vector2(768, -88)
+
+[node name="Demo_l2" parent="." unique_id=141865004 instance=ExtResource("3_rcyya")]
+position = Vector2(384, -88)
