@@ -1,0 +1,5 @@
+Drag FallingPlatformSpawner.tscn into a level, above the route. Select the spawner root to edit Drop Interval (seconds), Initial Delay, Fall Speed (pixels/second), Size Preset (24x24, 24x48, 48x24), and Fall Distance (pixels from the spawn position before removal). Changes apply to subsequent drops. The preview rectangle shows its size in the editor.
+
+Platforms are normal solid objects. They pass through terrain and one another, push the player downward, and use the existing player support system to carry a player standing/climbing on them. Getting trapped against a solid floor crushes the player. They pause with gameplay during room transitions and death feedback. No player movement values or camera settings are changed.
+
+Randomize Sizes chooses independently between the three sizes on each drop (on by default). Turn it off to use Size Preset. Drop Above Player samples the player's horizontal position when each drop occurs, while retaining the spawner's height. Falling platforms do not track the player afterward. When no player exists, targeted drops are skipped. Tallrom enables both options; its drop interval remains as authored.

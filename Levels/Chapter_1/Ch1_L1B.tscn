@@ -6,10 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_s0br6"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="9_6spcr"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tscn" id="11_hcsgn"]
-
-
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
-
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]
 size = Vector2(320, 180)
@@ -56,6 +53,5 @@ points = PackedVector2Array(304, -136, 304, -64)
 width = 1.0
 default_color = Color(0.7, 0.7, 0.4, 0.65)
 
-[node name="Spawn" parent="." instance=ExtResource("CanonicalSpawn")]
+[node name="Spawn" parent="." unique_id=175229275 instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 144)
-

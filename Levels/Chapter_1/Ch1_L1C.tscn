@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="12_utaiy"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]
 size = Vector2(320, 180)
 
@@ -76,4 +75,3 @@ tile_map_data = PackedByteArray("AAD//wkAAQAEAAoAAAD//wgAAQACAAsAAAD//wcAAQAEAAs
 
 [node name="Spawn" parent="." unique_id=1650323686 instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 144)
-

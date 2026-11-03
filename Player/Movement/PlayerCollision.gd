@@ -393,5 +393,25 @@ func _notify_hazard_contact(hit: KinematicCollision2D, incoming_speed: Vector2) 
 	var body := hit.get_collider() as EnvironmentBody
 	if body != null:
 		body.on_player_collision(player, incoming_speed)
+	elif hit.get_collider().has_method("on_player_collision"):
+		hit.get_collider().call("on_player_collision", player, incoming_speed)
 	var death := player.get_death()
 	return death != null and death.is_dead
+
+
+func on_zero_friction_surface() -> bool:
+	var hit := ground_collision()
+	if hit == null:
+		return false
+	var layer := hit.get_collider() as TileMapLayer
+	if layer == null or layer.tile_set == null:
+		return false
+	if layer.has_method("is_ice") and not layer.call("is_ice"):
+		return false
+	if layer.tile_set.get_custom_data_layer_by_name("zero_friction") < 0:
+		return false
+	# A physics RID can represent a merged tile quadrant, not the contact tile.
+	var contact := hit.get_position() - hit.get_normal() * 0.5
+	var cell := layer.local_to_map(layer.to_local(contact))
+	var data := layer.get_cell_tile_data(cell)
+	return data != null and bool(data.get_custom_data("zero_friction"))

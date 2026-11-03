@@ -22,7 +22,7 @@ func update(delta: float) -> void:
 		and state.moveX != 0
 		and signf(state.Speed.x) == state.moveX
 	)
-	if not ultra_grace:
+	if not ultra_grace and not (state.onGround and collision.on_zero_friction_surface()):
 		state.Speed.x = horizontal_velocity(
 			state.Speed.x, state.moveX, delta, state.onGround, state.Ducking
 		)
