@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://t18w0nv2jwud"]
 
-[ext_resource type="PackedScene" uid="uid://cikdsjqoi6inm" path="res://Levels/Chapter_1/Ch1_L1.tscn" id="1_k20ow"]
-[ext_resource type="PackedScene" uid="uid://ccrcj014dcxid" path="res://Levels/CHAPTER1Part2/Ch1_B.tscn" id="2_lknn5"]
-[ext_resource type="PackedScene" uid="uid://byfdroui0lkbp" path="res://Levels/Chapter_1/Ch1_L0C.tscn" id="3_4b63n"]
+[ext_resource type="PackedScene" uid="uid://bu43hxf2jpw7l" path="res://Levels/Demo/Demo_L1.tscn" id="1_grb21"]
+[ext_resource type="PackedScene" uid="uid://ce1240sfk2rw0" path="res://Levels/Demo/Demo_L3t.tscn" id="2_u1y42"]
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
-[node name="Starting" parent="." unique_id=812557695 instance=ExtResource("1_k20ow")]
+[node name="Demo_L1" parent="." unique_id=1488475692 instance=ExtResource("1_grb21")]
 
-[node name="Ch1_B" parent="." unique_id=1313388710 instance=ExtResource("2_lknn5")]
-position = Vector2(992, 0)
-
-[node name="Ch1_L0C" parent="Ch1_B" unique_id=804956699 instance=ExtResource("3_4b63n")]
-position = Vector2(-672, 0)
+[node name="Demo_L3tscn" parent="." unique_id=258541408 instance=ExtResource("2_u1y42")]
+position = Vector2(384, 0)
