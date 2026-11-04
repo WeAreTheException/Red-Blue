@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="Base"]
+[ext_resource type="Script" path="res://Environment/Tiles/TemporaryPlatforms/LoopingTemporaryPlatforms.gd" id="Motion"]
+
+[node name="LoopingTemporaryPlatforms" instance=ExtResource("Base")]
+script = ExtResource("Motion")

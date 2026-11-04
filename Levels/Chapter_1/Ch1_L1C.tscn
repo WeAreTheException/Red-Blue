@@ -21,6 +21,7 @@ collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("7_5un2w")
+room_size = Vector2(384, 216)
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_mode = 2
 vertical_mode = 0

@@ -23,3 +23,19 @@ solid layers when replacing terrain; paint over the existing cells instead.
 
 Existing SnowTerrain scenes and their source IDs remain compatible. No authored
 level layouts have been migrated or replaced.
+
+
+Aquatic terrain: the shared Terrain scene now has an Aquatic Connect brush.
+AquaticTerrain.tscn is a focused preset with ground, Decoration and WaterSurface
+layers. The full aquatic perimeter (sheet x8/14, y7/13) is in the shared
+Decoration palette and AquaticDecoration.tres. Aquatic solids use stone sounds.
+
+Select WaterSurface and paint Terrains > Water Surface > Connect. It has no
+collision; it is the decorative top line of water. Its original blue artwork
+is preserved in blue mode, and turns #f2ab37 / #cd5f2a in yellow/orange mode.
+It can also be instanced separately from ../WaterSurface/WaterSurface.tscn.
+
+One-way plank ends automatically hide their diagonal braces when the side
+has no solid tile. Supports may be on the same layer or a separate terrain
+layer. Use the Terrain, SnowTerrain, or OneWayPlatforms scene so the editor
+and runtime support check is present. Collision remains one-way.

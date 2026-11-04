@@ -4,6 +4,8 @@ class_name PlayerMove
 var player: PlayerRoot
 var state: PlayerMovementState
 var collision: PlayerCollision
+var _air_speed := 0.0
+var _neutral_time := INF
 
 
 func setup(
@@ -22,7 +24,9 @@ func update(delta: float) -> void:
 		and state.moveX != 0
 		and signf(state.Speed.x) == state.moveX
 	)
-	if not ultra_grace and not (state.onGround and collision.on_zero_friction_surface()):
+	if state.onGround and collision.on_zero_friction_surface():
+		state.Speed.x = _ice_velocity(delta)
+	elif not ultra_grace:
 		state.Speed.x = horizontal_velocity(
 			state.Speed.x, state.moveX, delta, state.onGround, state.Ducking
 		)
@@ -97,3 +101,36 @@ func horizontal_velocity(
 	if absf(speed) > max_run and signf(speed) == direction:
 		return move_toward(speed, max_run * direction, player.RunReduce * mult * delta)
 	return move_toward(speed, max_run * direction, player.RunAccel * mult * delta)
+
+func _ice_velocity(delta: float) -> float:
+	var speed := state.Speed.x
+	if state.moveX == 0 or state.Ducking:
+		return move_toward(speed, 0.0, player.IceCoastDeceleration * delta)
+	if speed * state.moveX < 0.0:
+		return move_toward(speed, 0.0, player.IceSkidBraking * delta)
+	var target := player.MaxRun * player.IceSpeedMultiplier * state.moveX
+	var rate := player.IceAcceleration if absf(speed) < absf(target) else player.IceCoastDeceleration
+	return move_toward(speed, target, rate * delta)
+
+func remember_air_motion(delta: float) -> void:
+	if state.onGround or state.StateMachineState != player.StNormal:
+		_neutral_time = INF
+	elif state.moveX != 0:
+		_air_speed = state.Speed.x
+		_neutral_time = 0.0
+	else:
+		if _neutral_time == 0.0:
+			_air_speed = state.Speed.x
+		_neutral_time += delta
+
+func finish_ice_landing(horizontal_was_blocked: bool) -> void:
+	if horizontal_was_blocked:
+		_neutral_time = INF
+	if not state.onGround or state.wasOnGround or state.moveX != 0:
+		return
+	if _neutral_time >= player.IceLandingMemory or not collision.on_zero_friction_surface():
+		return
+	var carry := _air_speed * (1.0 - _neutral_time / player.IceLandingMemory)
+	if absf(carry) > absf(state.Speed.x) and carry * state.Speed.x >= 0.0:
+		state.Speed.x = carry
+	_neutral_time = INF

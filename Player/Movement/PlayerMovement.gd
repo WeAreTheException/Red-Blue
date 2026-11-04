@@ -19,6 +19,7 @@ var player_bounce: PlayerBounce
 var player_vine: PlayerVine
 var player_posture: PlayerPosture
 var player_platform: PlayerPlatformMotion
+var player_swim: PlayerSwim
 
 
 func setup(source_player: PlayerRoot) -> void:
@@ -37,6 +38,7 @@ func update(delta: float) -> void:
 		return
 
 	player_input.update(delta)
+	player_swim.sample(delta)
 	var exit_bridge := player.get_ejection_bridge()
 	if exit_bridge != null:
 		exit_bridge.advance_exit_window(delta)
@@ -83,6 +85,7 @@ func update(delta: float) -> void:
 	):
 		player_vine.StartGrab()
 
+	player_move.remember_air_motion(delta)
 	match movement_state.StateMachineState:
 		player.StNormal:
 			_normal_update(delta)
@@ -96,11 +99,15 @@ func update(delta: float) -> void:
 		player.StVine:
 			player_vine.VineUpdate(delta)
 
+		player.StSwim:
+			player_swim.update(delta)
+
 	if movement_state.StateMachineState != player.StDash:
 		movement_state.StartedDashing = false
 
 	player_posture.sync()
-	player_collision.MoveH(movement_state.Speed.x * delta)
+	var intended_x := movement_state.Speed.x
+	player_collision.MoveH(movement_state.Speed.x * delta * float(player.get_meta(&"lava_speed", 1.0)))
 	if not movement_enabled:
 		return
 
@@ -122,6 +129,8 @@ func update(delta: float) -> void:
 		if player.test_move(player.global_transform, Vector2.DOWN * player.DashVFloorSnapDist):
 			player_collision.MoveVExact(player.DashVFloorSnapDist)
 
+	player_swim.after_move()
+	player_move.finish_ice_landing(intended_x != 0.0 and movement_state.Speed.x == 0.0)
 	player_platform.after_move()
 	CelesteSpike.check_player(player)
 	_update_public_state_events()
@@ -141,6 +150,7 @@ func _build_movement_runtime() -> void:
 
 	player_input = PlayerInput.new()
 	player_move = PlayerMove.new()
+	player_swim = PlayerSwim.new()
 	player_jump = PlayerJump.new()
 	player_dash = PlayerDash.new()
 	player_super_jump = PlayerSuperJump.new()
@@ -172,6 +182,7 @@ func _build_movement_runtime() -> void:
 	player_move.setup(player, movement_state, player_collision)
 
 	player_jump.setup(player, self, movement_state)
+	player_swim.setup(player, self, movement_state)
 
 	player_super_jump.setup(player, self, movement_state)
 
@@ -276,6 +287,7 @@ func _update_public_state_events() -> void:
 	if (
 		movement_state.StateMachineState == player.StClimb
 		or movement_state.StateMachineState == player.StVine
+		or movement_state.StateMachineState == player.StSwim
 	):
 		return
 
@@ -358,7 +370,8 @@ func dispose() -> void:
 		player_wall_jump,
 		player_grab,
 		player_bounce,
-		player_vine
+		player_vine,
+		player_swim
 	]:
 		if component != null:
 			component.movement = null

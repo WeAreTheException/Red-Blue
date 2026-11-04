@@ -1,0 +1,61 @@
+[gd_scene format=4 uid="uid://bap2ic7tjbk7"]
+
+[ext_resource type="PackedScene" uid="uid://ccucd07oikv23" path="res://Camera/RoomBounds.tscn" id="1_lsdom"]
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="2_piuof"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_ifhb4"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="4_2qs10"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_fx4oe"]
+[ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_cut0o"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="7_m7jko"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="8_w0gc4"]
+[ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="9_g6srq"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/OneWayPlatforms/OneWayPlatforms.tscn" id="10_u6vm7"]
+[ext_resource type="Script" uid="uid://c72tsiuyf1emi" path="res://Environment/Tiles/TemporaryPlatforms/LoopingTemporaryPlatforms.gd" id="LoopMotion"]
+
+[node name="Demo_L4" type="Node2D" unique_id=995635430]
+
+[node name="CameraBounds" parent="." unique_id=1602387606 instance=ExtResource("1_lsdom")]
+room_size = Vector2(384, 216)
+
+[node name="Spawn" parent="." unique_id=1501739426 instance=ExtResource("2_piuof")]
+position = Vector2(304, 176)
+
+[node name="Environment" type="Node2D" parent="." unique_id=880404099]
+
+[node name="Terrain" parent="Environment" unique_id=960314088 instance=ExtResource("3_ifhb4")]
+tile_map_data = PackedByteArray("AAAYABoAAwABAAUAAAAYABkAAwABAAIAAAAYABgAAwABAAIAAAAYABcAAwADAAEAAAAcABcAAwAFAAEAAAAcABgAAwAFAAMAAAAcABkAAwAFAAMAAAAbABkAAwAEAAQAAAAbABoAAwADAAUAAAAaABoAAwAEAAUAAAAZABoAAwACAAUAAAAZABkAAwADAAQAAAAZABgAAwACAAQAAAAZABcAAwACAAEAAAAaABcAAwAEAAEAAAAaABgAAwADAAMAAAAaABkAAwADAAQAAAAbABgAAwADAAMAAAAbABcAAwADAAEAAAAcABoAAwAFAAUAAAAjABcAAwABAAMAAAAjABgAAwABAAQAAAAjABkAAwABAAMAAAAjABoAAwABAAUAAAAkABoAAwADAAUAAAAlABoAAwAEAAUAAAAmABoAAwAEAAUAAAAmABkAAwADAAQAAAAmABgAAwACAAMAAAAlABgAAwACAAQAAAAkABgAAwADAAMAAAAkABkAAwADAAQAAAAlABkAAwADAAMAAAAnABkAAwAFAAIAAAAnABgAAwAFAAIAAAAnABoAAwAFAAUAAAAXABcAAwABAAMAAQAjABYAAwABAAEAAAAkABYAAwAEAAEAAAAlABYAAwADAAEAAAAmABYAAwAEAAEAAAAnABYAAwAFAAEAAAAnABcAAwAFAAQAAAAmABcAAwADAAQAAAAlABcAAwACAAQAAAAkABcAAwAEAAMAAAAvAAcAAwAFAAEAAAAuAAcAAwADAAEAAAAtAAcAAwADAAEAAAAsAAcAAwACAAEAAAArAAcAAwACAAEAAAAqAAcAAwAEAAEAAAACAA0AAAAHABAAAAASAA0AAAAHABAAAAAiAA0AAAAHABAAAAAlAAcAAwABAAMAAQAmAAcAAwADAAEAAgAnAAcAAwADAAEAAgAoAAcAAwADAAEAAgApAAcAAwADAAEAAAApAAgAAwABAAIAAAApAAkAAwABAAUAAAAqAAkAAwAEAAUAAAArAAkAAwADAAMAAAAsAAkAAwADAAQAAAAtAAkAAwACAAMAAAAuAAkAAwADAAMAAAAtAAgAAwADAAQAAAAsAAgAAwADAAQAAAArAAgAAwACAAQAAAAqAAgAAwAEAAMAAAAuAAgAAwADAAQAAAAvAAgAAwAFAAMAAAAvAAkAAwAFAAIAAAArAAoAAwABAAUAAAAsAAoAAwACAAUAAAAtAAoAAwAEAAUAAAAuAAoAAwACAAUAAAAvAAoAAwAFAAUAAAA=")
+
+[node name="YellowBlocks" parent="Environment" unique_id=898798466 instance=ExtResource("4_2qs10")]
+self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
+
+[node name="BlueBlocks" parent="Environment" unique_id=1416352156 instance=ExtResource("5_fx4oe")]
+self_modulate = Color(0.44705883, 0.972549, 1, 1)
+
+[node name="NormalSpikes" parent="Environment" unique_id=1954508595 instance=ExtResource("6_cut0o")]
+tile_map_data = PackedByteArray("AAABAA0AAwAAAAAAAQACAAwAAAAAAAAAAAADAA0AAQAAAAAAAQACAA4AAgAAAAAAAQASAAwAAAAAAAAAAAARAA0AAwAAAAAAAQATAA0AAQAAAAAAAQASAA4AAgAAAAAAAQAiAAwAAAAAAAAAAAAhAA0AAwAAAAAAAQAjAA0AAQAAAAAAAQAiAA4AAgAAAAAAAQApABsAAAAAAAAAAAAqABsAAAAAAAAAAAAoABsAAAAAAAAAAAArABsAAAAAAAAAAAAsABsAAAAAAAAAAAAtABsAAAAAAAAAAAAuABsAAAAAAAAAAAAvABsAAAAAAAAAAAAyABsAAAAAAAAAAAAzABsAAAAAAAAAAAA0ABsAAAAAAAAAAAA3ABsAAAAAAAAAAAAxABsAAAAAAAAAAAA1ABsAAAAAAAAAAAA2ABsAAAAAAAAAAAA4ABsAAAAAAAAAAAA7ABsAAAAAAAAAAAA6ABsAAAAAAAAAAAA5ABsAAAAAAAAAAAA+ABsAAAAAAAAAAAA9ABsAAAAAAAAAAAA8ABsAAAAAAAAAAAAwABsAAAAAAAAAAAA=")
+
+[node name="YellowSpikes" parent="Environment" unique_id=1955939658 instance=ExtResource("7_m7jko")]
+
+[node name="BlueSpikes" parent="Environment" unique_id=1987670401 instance=ExtResource("8_w0gc4")]
+
+[node name="TopMovingPlatforms" parent="Environment" unique_id=384632564 instance=ExtResource("9_g6srq")]
+position = Vector2(0, 80)
+tile_map_data = PackedByteArray("AAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")
+script = ExtResource("LoopMotion")
+move_speed = 24.0
+direction = 0
+loop_left = 0.0
+loop_width = 384.0
+
+[node name="BottomMovingPlatforms" parent="Environment" unique_id=1847127696 instance=ExtResource("9_g6srq")]
+position = Vector2(0, 136)
+tile_map_data = PackedByteArray("AAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAApAAAAAAAAAAAAAAAqAAAAAAAAAAAAAAArAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA=")
+script = ExtResource("LoopMotion")
+move_speed = 24.0
+direction = 1
+loop_left = 0.0
+loop_width = 384.0
+
+[node name="OneWayPlatforms" parent="Environment" unique_id=587852058 instance=ExtResource("10_u6vm7")]
+
+[editable path="Environment/Terrain"]

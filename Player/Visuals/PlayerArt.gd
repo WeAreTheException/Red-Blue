@@ -154,6 +154,8 @@ func _movement_animation(state: PlayerMovementState) -> StringName:
 		return &"jump"
 	if state.StateMachineState == player.StDash:
 		return &"dash"
+	if state.StateMachineState == player.StSwim:
+		return &"jump"
 	if state.StateMachineState in [player.StClimb, player.StVine]:
 		return &"wall_slide"
 	# Horizontal collision zeroes Speed on only the ticks that attempt a whole

@@ -5,6 +5,7 @@
 
 [sub_resource type="ShaderMaterial" id="OneWayWoodMaterial"]
 shader = ExtResource("PlankCutout")
+shader_parameter/hide_support = false
 
 [sub_resource type="TileSetAtlasSource" id="OneWayWoodAtlas"]
 resource_name = "One-way wooden planks"

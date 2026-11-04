@@ -29,16 +29,19 @@ func _ready() -> void:
 	add_child(particles)
 
 
-func play_death() -> void:
+func play_death(burn_death: bool = false) -> void:
 	if player_visual == null:
 		return
 	var origin := player_visual.effect_origin()
 	player_visual.visible = false
-	particles.begin(origin, player_visual.color, false)
-	var tween := create_tween()
-	tween.tween_property(particles, "progress", 1.0, death_duration)
-	await tween.finished
-	particles.visible = false
+	if burn_death:
+		await get_tree().create_timer(0.45, false).timeout
+	else:
+		particles.begin(origin, player_visual.color, false)
+		var tween := create_tween()
+		tween.tween_property(particles, "progress", 1.0, death_duration)
+		await tween.finished
+		particles.visible = false
 	var cover := create_tween()
 	cover.tween_method(screen_wipe.set_progress, 0.0, 1.0, wipe_cover_duration)
 	await cover.finished
@@ -57,3 +60,4 @@ func play_respawn() -> void:
 	particles.visible = false
 	player_visual.scale = normal_scale
 	player_visual.visible = true
+

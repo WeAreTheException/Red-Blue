@@ -9,6 +9,7 @@ const StNormal: int = 0
 const StClimb: int = 1
 const StDash: int = 2
 const StVine: int = 3
+const StSwim: int = 4
 
 #endregion
 
@@ -28,6 +29,15 @@ const StVine: int = 3
 @export var MaxRun: float = 90.0
 @export var RunAccel: float = 1000.0
 @export var RunReduce: float = 400.0
+
+@export_subgroup("Ice Traction")
+@export_range(0.1, 4.0, 0.01) var IceSpeedMultiplier := 1.52
+@export_range(0.0, 0.25, 0.01) var IceLandingMemory := 0.10
+@export_range(1, 1000, 1) var IceAcceleration := 900.0
+@export_range(1, 1000, 1) var IceCoastDeceleration := 22.0
+@export_range(1, 1000, 1) var IceSkidBraking := 220.0
+@export_subgroup("")
+
 @export var AirMult: float = 0.65
 
 #endregion
@@ -219,8 +229,17 @@ const StVine: int = 3
 @export_group("Environment")
 
 @export var SpacePhysicsMult: float = 0.6
+
+@export_group("Swim")
+@export var SwimEntryYMult: float = 0.5
+@export var SwimMaxRise: float = -60.0
+@export var SwimMax: float = 80.0
+@export var SwimUnderwaterMax: float = 60.0
+@export var SwimAccel: float = 600.0
+@export var SwimReduce: float = 400.0
 @export var SwimDashSpeedMult: float = 0.75
 
+@export_group("Environment")
 @export var InSpace: bool = false
 @export var InCold: bool = false
 @export var InWater: bool = false

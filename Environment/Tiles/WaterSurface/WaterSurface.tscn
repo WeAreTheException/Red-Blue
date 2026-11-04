@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="TileSet" path="res://Environment/Tiles/WaterSurface/WaterSurface.tres" id="Tiles"]
+[ext_resource type="Script" path="res://Environment/Tiles/WaterSurface/WaterSurface.gd" id="Script"]
+[ext_resource type="Shader" path="res://Environment/Tiles/WaterSurface/WaterSurface.gdshader" id="Shader"]
+
+[sub_resource type="ShaderMaterial" id="Material"]
+shader = ExtResource("Shader")
+
+[node name="WaterSurface" type="TileMapLayer"]
+texture_filter = 1
+material = SubResource("Material")
+collision_enabled = false
+tile_set = ExtResource("Tiles")
+script = ExtResource("Script")

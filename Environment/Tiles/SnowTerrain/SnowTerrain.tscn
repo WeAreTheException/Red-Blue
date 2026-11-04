@@ -1,5 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
+
 [ext_resource type="TileSet" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tres" id="1"]
-[node name="SnowTerrain" type="TileMapLayer"]
+[ext_resource type="Script" path="res://Environment/Tiles/OneWayPlatforms/PlankSupports.gd" id="2_7641s"]
+
+[node name="SnowTerrain" type="TileMapLayer" unique_id=617273973]
 texture_filter = 1
 tile_set = ExtResource("1")
+script = ExtResource("2_7641s")

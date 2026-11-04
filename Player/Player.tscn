@@ -21,6 +21,8 @@
 
 [ext_resource type="Script" path="res://Player/Visuals/Effects/DashRefill/DashRefillEffect.gd" id="DashRefillEffect"]
 
+[ext_resource type="Script" path="res://Environment/Tiles/Lava/Burn.gd" id="BurnScript"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
 size = Vector2(8, 11)
 
@@ -124,3 +126,6 @@ script = ExtResource("EjectionAudio")
 
 [node name="DashRefillEffect" type="Node2D" parent="."]
 script = ExtResource("DashRefillEffect")
+
+[node name="Burn" type="Node" parent="."]
+script = ExtResource("BurnScript")

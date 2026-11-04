@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b7ack1bc4r7ws"]
+
+[ext_resource type="Script" uid="uid://bf76cngqjtxa1" path="res://Environment/Tiles/Lava/Lava.gd" id="Script"]
+
+[sub_resource type="Gradient" id="Gradient"]
+colors = PackedColorArray(1, 0.75, 0.03, 1, 0.8, 0.15, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture"]
+gradient = SubResource("Gradient")
+width = 8
+height = 8
+
+[sub_resource type="TileSetAtlasSource" id="Atlas"]
+texture = SubResource("Texture")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="Tiles"]
+tile_size = Vector2i(8, 8)
+sources/0 = SubResource("Atlas")
+
+[node name="Lava" type="TileMapLayer" unique_id=1701658499]
+z_index = 4
+texture_filter = 1
+tile_set = SubResource("Tiles")
+collision_enabled = false
+script = ExtResource("Script")

@@ -71,7 +71,7 @@ func _input(event: InputEvent) -> void:
 		die()
 
 
-func die() -> void:
+func die(burn_death: bool = false) -> void:
 	if is_dead:
 		return
 
@@ -96,7 +96,7 @@ func die() -> void:
 	_broadcast_death()
 
 	if feedback != null:
-		await feedback.play_death()
+		await feedback.play_death(burn_death)
 
 	death_finished.emit()
 
@@ -158,4 +158,6 @@ func _broadcast_respawn() -> void:
 		return
 
 	player_events.broadcast_player_respawned(player)
+
+
 

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://31dgx5jir6uq"]
+
+[sub_resource type="Shader" id="Ink"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+void fragment(){
+ vec4 ink=texture(TEXTURE,UV);
+ float value=max(ink.r,max(ink.g,ink.b));
+ COLOR=vec4(mix(vec3(.73,.12,.035),vec3(1.,.82,.19),value),ink.a*.85);
+}"
+
+[resource]
+shader = SubResource("Ink")

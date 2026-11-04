@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://td8hrcxx52o6"]
+
+[ext_resource type="Shader" uid="uid://ch0rx7gtckef1" path="res://Environment/Water/Water.gdshader" id="2_ieuex"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="3_h2s03"]
+[ext_resource type="Script" uid="uid://pi3se64snhyw" path="res://Environment/Water/Water.gd" id="Script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yk5i"]
+size = Vector2(160, 64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mh2ll"]
+shader = ExtResource("2_ieuex")
+shader_parameter/surface_texture = ExtResource("3_h2s03")
+shader_parameter/surface_screen_y = 0.5
+shader_parameter/screen_scale = 6.0
+shader_parameter/water_time = 0.0
+shader_parameter/refraction_strength = 0.65
+shader_parameter/reflection_strength = 0.35
+shader_parameter/reflection_depth = 40.0
+shader_parameter/wave_strength = 0.8
+shader_parameter/water_color = Color(0, 0.22, 0.28, 1)
+shader_parameter/surface_color = Color(0.447, 0.973, 1, 1)
+shader_parameter/orange_surface = false
+shader_parameter/ripple_0 = Vector4(-1000, 10, 0, 0)
+shader_parameter/ripple_1 = Vector4(-1000, 10, 0, 0)
+shader_parameter/ripple_2 = Vector4(-1000, 10, 0, 0)
+shader_parameter/ripple_3 = Vector4(-1000, 10, 0, 0)
+
+[node name="Water" type="Area2D" unique_id=1655691474]
+process_mode = 3
+z_index = 20
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("Script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968117714]
+position = Vector2(80, 32)
+shape = SubResource("RectangleShape2D_8yk5i")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1477856034]
+visible = false
+copy_mode = 2
+
+[node name="Body" type="Polygon2D" parent="." unique_id=1318878093]
+visible = false
+material = SubResource("ShaderMaterial_mh2ll")
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 64, 0, 64)
