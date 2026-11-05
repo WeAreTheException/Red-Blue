@@ -138,7 +138,7 @@ func _find_outward_escape(
 func _find_fitted_up_route(
 	bridge: PlayerColorEjectionBridge, pending_reactives: Array[Node]
 ) -> Dictionary:
-	var failed_result := {
+	var best_result := {
 		"success": false,
 		"route": &"NONE",
 		"direction": Vector2.ZERO,
@@ -176,8 +176,13 @@ func _find_fitted_up_route(
 					continue
 
 				# Solids and spikes do not veto ejection. Travel resolves lethal contact.
+				# Do not return the first exit: an L-shaped painted region can have a
+				# short leg beside a taller connected leg. Pick the route that keeps
+				# the player in the region the longest, using a nudge only when it
+				# actually improves that route.
+				var candidate: Dictionary
 				if nudge_offset == Vector2.ZERO:
-					return {
+					candidate = {
 						"success": true,
 						"route": &"UP",
 						"direction": Vector2.UP,
@@ -188,25 +193,32 @@ func _find_fitted_up_route(
 						"horizontal_max_x":
 						fit_result.get("horizontal_max_x", bridge.player.global_position.x),
 					}
+				else:
+					candidate = {
+						"success": true,
+						"route": &"NUDGE_UP",
+						"direction": Vector2.UP,
+						"distance": up_distance,
+						"offset": final_offset,
+						"nudge_offset": nudge_offset,
+						"horizontal_min_x":
+						fit_result.get(
+							"horizontal_min_x", bridge.player.global_position.x + nudge_offset.x
+						),
+						"horizontal_max_x":
+						fit_result.get(
+							"horizontal_max_x", bridge.player.global_position.x + nudge_offset.x
+						),
+					}
 
-				return {
-					"success": true,
-					"route": &"NUDGE_UP",
-					"direction": Vector2.UP,
-					"distance": up_distance,
-					"offset": final_offset,
-					"nudge_offset": nudge_offset,
-					"horizontal_min_x":
-					fit_result.get(
-						"horizontal_min_x", bridge.player.global_position.x + nudge_offset.x
-					),
-					"horizontal_max_x":
-					fit_result.get(
-						"horizontal_max_x", bridge.player.global_position.x + nudge_offset.x
-					),
-				}
+				var best_distance := int(best_result.get("distance", -1))
+				var candidate_is_better := int(candidate.get("distance", 0)) > best_distance
+				# Keep the non-nudged route when two exits are equally tall.
+				if candidate_is_better:
+					best_result = candidate
+				break
 
-	return failed_result
+	return best_result
 
 
 func _get_horizontal_fit_range(
@@ -227,6 +239,16 @@ func _get_horizontal_fit_range(
 	return {
 		"success": false,
 	}
+
+
+## Returns the horizontal lane that contains the player at their *current*
+## height.  This is intentionally public for the ejection bridge: painted
+## regions can be L-, T-, or stair-shaped, so a lane found at entry must not
+## remain locked after the player rises into a wider connected section.
+func get_travel_horizontal_fit(
+	bridge: PlayerColorEjectionBridge, reactives: Array[Node]
+) -> Dictionary:
+	return _get_horizontal_fit_range(bridge, reactives, Vector2.ZERO)
 
 
 func _get_horizontal_fit_range_for_reactive(

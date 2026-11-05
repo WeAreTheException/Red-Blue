@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ccucd07oikv23" path="res://Camera/RoomBounds.tscn" id="1_bocrt"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="2_uplv5"]
-[ext_resource type="PackedScene" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_3ycw2"]
+[ext_resource type="PackedScene" uid="uid://grgh3ymrhlkn" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_3ycw2"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="4_0jfym"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_na3wt"]
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_8n7mm"]
@@ -15,7 +15,6 @@
 [node name="Demo_L3tscn" type="Node2D" unique_id=258541408]
 
 [node name="CameraBounds" parent="." unique_id=1757920790 instance=ExtResource("1_bocrt")]
-room_size = Vector2(384, 216)
 
 [node name="Spawn" parent="." unique_id=694462576 instance=ExtResource("2_uplv5")]
 position = Vector2(48, 72)

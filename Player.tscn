@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cgkup5yuba0b0" path="res://Player/Player.tscn" id="1"]
 
 [node name="Player" unique_id=489423423 instance=ExtResource("1")]
+MaxRun = 70.0
 RunAccel = 500.0
 RunReduce = 280.0
 IceSpeedMultiplier = 1.2000000000000002

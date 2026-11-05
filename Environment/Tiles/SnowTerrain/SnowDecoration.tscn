@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="TileSet" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tres" id="1"]
-[node name="SnowDecoration" type="TileMapLayer"]
+[gd_scene format=3 uid="uid://cp2i23w4fi82g"]
+
+[ext_resource type="TileSet" uid="uid://dswec21sqg3pk" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tres" id="1"]
+
+[node name="SnowDecoration" type="TileMapLayer" unique_id=726005660]
 texture_filter = 1
 tile_set = ExtResource("1")
 collision_enabled = false

@@ -15,7 +15,8 @@
 [node name="Demo_L4" type="Node2D" unique_id=995635430]
 
 [node name="CameraBounds" parent="." unique_id=1602387606 instance=ExtResource("1_lsdom")]
-room_size = Vector2(384, 216)
+room_size = Vector2(320, 360)
+vertical_mode = 2
 
 [node name="Spawn" parent="." unique_id=1501739426 instance=ExtResource("2_piuof")]
 position = Vector2(304, 176)

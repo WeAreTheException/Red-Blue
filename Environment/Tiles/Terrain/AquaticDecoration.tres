@@ -1,10 +1,11 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://wdx4axdr0h5t"]
 
-[ext_resource type="Shader" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="1_jgfje"]
-[ext_resource type="Texture2D" path="res://Environment/Tiles/Adve/tiles.png" id="2_a3h0r"]
+[ext_resource type="Shader" uid="uid://cdoe8egpbi8es" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="1_jgfje"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="2_a3h0r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v226u"]
 shader = ExtResource("1_jgfje")
+shader_parameter/hide_support = false
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5xm1c"]
 resource_name = "Decoration only - plants and icicles"

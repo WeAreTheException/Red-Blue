@@ -1,14 +1,15 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bdoswk2rp4cww"]
 
-[ext_resource type="Shader" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="1_1q3ox"]
-[ext_resource type="Shader" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="2_3e5qt"]
-[ext_resource type="Texture2D" path="res://Environment/Tiles/Adve/tiles.png" id="2_bsgfr"]
+[ext_resource type="Shader" uid="uid://c2qfc3m5xt77y" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="1_1q3ox"]
+[ext_resource type="Shader" uid="uid://cdoe8egpbi8es" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="2_3e5qt"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="2_bsgfr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6tpvy"]
 shader = ExtResource("1_1q3ox")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kiixf"]
 shader = ExtResource("2_3e5qt")
+shader_parameter/hide_support = false
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_koe1t"]
 resource_name = "Decoration only - plants and icicles"

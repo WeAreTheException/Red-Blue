@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://b1jbdao3gt123"]
 
-[ext_resource type="Shader" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="1_753dh"]
-[ext_resource type="Texture2D" path="res://Environment/Tiles/Adve/tiles.png" id="2_gdls0"]
+[ext_resource type="Shader" uid="uid://c2qfc3m5xt77y" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="1_753dh"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="2_gdls0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_27ux0"]
 shader = ExtResource("1_753dh")

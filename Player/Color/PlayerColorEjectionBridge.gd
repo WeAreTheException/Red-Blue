@@ -264,6 +264,18 @@ func apply_position_correction(result: Dictionary) -> void:
 
 		var movement_amount := minf(travel_speed * delta, remaining)
 
+		# The entry result gives us a safe starting lane.  Re-evaluate it as we
+		# rise so connected painted shapes can widen or narrow naturally.  Without
+		# this, an L-shaped block keeps the narrow entry leg as an invisible wall.
+		var color_system := ColorSystemRoot.instance
+		if color_system != null and color_system.ejection_resolver != null:
+			var live_fit := color_system.ejection_resolver.get_travel_horizontal_fit(
+				self, _ejection_source_regions
+			)
+			if bool(live_fit.get("success", false)):
+				horizontal_min_x = float(live_fit.get("horizontal_min_x", horizontal_min_x))
+				horizontal_max_x = float(live_fit.get("horizontal_max_x", horizontal_max_x))
+
 		_horizontal_speed = _controlled_horizontal_speed(_horizontal_speed, delta)
 
 		var requested_x := player.global_position.x + _horizontal_speed * delta

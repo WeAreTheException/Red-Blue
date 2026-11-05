@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bobtruksuedie" path="res://Levels/Chapter_1/Ch1_L0A.tscn" id="4_gfa6j"]
 [ext_resource type="PackedScene" uid="uid://bap2ic7tjbk7" path="res://Levels/Demo/Demo_L4.tscn" id="5_hcgu4"]
 [ext_resource type="PackedScene" uid="uid://d15qyxqoa4t0v" path="res://Levels/Chapter_1/Ch1_L1B.tscn" id="6_76m0v"]
+[ext_resource type="PackedScene" uid="uid://4kyy6soqqtle" path="res://Levels/Chapter_1/Demo_L2A.tscn" id="7_dufdl"]
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
@@ -15,7 +16,7 @@
 position = Vector2(768, -88)
 
 [node name="Demo_l2" parent="." unique_id=141865004 instance=ExtResource("3_rcyya")]
-position = Vector2(384, -88)
+position = Vector2(304, -408)
 
 [node name="Ch1_L0A" parent="." unique_id=1506458337 instance=ExtResource("4_gfa6j")]
 position = Vector2(1152, -183)
@@ -25,3 +26,6 @@ position = Vector2(1152, -400)
 
 [node name="Ch1_L3" parent="." unique_id=869843549 instance=ExtResource("6_76m0v")]
 position = Vector2(1536, -488)
+
+[node name="Demo_L2A" parent="." unique_id=1566948883 instance=ExtResource("7_dufdl")]
+position = Vector2(384, -88)
