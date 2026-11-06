@@ -2284,7 +2284,7 @@ script = ExtResource("4_6s4bv")
 
 [node name="Decoration" type="TileMapLayer" parent="." unique_id=1187243167]
 texture_filter = 1
-z_index = 31
+z_index = 10
 z_as_relative = false
 tile_set = SubResource("TileSet_pmn10")
 collision_enabled = false
