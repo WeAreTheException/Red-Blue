@@ -1,0 +1,51 @@
+[gd_scene format=4 uid="uid://ck6usghggsjxt"]
+
+[ext_resource type="PackedScene" uid="uid://ccucd07oikv23" path="res://Camera/RoomBounds.tscn" id="1_81w36"]
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="2_pwd8r"]
+[ext_resource type="PackedScene" uid="uid://grgh3ymrhlkn" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_0llsx"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="4_yiag2"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_2rt2g"]
+[ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_b5cno"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="7_r3l2a"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="8_2gkcm"]
+[ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="9_4iw4d"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/OneWayPlatforms/OneWayPlatforms.tscn" id="10_1ltwr"]
+[ext_resource type="PackedScene" uid="uid://bqyha8fh5xjur" path="res://Collectibles/Strawberry/Strawberry.tscn" id="11_pwd8r"]
+
+[node name="Demo_L4A" type="Node2D" unique_id=214318628]
+
+[node name="CameraBounds" parent="." unique_id=1395343408 instance=ExtResource("1_81w36")]
+
+[node name="Spawn" parent="." unique_id=1960850086 instance=ExtResource("2_pwd8r")]
+position = Vector2(8, 144)
+
+[node name="Environment" type="Node2D" parent="." unique_id=826455737]
+
+[node name="Terrain" parent="Environment" unique_id=859718519 instance=ExtResource("3_0llsx")]
+tile_map_data = PackedByteArray("AAAAABUAAwABAAQAAAAAABQAAwABAAMAAAAAABMAAwABAAIAAAAAABIAAwABAAEAAAAAABYAAwABAAUAAAABABIAAwACAAEAAAACABIAAwACAAEAAAADABIAAwAEAAEAAAADABMAAwACAAQAAAADABQAAwACAAMAAAADABUAAwAEAAQAAAADABYAAwAEAAUAAAACABYAAwACAAUAAAABABYAAwACAAUAAAABABQAAwADAAMAAAABABMAAwADAAMAAAACABQAAwACAAMAAAACABUAAwADAAMAAAABABUAAwADAAMAAAACABMAAwACAAMAAAAEABIAAwACAAEAAAAEABMAAwACAAQAAAAFABMAAwACAAIAAAAGABMAAwAEAAQAAAAHABMAAwAEAAQAAAAIABMAAwACAAQAAAAJABMAAwAEAAQAAAAKABMAAwACAAQAAAALABMAAwADAAMAAAAMABMAAwAFAAQAAAAMABQAAwAFAAIAAAALABQAAwADAAQAAAALABUAAwAEAAQAAAAKABUAAwACAAMAAAAJABUAAwAEAAQAAAAIABUAAwADAAMAAAAHABUAAwACAAQAAAAGABUAAwACAAMAAAAFABUAAwAEAAMAAAAEABUAAwACAAQAAAAEABQAAwACAAQAAAAFABIAAwACAAEAAAAGABIAAwADAAEAAAAHABIAAwADAAEAAAAIABIAAwAEAAEAAAAJABIAAwADAAEAAAAKABIAAwACAAEAAAALABIAAwAEAAEAAAAMABIAAwAFAAEAAAAMABUAAwAFAAQAAAAKABYAAwADAAUAAAAJABYAAwAEAAUAAAAIABYAAwADAAUAAAAHABYAAwAEAAUAAAAFABYAAwACAAUAAAAGABYAAwAEAAUAAAAEABYAAwACAAUAAAAKABQAAwACAAMAAAAJABQAAwADAAMAAAAIABQAAwACAAQAAAAHABQAAwAEAAMAAAAGABQAAwACAAQAAAAFABQAAwACAAQAAAALABYAAwAEAAUAAAAMABYAAwAFAAUAAAA=")
+
+[node name="YellowBlocks" parent="Environment" unique_id=1283303209 instance=ExtResource("4_yiag2")]
+self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
+tile_map_data = PackedByteArray("AAAVAAwAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAoAAAAAAAAAAAAVAAkAAAAAAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAWAAkAAAAAAAAAAAAWAAoAAAAAAAAAAAAWAAsAAAAAAAAAAAAWAAwAAAAAAAAAAAAVAAgAAAAAAAAAAAAWAAgAAAAAAAAAAAA=")
+
+[node name="BlueBlocks" parent="Environment" unique_id=71183613 instance=ExtResource("5_2rt2g")]
+self_modulate = Color(0.44705883, 0.972549, 1, 1)
+tile_map_data = PackedByteArray("AAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAAOAA0AAAAAAAAAAAAOAAwAAAAAAAAAAAAOAAsAAAAAAAAAAAA=")
+
+[node name="NormalSpikes" parent="Environment" unique_id=70409617 instance=ExtResource("6_b5cno")]
+tile_map_data = PackedByteArray("AAANABcAAAAAAAAAAAAOABcAAAAAAAAAAAAPABcAAAAAAAAAAAAQABcAAAAAAAAAAAARABcAAAAAAAAAAAASABcAAAAAAAAAAAATABcAAAAAAAAAAAAUABcAAAAAAAAAAAAVABcAAAAAAAAAAAAWABcAAAAAAAAAAAAXABcAAAAAAAAAAAAYABcAAAAAAAAAAAAZABcAAAAAAAAAAAAaABcAAAAAAAAAAAAbABcAAAAAAAAAAAAcABcAAAAAAAAAAAAdABcAAAAAAAAAAAAeABcAAAAAAAAAAAAfABcAAAAAAAAAAAAgABcAAAAAAAAAAAAhABcAAAAAAAAAAAAiABcAAAAAAAAAAAAjABcAAAAAAAAAAAAkABcAAAAAAAAAAAAmABcAAAAAAAAAAAAnABcAAAAAAAAAAAAlABcAAAAAAAAAAAAoABcAAAAAAAAAAAApABcAAAAAAAAAAAAqABcAAAAAAAAAAAArABcAAAAAAAAAAAAsABcAAAAAAAAAAAAtABcAAAAAAAAAAAAuABcAAAAAAAAAAAAvABcAAAAAAAAAAAAwABcAAAAAAAAAAAAxABcAAAAAAAAAAAAyABcAAAAAAAAAAAAzABcAAAAAAAAAAAA0ABcAAAAAAAAAAAA1ABcAAAAAAAAAAAA2ABcAAAAAAAAAAAA3ABcAAAAAAAAAAAA=")
+
+[node name="YellowSpikes" parent="Environment" unique_id=410811570 instance=ExtResource("7_r3l2a")]
+tile_map_data = PackedByteArray("AAAVAAcAAAAAAAAAAAAWAAcAAAAAAAAAAAA=")
+
+[node name="BlueSpikes" parent="Environment" unique_id=1425307909 instance=ExtResource("8_2gkcm")]
+tile_map_data = PackedByteArray("AAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAA=")
+
+[node name="TemporaryPlatforms" parent="Environment" unique_id=1672120103 instance=ExtResource("9_4iw4d")]
+
+[node name="OneWayPlatforms" parent="Environment" unique_id=637918835 instance=ExtResource("10_1ltwr")]
+
+[node name="Strawberry" parent="Environment" unique_id=1273741383 instance=ExtResource("11_pwd8r")]
+position = Vector2(208, 88)
+
+[editable path="Environment/Terrain"]

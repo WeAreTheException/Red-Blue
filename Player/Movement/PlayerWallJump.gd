@@ -35,8 +35,6 @@ func TryWallJump() -> bool:
 		return true
 
 	return false
-
-
 func TryDashWallJump() -> bool:
 	if TryHyperWallJump():
 		return true
@@ -97,8 +95,6 @@ func WallJump(dir: int) -> void:
 	state.movement_phase = &"AIR_UP"
 
 	movement.emit_movement_state(&"WALL JUMP")
-
-
 func SuperWallJump(dir: int) -> void:
 	if not movement.player_posture.set_ducking(false):
 		return

@@ -2277,14 +2277,14 @@ sources/2 = SubResource("TileSetAtlasSource_8f7sk")
 
 [node name="Terrain" type="TileMapLayer" unique_id=702501310]
 texture_filter = 1
-z_index = 0
+z_index = 30
 z_as_relative = false
 tile_set = SubResource("TileSet_aovjw")
 script = ExtResource("4_6s4bv")
 
 [node name="Decoration" type="TileMapLayer" parent="." unique_id=1187243167]
 texture_filter = 1
-z_index = 1
+z_index = 31
 z_as_relative = false
 tile_set = SubResource("TileSet_pmn10")
 collision_enabled = false

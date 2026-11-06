@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://byfdroui0lkbp" path="res://Levels/Chapter_1/Ch1_L0C.tscn" id="10_crwmg"]
 [ext_resource type="PackedScene" uid="uid://bsdb65tbfp8uf" path="res://Levels/Demo/Demo_L10.tscn" id="11_8jnsb"]
 [ext_resource type="PackedScene" uid="uid://d15qyxqoa4t0v" path="res://Levels/Chapter_1/Ch1_L1B.tscn" id="11_ujii7"]
+[ext_resource type="PackedScene" uid="uid://bwvdpr5yuby2r" path="res://Levels/Demo/Demo_L11.tscn" id="13_a8p85"]
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
@@ -54,6 +55,9 @@ position = Vector2(964.2324, -778.2461)
 
 [node name="Demo_L10" parent="Rooms" unique_id=744915771 instance=ExtResource("11_8jnsb")]
 position = Vector2(1284.2324, -874.2461)
+
+[node name="Demo_11" parent="Rooms" unique_id=13733030 instance=ExtResource("13_a8p85")]
+position = Vector2(1604.2324, -954.2461)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062722093]
 process_mode = 3

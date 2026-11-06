@@ -43,7 +43,7 @@ tile_map_data = PackedByteArray("AAAZABAAAAAAAAAAAAAaABAAAAAAAAAAAAAGABcAAAAAAAA
 [node name="BlueSpikes" parent="Environment" unique_id=1424684866 instance=ExtResource("8_atvqk")]
 
 [node name="TemporaryPlatforms" parent="Environment" unique_id=1023146656 instance=ExtResource("9_odwix")]
-tile_map_data = PackedByteArray("AAAKABEAAAAAAAAAAAALABEAAAAAAAAAAAAMABEAAAAAAAAAAAANABEAAAAAAAAAAAAXAAsAAAAAAAAAAAAYAAsAAAAAAAAAAAAZAAsAAAAAAAAAAAAaAAsAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAKABEAAAAAAAAAAAALABEAAAAAAAAAAAAMABEAAAAAAAAAAAANABEAAAAAAAAAAAAYAAsAAAAAAAAAAAAZAAsAAAAAAAAAAAAaAAsAAAAAAAAAAAAbAAsAAAAAAAAAAAA=")
 
 [node name="OneWayPlatforms" parent="Environment" unique_id=1791080810 instance=ExtResource("10_gvn27")]
 tile_map_data = PackedByteArray("AAATAAYAAAAAAAAAAAAUAAYAAAACAAAAAAAVAAYAAAAEAAAAAAA=")
