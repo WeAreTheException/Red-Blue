@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4fw8kqeo4j8a"]
 
-[ext_resource type="TileSet" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tres" id="1"]
-[ext_resource type="Script" path="res://Environment/Tiles/OneWayPlatforms/PlankSupports.gd" id="2_7641s"]
+[ext_resource type="TileSet" uid="uid://dswec21sqg3pk" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tres" id="1"]
+[ext_resource type="Script" uid="uid://cqsaq7h5v4hht" path="res://Environment/Tiles/OneWayPlatforms/PlankSupports.gd" id="2_7641s"]
 
 [node name="SnowTerrain" type="TileMapLayer" unique_id=617273973]
 texture_filter = 1

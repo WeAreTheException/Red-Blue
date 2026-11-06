@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="1_hcgu4"]
 [ext_resource type="PackedScene" uid="uid://c8hfe2t6xyd66" path="res://Levels/Demo/Demo_L2.tscn" id="3_rcyya"]
-[ext_resource type="PackedScene" uid="uid://bt12l4xmc1idl" path="res://Levels/Demo/Demo_l4.tscn" id="4_hcgu4"]
-[ext_resource type="PackedScene" uid="uid://b4b2fkasbgeko" path="res://Levels/Demo/Demo_l3.tscn" id="6_76m0v"]
+[ext_resource type="PackedScene" uid="uid://bt12l4xmc1idl" path="res://Levels/Demo/Demo_L4.tscn" id="4_hcgu4"]
+[ext_resource type="PackedScene" uid="uid://b4b2fkasbgeko" path="res://Levels/Demo/Demo_L3.tscn" id="6_76m0v"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="6_dufdl"]
 [ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="7_s6rkq"]
 [ext_resource type="PackedScene" uid="uid://bap2ic7tjbk7" path="res://Levels/Demo/Demo_L5.tscn" id="8_bfa7u"]
@@ -15,6 +15,14 @@
 [ext_resource type="PackedScene" uid="uid://bsdb65tbfp8uf" path="res://Levels/Demo/Demo_L10.tscn" id="11_8jnsb"]
 [ext_resource type="PackedScene" uid="uid://d15qyxqoa4t0v" path="res://Levels/Chapter_1/Ch1_L1B.tscn" id="11_ujii7"]
 [ext_resource type="PackedScene" uid="uid://bwvdpr5yuby2r" path="res://Levels/Demo/Demo_L11.tscn" id="13_a8p85"]
+[ext_resource type="PackedScene" uid="uid://bxvet1kmohhdi" path="res://Levels/Demo/Demo_L12.tscn" id="14_isiet"]
+[ext_resource type="PackedScene" uid="uid://dwltfbucp5n65" path="res://Levels/Demo/Demo_L13.tscn" id="15_cv6om"]
+[ext_resource type="PackedScene" uid="uid://bwtesybt2htgu" path="res://Levels/Demo/Demo_L14.tscn" id="16_dvvb5"]
+[ext_resource type="PackedScene" uid="uid://dpx7pe60aq0ti" path="res://Levels/Demo/Demo_L15.tscn" id="17_xxxsh"]
+[ext_resource type="PackedScene" uid="uid://cor0qh5v2rcal" path="res://Levels/Demo/Demo_L16.tscn" id="18_svmva"]
+[ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Demo/Demo_L17.tscn" id="19_lb8q6"]
+[ext_resource type="PackedScene" uid="uid://ccrcj014dcxid" path="res://Levels/Demo/Demo_L18.tscn" id="20_2ckbd"]
+[ext_resource type="PackedScene" uid="uid://cveijpg3it1t7" path="res://Levels/Demo/Demo_L19.tscn" id="21_1t2og"]
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
@@ -58,6 +66,32 @@ position = Vector2(1284.2324, -874.2461)
 
 [node name="Demo_11" parent="Rooms" unique_id=13733030 instance=ExtResource("13_a8p85")]
 position = Vector2(1604.2324, -954.2461)
+
+[node name="Demo_L12" parent="Rooms" unique_id=69166547 instance=ExtResource("14_isiet")]
+position = Vector2(1604.2324, -1138.2461)
+
+[node name="Demo_L13" parent="Rooms" unique_id=364806204 instance=ExtResource("15_cv6om")]
+position = Vector2(1924.2324, -1137.2461)
+
+[node name="Ch1_L0B" parent="Rooms" unique_id=870587268 instance=ExtResource("17_xxxsh")]
+position = Vector2(2244.2324, -1138.2461)
+
+[node name="Ch1_L2" parent="Rooms" unique_id=1251900099 instance=ExtResource("16_dvvb5")]
+position = Vector2(2564.2324, -1138.2461)
+
+[node name="Ch1_L3" parent="Rooms" unique_id=584183002 instance=ExtResource("18_svmva")]
+position = Vector2(3124.2324, -1258.2461)
+
+[node name="Ch1_L1D" parent="Rooms" unique_id=1458230304 instance=ExtResource("19_lb8q6")]
+position = Vector2(3444.2324, -1458.2461)
+
+[node name="Ch1_B" parent="Rooms" unique_id=1313388710 instance=ExtResource("20_2ckbd")]
+position = Vector2(4084.2324, -1306.2461)
+scale = Vector2(-1, 1)
+
+[node name="Ch1_G" parent="Rooms" unique_id=1628531272 instance=ExtResource("21_1t2og")]
+position = Vector2(4404.2324, -1410.2461)
+scale = Vector2(-1, 1)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062722093]
 process_mode = 3

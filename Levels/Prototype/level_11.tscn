@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dbnb2eppm6bom" path="res://Environment/Platform/NeutralSpike.png" id="19_feiy4"]
 [ext_resource type="Texture2D" uid="uid://01243rfljw18" path="res://Turnip/Turnip.png" id="19_utgr6"]
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="22_utgr6"]
-
-[ext_resource type="Script" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
+[ext_resource type="Script" uid="uid://wcgpse4406dk" path="res://Environment/CelesteSpike.gd" id="CelesteSpike"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s5hjp"]
 radius = 8.0
@@ -219,6 +218,10 @@ autoplay = true
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=729653144 node_paths=PackedStringArray("bounds_shape")]
 position = Vector2(-264, 8)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("8_8tioy")
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_trigger_distance_px = 200.0
