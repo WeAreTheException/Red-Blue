@@ -6,5 +6,7 @@
 
 [node name="SlipperyTerrain" type="TileMapLayer" unique_id=451710337]
 texture_filter = 1
+z_index = -1
+z_as_relative = false
 tile_set = ExtResource("Tiles")
 script = ExtResource("Behavior")

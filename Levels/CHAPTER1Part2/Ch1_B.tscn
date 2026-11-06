@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://ccrcj014dcxid"]
 
-[ext_resource type="PackedScene" path="res://Camera/RoomBounds.tscn" id="1_rmwv3"]
+[ext_resource type="PackedScene" uid="uid://ccucd07oikv23" path="res://Camera/RoomBounds.tscn" id="1_rmwv3"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="2_1xncf"]
-[ext_resource type="PackedScene" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_y1yus"]
+[ext_resource type="PackedScene" uid="uid://grgh3ymrhlkn" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_y1yus"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="4_ht7qe"]
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_mb77w"]
 [ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_ius4j"]

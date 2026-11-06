@@ -24,6 +24,10 @@ radius = 8.0
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=1899082162 node_paths=PackedStringArray("bounds_shape")]
 position = Vector2(-16, 3)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("21_jui27")
 bounds_shape = NodePath("CollisionShape2D")
 horizontal_mode = 2

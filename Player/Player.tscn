@@ -38,7 +38,7 @@ shader_parameter/brightness = 1.07
 
 [node name="Player" type="CharacterBody2D" unique_id=1830821745 node_paths=PackedStringArray("player_visual")]
 z_index = 10
-collision_mask = 2
+collision_mask = 6
 script = ExtResource("1_l37n1")
 player_visual = NodePath("CharacterArt")
 MaxRun = 60.0

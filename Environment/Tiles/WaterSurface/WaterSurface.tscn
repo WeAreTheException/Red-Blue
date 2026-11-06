@@ -9,6 +9,8 @@ shader = ExtResource("Shader")
 
 [node name="WaterSurface" type="TileMapLayer"]
 texture_filter = 1
+z_index = -1
+z_as_relative = false
 material = SubResource("Material")
 collision_enabled = false
 tile_set = ExtResource("Tiles")
