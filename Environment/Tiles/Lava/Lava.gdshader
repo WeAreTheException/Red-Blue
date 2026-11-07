@@ -40,7 +40,10 @@ void fragment(){
  body *= 1.0 - ink_strength*smoothstep(1.0,6.0,depth)*(ink.rgb + 0.5*ink.a);
  float bubble=length(vec2(mod(p.x+5.,29.)-14.,p.y+3.+2.*sin(t*4.+floor(p.x/29.))));
  bool rim=abs(bubble-2.)<.55 && sin(t*3.+floor(p.x/29.)*2.)>.55;
- COLOR=depth>=0.?vec4(depth<1.?vec3(1.,.91,.21):body,1.):(rim?vec4(1.,.72,.04,.94):vec4(1.,.19,.005,exp(min(depth,0.)*.52)*.72));
+ // Do not draw a translucent heat/glow band above the surface. It reads as a
+ // rectangular CRT overlay at this game's pixel scale and exposes the lava
+ // mesh boundary. The crest itself remains bright and animated.
+ COLOR=depth>=0.?vec4(depth<1.?vec3(1.,.91,.21):body,1.):vec4(0.);
 }
 
 

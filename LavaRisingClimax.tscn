@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhfaegv2a7ag2"]
 
 [ext_resource type="PackedScene" uid="uid://ckx06pjkum7ty" path="res://Levels/Chapter_1/LavaLevel1.tscn" id="1_by1ij"]
-[ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/Chapter_1/Lava2.tscn" id="2_1c05i"]
+[ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/Chapter_1/LavaLevel2.tscn" id="2_1c05i"]
 [ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="3_room_manager"]
 
 [node name="LavaRisingClimax" type="Node2D" unique_id=1408760216]

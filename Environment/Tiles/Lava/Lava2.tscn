@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Lava/Lava.tscn" id="1_lava"]
+
+[node name="Lava2" instance=ExtResource("1_lava")]
+use_color_block_motion = true
+corner_radius = 4.0
+corner_pixel_size = 1.0
+side_distortion_amount = 1.5
+vertical_distortion_amount = 6.0
+distortion_speed = 5.0
+distortion_frequency = 1.0
+minimum_squeeze = 0.15
+corner_stability = 0.55
+distortion_pixel_step = 0.5
+distortion_seed = 1.0

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bw0akwr5dnplj" path="res://pixel_character_80x80.png" id="15_uhfn4"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="16_4dq5s"]
 [ext_resource type="PackedScene" uid="uid://b7ack1bc4r7ws" path="res://Environment/Tiles/Lava/Lava.tscn" id="16_loi4d"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Lava/Lava2.tscn" id="17_loi4d"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="24_waxww"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="25_kypk3"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
@@ -189,9 +190,9 @@ shader_parameter/pinned_corners = Vector4(0, 0, 0, 0)
 shader_parameter/corner_radius = 4.0
 shader_parameter/corner_pixel_size = 1.0
 shader_parameter/side_distortion_amount = 1.5
-shader_parameter/vertical_distortion_amount = 0.8
-shader_parameter/distortion_speed = 0.65
-shader_parameter/distortion_frequency = 1.0
+shader_parameter/vertical_distortion_amount = 6.0000000894072
+shader_parameter/distortion_speed = 5.0
+shader_parameter/distortion_frequency = 2.2000000327826403
 shader_parameter/minimum_squeeze = 0.15
 shader_parameter/corner_stability = 0.55
 shader_parameter/distortion_pixel_step = 0.5
@@ -467,3 +468,6 @@ texture = ExtResource("15_uhfn4")
 [node name="Lava" parent="." unique_id=1701658499 instance=ExtResource("16_loi4d")]
 position = Vector2(273.63745, 35.792236)
 tile_map_data = PackedByteArray("AADj/wMAAAAAAAAAAADk/wMAAAAAAAAAAADl/wMAAAAAAAAAAADm/wMAAAAAAAAAAADn/wMAAAAAAAAAAADo/wMAAAAAAAAAAAA=")
+
+[node name="Lava2" parent="." unique_id=1411668222 instance=ExtResource("17_loi4d")]
+tile_map_data = PackedByteArray("AAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAUAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAASAAoAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAA=")

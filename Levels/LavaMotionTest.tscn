@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://66te6x5a4gis"]
+
+[ext_resource type="Shader" uid="uid://ctljh24ods27r" path="res://Environment/Tiles/Lava/LavaMotionPreview.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="OriginalMaterial"]
+shader = ExtResource("1_shader")
+shader_parameter/use_color_block_distortion = false
+shader_parameter/content_size = Vector2(120, 80)
+shader_parameter/top_color = Color(1, 0.91, 0.21, 1)
+shader_parameter/bottom_color = Color(0.8, 0.15, 0, 1)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/side_distortion_amount = 1.5
+shader_parameter/vertical_distortion_amount = 6.0
+shader_parameter/distortion_speed = 5.0
+shader_parameter/distortion_frequency = 1.0
+shader_parameter/minimum_squeeze = 0.15
+shader_parameter/corner_stability = 0.55
+shader_parameter/distortion_pixel_step = 0.5
+shader_parameter/distortion_seed = 1.0
+
+[sub_resource type="ShaderMaterial" id="DistortionMaterial"]
+shader = ExtResource("1_shader")
+shader_parameter/use_color_block_distortion = false
+shader_parameter/content_size = Vector2(120, 80)
+shader_parameter/top_color = Color(1, 0.91, 0.21, 1)
+shader_parameter/bottom_color = Color(0.8, 0.15, 0, 1)
+shader_parameter/corner_radius = 4.0
+shader_parameter/corner_pixel_size = 1.0
+shader_parameter/side_distortion_amount = 1.5
+shader_parameter/vertical_distortion_amount = 6.0
+shader_parameter/distortion_speed = 5.0
+shader_parameter/distortion_frequency = 1.0
+shader_parameter/minimum_squeeze = 0.15
+shader_parameter/corner_stability = 0.55
+shader_parameter/distortion_pixel_step = 0.5
+shader_parameter/distortion_seed = 1.0
+
+[node name="LavaMotionTest" type="Node2D" unique_id=481234264]
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=1919037080]
+
+[node name="Background" type="ColorRect" parent="Canvas" unique_id=777369873]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.055, 0.051, 0.102, 1)
+
+[node name="OriginalLabel" type="Label" parent="Canvas" unique_id=1774719713]
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 150.0
+offset_bottom = 54.0
+text = "ORIGINAL MOTION"
+
+[node name="DistortionLabel" type="Label" parent="Canvas" unique_id=78235105]
+offset_left = 180.0
+offset_top = 32.0
+offset_right = 315.0
+offset_bottom = 54.0
+text = "BLOCK DISTORTION"
+
+[node name="OriginalLava" type="ColorRect" parent="Canvas" unique_id=1731005418]
+material = SubResource("OriginalMaterial")
+offset_left = 20.0
+offset_top = 65.0
+offset_right = 140.0
+offset_bottom = 145.0
+
+[node name="DistortionLava" type="ColorRect" parent="Canvas" unique_id=1124345661]
+material = SubResource("DistortionMaterial")
+offset_left = 180.0
+offset_top = 65.0
+offset_right = 300.0
+offset_bottom = 145.0
