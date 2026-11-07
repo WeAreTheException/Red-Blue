@@ -3,7 +3,11 @@ extends TileMapLayer
 
 var _lava := false
 const SURFACE_SHADER := preload("res://Environment/Tiles/SlipperyTerrain/IceLava.gdshader")
+const HIDDEN_SHADER := preload("res://Environment/Tiles/SlipperyTerrain/HiddenSurface.gdshader")
+const LAVA_SCENE := preload("res://Environment/Tiles/Lava/Lava.tscn")
 var _surface_material: ShaderMaterial
+var _hidden_material: ShaderMaterial
+var _lava_visual: TileMapLayer
 
 @export_group("Rising Surface")
 ## Disabled by default. Enable this on a level's SlipperyTerrain instance.
@@ -21,11 +25,14 @@ var _rise_reset_connected := false
 func _ready() -> void:
 	_surface_material = ShaderMaterial.new()
 	_surface_material.shader = SURFACE_SHADER
+	_hidden_material = ShaderMaterial.new()
+	_hidden_material.shader = HIDDEN_SHADER
 	material = _surface_material
 	var state := ColorSystemRoot.instance.color_state
 	state.color_changed.connect(_on_color_changed)
 	state.initial_color_set.connect(_apply_color)
 	_apply_color(state.current_color)
+	_create_lava_visual.call_deferred()
 	if rises:
 		_rise_origin_y = position.y
 		# Chapters load every room up front. Keep this tile dormant until its own
@@ -81,8 +88,27 @@ func _on_color_changed(_previous: int, current: int) -> void:
 
 func _apply_color(current: int) -> void:
 	_lava = current == ColorState.PlayerColor.RED
-	_surface_material.set_shader_parameter("top_color", Color("f2ab37") if _lava else Color(0.75, 0.95, 1.0))
-	_surface_material.set_shader_parameter("bottom_color", Color("cd5f2a") if _lava else Color(0.25, 0.65, 0.8))
+	_surface_material.set_shader_parameter("top_color", Color(0.75, 0.95, 1.0))
+	_surface_material.set_shader_parameter("bottom_color", Color(0.25, 0.65, 0.8))
+	# Orange uses the actual Lava.tscn child; blue keeps this tilemap's ice.
+	material = _hidden_material if _lava else _surface_material
+	collision_enabled = not _lava
+	if _lava_visual != null:
+		_lava_visual.call(&"set_lava_active", _lava)
+
+
+func _create_lava_visual() -> void:
+	if _lava_visual != null:
+		return
+	_lava_visual = LAVA_SCENE.instantiate() as TileMapLayer
+	if _lava_visual == null:
+		return
+	_lava_visual.name = "OriginalLavaVisual"
+	_lava_visual.tile_map_data = tile_map_data
+	_lava_visual.z_as_relative = false
+	_lava_visual.z_index = z_index + 1
+	add_child(_lava_visual)
+	_lava_visual.call(&"set_lava_active", _lava)
 
 
 func _connect_rise_reset() -> void:
@@ -124,28 +150,8 @@ func _physics_process(delta: float) -> void:
 			if rise_step > 0.0 and not _lava:
 				_carry_player_with_rising_ice(rise_step)
 			position.y = _rise_origin_y - _rise_amount
-	if not _lava:
-		return
-	var player := PlayerLocator.get_player()
-	if player == null or player.get_death().is_dead:
-		return
-	# Resting contact must also kill, including switching color while standing still.
-	var collider := player.get_node("CollisionShape2D") as CollisionShape2D
-	if collider.disabled:
-		return
-	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = collider.shape
-	query.transform = collider.global_transform
-	query.margin = 0.001
-	query.collision_mask = tile_set.get_physics_layer_collision_layer(0)
-	# Pixel movement intentionally rests up to one pixel short of a solid.
-	# Match that contact reach on every side, rather than requiring overlap.
-	for offset in [Vector2.ZERO, Vector2.DOWN, Vector2.UP, Vector2.LEFT, Vector2.RIGHT]:
-		query.transform = collider.global_transform.translated(offset)
-		for result in get_world_2d().direct_space_state.intersect_shape(query):
-			if result.collider == self:
-				on_player_collision(player, Vector2.ZERO)
-				return
+	# Orange contact is handled by the active Lava.tscn child through Burn.gd.
+	# That supplies the sink, burn meter, VFX, and eventual death feedback.
 
 
 func _carry_player_with_rising_ice(rise_step: float) -> void:

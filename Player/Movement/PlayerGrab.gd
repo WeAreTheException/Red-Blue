@@ -157,17 +157,8 @@ func ClimbUpdate(delta: float) -> int:
 
 	# Jump from climb.
 	if state.jump_pressed:
-		var facing: int = state.Facing
-
-		if state.moveX == -facing:
-			ClimbEnd()
-
-			state.StateMachineState = (player.StNormal)
-
-			wall_jump.WallJump(-facing)
-
-			return player.StNormal
-
+		# A jump while actively holding the wall is a climb jump: it launches
+		# upward. Releasing grab first is how the player requests a wall jump.
 		_climb_jump()
 
 		return player.StNormal

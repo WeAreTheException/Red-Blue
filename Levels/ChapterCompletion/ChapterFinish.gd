@@ -3,6 +3,10 @@ extends Node2D
 @export var rooms_path: NodePath = NodePath("../Rooms")
 @export var finish_area_path: NodePath = NodePath("Area2D")
 @export var records_path := "user://chapter_records.cfg"
+@export_file("*.tscn") var replay_scene_path := ""
+@export var replay_button_text := "Replay chapter"
+@export_file("*.tscn") var alternate_scene_path := ""
+@export var alternate_button_text := ""
 var total_deaths := 0
 var strawberries_collected := 0
 var total_strawberries := 0
@@ -103,7 +107,7 @@ func _build_start_prompt() -> void:
 	play.pressed.connect(_accept_play)
 	content.add_child(play)
 	var hint := Label.new()
-	hint.text = "Your timer starts when you move.\nHold R for 1 second to restart."
+	hint.text = "Your timer starts when you move.\nHold R for 0.5 seconds to restart."
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 26)
 	content.add_child(hint)
@@ -279,16 +283,35 @@ func _build_screen() -> void:
 	content.add_child(_stats)
 	var replay := Button.new()
 	replay.name = "Replay"
-	replay.text = "Replay chapter"
+	replay.text = replay_button_text
 	replay.add_theme_font_size_override("font_size", 26)
 	replay.pressed.connect(_replay)
 	content.add_child(replay)
+	if not alternate_scene_path.is_empty() and not alternate_button_text.is_empty():
+		var alternate := Button.new()
+		alternate.name = "Alternate"
+		alternate.text = alternate_button_text
+		alternate.add_theme_font_size_override("font_size", 26)
+		alternate.pressed.connect(_open_alternate)
+		content.add_child(alternate)
 	_screen.hide()
 
 
 func _replay() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if replay_scene_path.is_empty():
+		get_tree().reload_current_scene()
+		return
+	var error := get_tree().change_scene_to_file(replay_scene_path)
+	if error != OK:
+		push_error("Could not replay chapter: " + error_string(error))
+
+
+func _open_alternate() -> void:
+	get_tree().paused = false
+	var error := get_tree().change_scene_to_file(alternate_scene_path)
+	if error != OK:
+		push_error("Could not open alternate chapter: " + error_string(error))
 
 
 func _exit_tree() -> void:

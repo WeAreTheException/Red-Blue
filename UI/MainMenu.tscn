@@ -52,6 +52,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Play"
 
+[node name="Climax" type="Button" parent="Root/Center/Content"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Climax"
+
 [node name="Quit" type="Button" parent="Root/Center/Content"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2

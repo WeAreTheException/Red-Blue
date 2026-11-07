@@ -36,9 +36,9 @@ func _process(_delta: float) -> void:
   return
  if _held_since < 0: _held_since = Time.get_ticks_msec()
  var elapsed := Time.get_ticks_msec() - _held_since
- _hint.text = "Restarting… %d%%" % mini(100, floori(float(elapsed) / 10.0))
+ _hint.text = "Restarting… %d%%" % mini(100, floori(float(elapsed) / 5.0))
  _hint.show()
- if elapsed >= 1000:
+ if elapsed >= 500:
   _latched = true
   _hint.hide()
   restart_run()
@@ -49,22 +49,9 @@ func restart_run() -> void:
  var error := get_tree().reload_current_scene()
  if error != OK: push_error("Could not restart: " + error_string(error))
 func verify_startup() -> void:
- # Optional packaged-build check; runs the same Play flow as the menu button.
+ # Optional packaged-build check for the direct-to-chapter boot flow.
  var tree := get_tree()
  for i in range(3): await tree.process_frame
- var menu := tree.current_scene
- var background: ColorRect = menu.get_node("Root/Background")
- var play: Button = menu.get_node("Root/Center/Content/Play")
- var view := tree.root.get_visible_rect()
- var screen_background := background.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, background.size)
- var screen_play := play.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, play.size)
- var menu_ok := screen_background.position.distance_to(view.position) < 0.1 and screen_background.size.distance_to(view.size) < 0.1 and view.encloses(screen_play)
- print("PACKAGED MENU: background=", screen_background, " button=", screen_play, " correct=", menu_ok)
- if not menu_ok:
-  tree.quit(1)
-  return
- tree.current_scene._play()
- for i in range(10): await tree.process_frame
  var chapter := tree.current_scene
  var manager = chapter.get_node("Rooms")
  var follow = tree.root.get_node("Camera")

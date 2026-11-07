@@ -28,7 +28,12 @@ func update(delta: float) -> void:
 		state.Speed.x = _ice_velocity(delta)
 	elif not ultra_grace:
 		state.Speed.x = horizontal_velocity(
-			state.Speed.x, state.moveX, delta, state.onGround, state.Ducking
+			state.Speed.x,
+			state.moveX,
+			delta,
+			state.onGround,
+			state.Ducking,
+			player.MaxRun * _run_strength()
 		)
 
 	var mf: float = player.MaxFall
@@ -108,9 +113,16 @@ func _ice_velocity(delta: float) -> float:
 		return move_toward(speed, 0.0, player.IceCoastDeceleration * delta)
 	if speed * state.moveX < 0.0:
 		return move_toward(speed, 0.0, player.IceSkidBraking * delta)
-	var target := player.MaxRun * player.IceSpeedMultiplier * state.moveX
+	var target := player.MaxRun * player.IceSpeedMultiplier * state.moveX * _run_strength()
 	var rate := player.IceAcceleration if absf(speed) < absf(target) else player.IceCoastDeceleration
 	return move_toward(speed, target, rate * delta)
+
+
+func _run_strength() -> float:
+	# Forced movement is authored movement, not a controller request.
+	if state.forceMoveXTimer > 0.0:
+		return 1.0
+	return absf(state.moveStrengthX)
 
 func remember_air_motion(delta: float) -> void:
 	if state.onGround or state.StateMachineState != player.StNormal:

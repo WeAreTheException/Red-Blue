@@ -46,6 +46,8 @@ func update(delta: float = 0.0) -> void:
 	state.jump_buffer_timer = maxf(0.0, state.jump_buffer_timer - delta)
 	state.dash_buffer_timer = maxf(0.0, state.dash_buffer_timer - delta)
 	var horizontal_strength: float = Input.get_axis(ACTION_LEFT, ACTION_RIGHT)
+	horizontal_strength = _shape_run_strength(horizontal_strength)
+	state.moveStrengthX = horizontal_strength
 
 	var vertical_strength: float = Input.get_axis(ACTION_UP, ACTION_DOWN)
 
@@ -100,3 +102,15 @@ func update(delta: float = 0.0) -> void:
 
 	if state.moveX != 0 and state.StateMachineState == player.StNormal:
 		state.Facing = state.moveX
+
+
+func _shape_run_strength(raw_strength: float) -> float:
+	var magnitude := absf(raw_strength)
+	if magnitude <= player.JoystickRunDeadzone:
+		return 0.0
+
+	# This preserves keyboard's 1.0 input while remapping a controller's
+	# post-deadzone travel smoothly from the configured minimum to full run.
+	var remapped := inverse_lerp(player.JoystickRunDeadzone, 1.0, magnitude)
+	remapped = lerpf(player.JoystickMinimumRun, 1.0, remapped)
+	return signf(raw_strength) * remapped

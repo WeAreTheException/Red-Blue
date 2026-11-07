@@ -30,6 +30,13 @@ const StSwim: int = 4
 @export var RunAccel: float = 1000.0
 @export var RunReduce: float = 400.0
 
+@export_subgroup("Controller Run")
+## The stick's tilt controls normal running speed. Keyboard input remains full speed.
+@export_range(0.0, 0.95, 0.01) var JoystickRunDeadzone := 0.20
+## Speed used immediately outside the deadzone. Leave at 0 for fully proportional run.
+@export_range(0.0, 1.0, 0.01) var JoystickMinimumRun := 0.0
+@export_subgroup("")
+
 @export_subgroup("Ice Traction")
 @export_range(0.1, 4.0, 0.01) var IceSpeedMultiplier := 1.52
 @export_range(0.0, 0.25, 0.01) var IceLandingMemory := 0.10

@@ -29,6 +29,7 @@ var impact := Vector2(-10000,10)
 var clock_time := 0.
 var visual_origin := Vector2.ZERO
 var visual_size := Vector2(8.0, 8.0)
+var floor_body: StaticBody2D
 
 func _ready() -> void:
  if Engine.is_editor_hint(): return
@@ -55,7 +56,7 @@ func _ready() -> void:
   columns.append(Rect2(Vector2(cell)*8.,Vector2(8,length*8)))
  clear()
  add_to_group("burning_lava")
- var floor_body := StaticBody2D.new()
+ floor_body = StaticBody2D.new()
  floor_body.collision_layer = 2
  floor_body.collision_mask = 0
  add_child(floor_body)
@@ -91,6 +92,18 @@ func _ready() -> void:
  if not use_color_block_motion:
   _create_outline()
  queue_redraw()
+
+
+func set_lava_active(active: bool) -> void:
+ # Reactive terrain uses this to swap the real lava on only while orange.
+ # Regular Lava.tscn remains active by default.
+ visible = active
+ if floor_body != null:
+  floor_body.collision_layer = 2 if active else 0
+ if active:
+  add_to_group("burning_lava")
+ else:
+  remove_from_group("burning_lava")
 
 
 func _create_outline() -> void:

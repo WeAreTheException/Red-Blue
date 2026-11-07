@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://ckx06pjkum7ty" path="res://Levels/Chapter_1/LavaLevel1.tscn" id="1_by1ij"]
 [ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/Chapter_1/LavaLevel2.tscn" id="2_1c05i"]
 [ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="3_room_manager"]
+[ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="4_5yqlp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3b0g"]
+size = Vector2(8, 81)
 
 [node name="LavaRisingClimax" type="Node2D" unique_id=1408760216]
 
@@ -14,3 +18,18 @@ pan_time = 0.55
 
 [node name="Lava2" parent="Rooms" unique_id=1498883802 instance=ExtResource("2_1c05i")]
 position = Vector2(320, -104)
+
+[node name="Finish" type="Node2D" parent="." unique_id=951957886]
+position = Vector2(632, -160)
+script = ExtResource("4_5yqlp")
+replay_scene_path = "res://LavaRisingClimax.tscn"
+replay_button_text = "Retry Climax"
+alternate_scene_path = "res://Levels/Demo/DemoChapter.tscn"
+alternate_button_text = "Play platforming levels"
+
+[node name="Area2D" type="Area2D" parent="Finish" unique_id=1350491542]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=1552556177]
+position = Vector2(4, 39.5)
+shape = SubResource("RectangleShape2D_w3b0g")

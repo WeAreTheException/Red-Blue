@@ -12,6 +12,9 @@ var wasOnGround: bool = false
 
 var moveX: int = 0
 var moveY: int = 0
+# Signed analog horizontal input. Keep moveX discrete because movement tech,
+# wall checks, and facing deliberately use a direction rather than a magnitude.
+var moveStrengthX: float = 0.0
 
 var jumpGraceTimer: float = 0.0
 
