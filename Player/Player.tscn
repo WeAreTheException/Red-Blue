@@ -24,7 +24,7 @@
 [ext_resource type="Script" path="res://Environment/Tiles/Lava/Burn.gd" id="BurnScript"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kypk3"]
-size = Vector2(8, 11)
+size = Vector2(6, 11)
 
 [sub_resource type="ShaderMaterial" id="DressMaterial"]
 shader = ExtResource("DressShader")

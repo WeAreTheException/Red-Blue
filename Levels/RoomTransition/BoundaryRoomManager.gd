@@ -1,6 +1,5 @@
 extends RoomManager
 ## Enter another room to transition. Brief gaps keep the old camera active.
-@export var entrance_inset: float = 24.0
 ## Seconds allowed outside a side edge before dying, unless another room is entered.
 @export_range(0.0, 2.0, 0.05) var outside_room_grace_time: float = 0.25
 var _previous_position := Vector2.ZERO
@@ -41,19 +40,16 @@ func _physics_process(delta: float) -> void:
 		if checkpoint == null:
 			push_error("BoundaryRoomManager: Place a Spawn in " + String(destination.name))
 			return
-		var direction: Vector2 = entry.direction
-		if direction == Vector2.ZERO:
-			direction = Vector2.RIGHT if position_now.x >= bounds.end.x else Vector2.LEFT
-			if position_now.x >= bounds.position.x and position_now.x < bounds.end.x:
-				direction = Vector2.DOWN if position_now.y >= bounds.end.y else Vector2.UP
 		_outside_time = 0.0
+		# Rooms share world space, so the player is already at the correct entry
+		# point. Do not push them a designer-independent distance into the next room.
 		transition_to_room_node(
 			destination,
 			checkpoint.spawn_id,
 			false,
 			0,
 			checkpoint,
-			entry.point + direction * entrance_inset
+			position_now
 		)
 		return
 	# Keep above-room leeway and designer-authored spikes below the camera.

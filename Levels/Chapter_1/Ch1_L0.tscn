@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="6_nacl6"]
 [ext_resource type="Shader" uid="uid://cdoe8egpbi8es" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="7_2mvan"]
 [ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="8_wh8tp"]
+[ext_resource type="Shader" uid="uid://oqb5nxm3obm6" path="res://Shaders/Snow.gdshader" id="10_2mvan"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="RoomSpawnScene"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vkbcw"]
@@ -577,6 +578,22 @@ custom_data_layer_0/name = "surface"
 custom_data_layer_0/type = 4
 sources/2 = SubResource("TileSetAtlasSource_gdc86")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wh8tp"]
+shader = ExtResource("10_2mvan")
+shader_parameter/snow_density = 0.75
+shader_parameter/fall_speed = 1.0
+shader_parameter/wind = -1.000000044704
+shader_parameter/horizontal_drift = 0.15
+shader_parameter/tiny_weight = 0.65
+shader_parameter/plus_weight = 0.18
+shader_parameter/small_weight = 0.12
+shader_parameter/large_weight = 0.05
+shader_parameter/size_variation = 0.15
+shader_parameter/speed_variation = 0.15
+shader_parameter/pixel_size = 3.0
+shader_parameter/cell_size = 92.0
+shader_parameter/snow_color = Color(1, 1, 1, 0.5411765)
+
 [node name="Ch1_L0" type="Node2D" unique_id=62565134]
 
 [node name="CameraBounds" parent="." unique_id=1934112854 instance=ExtResource("1_fa28g")]
@@ -607,3 +624,9 @@ collision_enabled = false
 
 [node name="Spawn" parent="." unique_id=1431636553 instance=ExtResource("RoomSpawnScene")]
 position = Vector2(8, 168)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1870109739]
+z_index = 100
+material = SubResource("ShaderMaterial_wh8tp")
+offset_right = 480.0
+offset_bottom = 184.0

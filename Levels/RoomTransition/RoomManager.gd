@@ -3,6 +3,9 @@ class_name RoomManager
 
 signal transition_started
 signal transition_finished
+## Fired after a room is fully active. Room-local hazards can start here instead
+## of incorrectly running from the moment their chapter is loaded.
+signal room_entered(room: Node2D)
 
 const ROOM_MANAGER_GROUP: StringName = &"room_manager"
 const CAMERA_FOLLOW_GROUP: StringName = &"camera_follow"
@@ -148,6 +151,7 @@ func transition_to_room_node(
 	_current_room = destination_room
 	player.global_position = _player_to
 	player.respawn_point = destination_spawn
+	room_entered.emit(destination_room)
 	camera_follow.current_bounds = destination_bounds
 	camera_follow._initialize_follow()
 	camera_follow._room_transition_locked = true
@@ -221,6 +225,7 @@ func _place_player_at_start() -> void:
 	player.global_position = (spawn.get_spawn_position())
 
 	player.respawn_point = spawn
+	room_entered.emit(current_room)
 	var doorway := spawn.get_parent() as RoomGateway
 	if doorway != null:
 		doorway.suppress_arrival(player)
@@ -232,6 +237,10 @@ func _place_player_at_start() -> void:
 		print(
 			"ROOM MANAGER -> PLAYER SPAWNED AT: ", starting_spawn_id, " | ", spawn.get_spawn_position()
 		)
+
+
+func get_current_room() -> Node:
+	return _current_room
 
 
 func _get_starting_room() -> Node:

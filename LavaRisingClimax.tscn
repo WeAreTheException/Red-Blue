@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dhfaegv2a7ag2"]
+
+[ext_resource type="PackedScene" uid="uid://ckx06pjkum7ty" path="res://Levels/Chapter_1/LavaLevel1.tscn" id="1_by1ij"]
+[ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/Chapter_1/Lava2.tscn" id="2_1c05i"]
+[ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="3_room_manager"]
+
+[node name="LavaRisingClimax" type="Node2D" unique_id=1408760216]
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1673782464]
+script = ExtResource("3_room_manager")
+pan_time = 0.55
+
+[node name="LavaLevel1" parent="Rooms" unique_id=761619689 instance=ExtResource("1_by1ij")]
+
+[node name="Lava2" parent="Rooms" unique_id=1498883802 instance=ExtResource("2_1c05i")]
+position = Vector2(320, -104)

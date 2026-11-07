@@ -12,6 +12,23 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/OneWayPlatforms/OneWayPlatforms.tscn" id="10_8sd6u"]
 [ext_resource type="PackedScene" uid="uid://bjbe14kk5kisy" path="res://Environment/Tiles/SlipperyTerrain/SlipperyTerrain.tscn" id="11_yote5"]
 [ext_resource type="PackedScene" uid="uid://td8hrcxx52o6" path="res://Environment/Water/Water.tscn" id="12_nsr8d"]
+[ext_resource type="Shader" uid="uid://oqb5nxm3obm6" path="res://Shaders/Snow.gdshader" id="13_8lwwf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvkqs"]
+shader = ExtResource("13_8lwwf")
+shader_parameter/snow_density = 0.75
+shader_parameter/fall_speed = 1.0
+shader_parameter/wind = -1.000000044704
+shader_parameter/horizontal_drift = 0.15
+shader_parameter/tiny_weight = 0.65
+shader_parameter/plus_weight = 0.18
+shader_parameter/small_weight = 0.12
+shader_parameter/large_weight = 0.05
+shader_parameter/size_variation = 0.15
+shader_parameter/speed_variation = 0.15
+shader_parameter/pixel_size = 3.0
+shader_parameter/cell_size = 92.0
+shader_parameter/snow_color = Color(1, 1, 1, 0.5411765)
 
 [node name="Demo_L13" type="Node2D" unique_id=364806204]
 
@@ -55,5 +72,11 @@ tile_map_data = PackedByteArray("AAAKABAAAAAAAAAAAAALABAAAAAAAAAAAAAMABAAAAAAAAA
 [node name="Water" parent="Environment" unique_id=1655691474 instance=ExtResource("12_nsr8d")]
 position = Vector2(184, 160)
 size = Vector2(120, 24)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=536918712]
+z_index = 100
+material = SubResource("ShaderMaterial_hvkqs")
+offset_right = 320.0
+offset_bottom = 184.0
 
 [editable path="Environment/Terrain"]

@@ -6,11 +6,28 @@
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="5_vt76w"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="7_5un2w"]
 [ext_resource type="PackedScene" uid="uid://c4fw8kqeo4j8a" path="res://Environment/Tiles/SnowTerrain/SnowTerrain.tscn" id="8_utaiy"]
+[ext_resource type="Shader" uid="uid://oqb5nxm3obm6" path="res://Shaders/Snow.gdshader" id="9_h15hf"]
 [ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="12_utaiy"]
 [ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="CanonicalSpawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6qam"]
 size = Vector2(320, 180)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wcd7"]
+shader = ExtResource("9_h15hf")
+shader_parameter/snow_density = 0.75
+shader_parameter/fall_speed = 1.0
+shader_parameter/wind = -1.000000044704
+shader_parameter/horizontal_drift = 0.15
+shader_parameter/tiny_weight = 0.65
+shader_parameter/plus_weight = 0.18
+shader_parameter/small_weight = 0.12
+shader_parameter/large_weight = 0.05
+shader_parameter/size_variation = 0.15
+shader_parameter/speed_variation = 0.15
+shader_parameter/pixel_size = 3.0
+shader_parameter/cell_size = 92.0
+shader_parameter/snow_color = Color(1, 1, 1, 0.5411765)
 
 [node name="Ch1_L3" type="Node2D" unique_id=869843549]
 
@@ -70,3 +87,9 @@ tile_map_data = PackedByteArray("AAAAAAkAAQAFAAwAAAAAAAgAAQAFAAkAAAAAAAcAAQAFAAk
 
 [node name="Spawn" parent="." unique_id=1650323686 instance=ExtResource("CanonicalSpawn")]
 position = Vector2(16, 144)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=87250249]
+z_index = 100
+material = SubResource("ShaderMaterial_7wcd7")
+offset_right = 320.0
+offset_bottom = 184.0

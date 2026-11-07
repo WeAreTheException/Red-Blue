@@ -22,7 +22,10 @@
 [ext_resource type="PackedScene" uid="uid://cor0qh5v2rcal" path="res://Levels/Demo/Demo_L16.tscn" id="18_svmva"]
 [ext_resource type="PackedScene" uid="uid://b0yj76og20xak" path="res://Levels/Demo/Demo_L17.tscn" id="19_lb8q6"]
 [ext_resource type="PackedScene" uid="uid://ccrcj014dcxid" path="res://Levels/Demo/Demo_L18.tscn" id="20_2ckbd"]
-[ext_resource type="PackedScene" uid="uid://cveijpg3it1t7" path="res://Levels/Demo/Demo_L19.tscn" id="21_1t2og"]
+[ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="23_cv6om"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvvb5"]
+size = Vector2(8, 33)
 
 [node name="DemoChapter" type="Node2D" unique_id=1345842322]
 
@@ -89,13 +92,20 @@ position = Vector2(3444.2324, -1458.2461)
 position = Vector2(4084.2324, -1306.2461)
 scale = Vector2(-1, 1)
 
-[node name="Ch1_G" parent="Rooms" unique_id=1628531272 instance=ExtResource("21_1t2og")]
-position = Vector2(4404.2324, -1410.2461)
-scale = Vector2(-1, 1)
-
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062722093]
 process_mode = 3
 stream = ExtResource("6_dufdl")
 volume_db = -8.0
 autoplay = true
 script = ExtResource("7_s6rkq")
+
+[node name="Finish" type="Node2D" parent="." unique_id=959862106]
+position = Vector2(4240, -1192)
+script = ExtResource("23_cv6om")
+
+[node name="Area2D" type="Area2D" parent="Finish" unique_id=1746479995]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=179993920]
+position = Vector2(4, 15.5)
+shape = SubResource("RectangleShape2D_dvvb5")

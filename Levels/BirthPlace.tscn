@@ -1,9 +1,10 @@
-[gd_scene format=3 uid="uid://bturem0eegs73"]
+[gd_scene format=4 uid="uid://bturem0eegs73"]
 
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_6g11n"]
 [ext_resource type="Script" uid="uid://brgsaiua8sfhw" path="res://Player/Movement/PlayerStateDebugLabel.gd" id="13_x5dqp"]
 [ext_resource type="Texture2D" uid="uid://bw0akwr5dnplj" path="res://pixel_character_80x80.png" id="15_uhfn4"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="16_4dq5s"]
+[ext_resource type="PackedScene" uid="uid://b7ack1bc4r7ws" path="res://Environment/Tiles/Lava/Lava.tscn" id="16_loi4d"]
 [ext_resource type="Script" uid="uid://ddplk6gctajhe" path="res://Camera/CameraBounds.gd" id="24_waxww"]
 [ext_resource type="Script" uid="uid://dxw44lhrykiic" path="res://Environment/VanishingPlatform.gd" id="25_kypk3"]
 [ext_resource type="PackedScene" uid="uid://casqst1frm8nr" path="res://Levels/Vine/Vine.tscn" id="25_u6xav"]
@@ -339,6 +340,10 @@ width = 1.0
 default_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
 
 [node name="CameraBounds" type="Area2D" parent="." unique_id=937693998 node_paths=PackedStringArray("bounds_shape")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("24_waxww")
 bounds_shape = NodePath("CollisionShape2D")
 
@@ -418,6 +423,7 @@ offset_right = 24.0
 offset_bottom = 32.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1754159509]
+z_index = 100
 material = SubResource("ShaderMaterial_jvh8h")
 offset_left = -168.0
 offset_top = -184.0
@@ -457,3 +463,7 @@ offset_bottom = 32.0
 position = Vector2(-16, 64)
 scale = Vector2(0.275, 0.20000005)
 texture = ExtResource("15_uhfn4")
+
+[node name="Lava" parent="." unique_id=1701658499 instance=ExtResource("16_loi4d")]
+position = Vector2(273.63745, 35.792236)
+tile_map_data = PackedByteArray("AADj/wMAAAAAAAAAAADk/wMAAAAAAAAAAADl/wMAAAAAAAAAAADm/wMAAAAAAAAAAADn/wMAAAAAAAAAAADo/wMAAAAAAAAAAAA=")

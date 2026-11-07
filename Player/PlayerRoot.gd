@@ -46,7 +46,7 @@ const StSwim: int = 4
 
 @export_group("Fall")
 
-@export var MaxFall: float = 120.0
+@export var MaxFall: float = 160.0
 @export var Gravity: float = 900.0
 @export var HalfGravThreshold: float = 40.0
 
@@ -60,7 +60,7 @@ const StSwim: int = 4
 @export_group("Jump")
 
 @export var JumpGraceTime: float = 0.1
-@export var JumpSpeed: float = -110.0
+@export var JumpSpeed: float = -105.0
 @export var JumpHBoost: float = 40.0
 @export var VarJumpTime: float = 0.2
 @export var CeilingVarJumpGrace: float = 0.05
