@@ -4,7 +4,6 @@
 
 [node name="Player" unique_id=489423423 instance=ExtResource("1")]
 MaxRun = 70.0
-RunAccel = 1000.0
 RunReduce = 280.0
 IceSpeedMultiplier = 1.2000000000000002
 IceLandingMemory = 0.15
@@ -36,3 +35,6 @@ exit_jump_v_boost = 60.0
 
 [node name="Dash" parent="SFX" parent_id_path=PackedInt32Array(1936697543) index="0" unique_id=843461466]
 volume_db = 10.0
+
+[node name="Burn" parent="." index="14"]
+burn_time = 0.30000000000000004

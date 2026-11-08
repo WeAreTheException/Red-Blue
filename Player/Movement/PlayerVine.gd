@@ -9,11 +9,9 @@ var candidate_vine: VineSwing
 var active_vine: VineSwing
 var _grab_distance: float = 0.0
 var _grab_grace_timer: float = 0.0
-var _grab_buffer_timer: float = 0.0
 var _regrab_lock_timer: float = 0.0
 var _release_jump_timer: float = 0.0
 var _attach_left: float = 0.0
-var _grab_was_down: bool = false
 var _locked_vine: WeakRef
 
 
@@ -43,10 +41,6 @@ func update_grace(delta: float) -> void:
 	_regrab_lock_timer = maxf(0.0, _regrab_lock_timer - delta)
 	_release_jump_timer = maxf(0.0, _release_jump_timer - delta)
 	_grab_grace_timer = maxf(0.0, _grab_grace_timer - delta)
-	_grab_buffer_timer = maxf(0.0, _grab_buffer_timer - delta)
-	if state.grab_check and not _grab_was_down:
-		_grab_buffer_timer = player.VineGrabGraceTime
-	_grab_was_down = state.grab_check
 	if is_instance_valid(active_vine):
 		if state.StateMachineState == player.StVine:
 			return
@@ -80,7 +74,9 @@ func CanGrab() -> bool:
 		and _locked_vine.get_ref() == candidate_vine
 	):
 		return false
-	if not state.grab_check and _grab_buffer_timer <= 0.0:
+	# Grab is deliberately hold-only. A released button must never attach a vine
+	# from a lingering input buffer.
+	if not state.grab_check:
 		return false
 	if state.StateMachineState == player.StDash and state.dashPending:
 		return false
@@ -123,7 +119,6 @@ func StartGrab() -> int:
 	movement.player_collision.yRemainder = 0.0
 	_attach_left = player.VineAttachTime
 	_release_jump_timer = 0.0
-	_grab_buffer_timer = 0.0
 	state.movement_phase = &"VINE"
 	movement.emit_movement_state(&"VINE")
 	return player.StVine

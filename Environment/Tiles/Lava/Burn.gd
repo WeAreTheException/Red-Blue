@@ -9,6 +9,10 @@ var heat := 0.
 var away := 0.
 var stage := 0
 var pool: TileMapLayer
+## Seconds of uninterrupted lava contact required to die.
+@export_range(0.1, 5.0, 0.05) var burn_time := 1.0
+## Time spent out of lava before the burn meter begins to drain.
+@export_range(0.0, 5.0, 0.05) var burn_cooldown_delay := 3.0
 @onready var player := get_parent() as PlayerRoot
 
 func _ready() -> void:
@@ -42,10 +46,10 @@ func _physics_process(delta: float) -> void:
    _effect(0,box.end-Vector2(box.size.x/2,0),20)
  if pool:
   pool.cavity = Vector2(pool.to_local(player.global_position).x,pool.sink_depth+1.)
-  heat = minf(1.,heat+delta)
+  heat = minf(1.,heat + delta / maxf(0.01, burn_time))
   away = 0.
  elif heat > 0.:
-  var grace := maxf(0.,0.2-away)
+  var grace := maxf(0.,burn_cooldown_delay-away)
   away += delta
   heat = maxf(0.,heat-maxf(0.,delta-grace))
  else: return

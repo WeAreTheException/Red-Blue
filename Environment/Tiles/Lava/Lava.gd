@@ -66,7 +66,10 @@ func _ready() -> void:
   rect.size = Vector2(column.size.x,2)
   support.shape = rect
   support.one_way_collision = true
-  support.position = column.position + Vector2(column.size.x/2,sink_depth+1)
+  # Keep the physical floor at the visible surface. sink_depth now affects
+  # only the shader cavity, so reactive color swaps cannot push the player
+  # into terrain or make them appear to sink.
+  support.position = column.position + Vector2(column.size.x / 2, 1.0)
   floor_body.add_child(support)
  var mat := ShaderMaterial.new()
  mat.shader = preload("res://Environment/Tiles/Lava/LavaColorBlock.gdshader") if use_color_block_motion else preload("res://Environment/Tiles/Lava/Lava.gdshader")
@@ -154,4 +157,3 @@ func touching(box: Rect2) -> bool:
  for column in columns:
   if column.intersects(local_box,true): return true
  return false
-

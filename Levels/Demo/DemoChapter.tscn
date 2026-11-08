@@ -83,13 +83,13 @@ position = Vector2(2244.2324, -1138.2461)
 position = Vector2(2564.2324, -1138.2461)
 
 [node name="Ch1_L3" parent="Rooms" unique_id=584183002 instance=ExtResource("18_svmva")]
-position = Vector2(3124.2324, -1258.2461)
+position = Vector2(3172.2324, -738.2461)
 
 [node name="Ch1_L1D" parent="Rooms" unique_id=1458230304 instance=ExtResource("19_lb8q6")]
-position = Vector2(3444.2324, -1458.2461)
+position = Vector2(3116.2324, -1385.2461)
 
 [node name="Ch1_B" parent="Rooms" unique_id=1313388710 instance=ExtResource("20_2ckbd")]
-position = Vector2(4084.2324, -1306.2461)
+position = Vector2(3756.2324, -1234.2461)
 scale = Vector2(-1, 1)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062722093]
@@ -103,10 +103,11 @@ script = ExtResource("7_s6rkq")
 position = Vector2(4240, -1192)
 script = ExtResource("23_cv6om")
 replay_button_text = "Replay platforming levels"
-alternate_scene_path = "res://LavaRisingClimax.tscn"
+alternate_scene_path = "res://Levels/LavaLevels/LavaRisingClimax.tscn"
 alternate_button_text = "Climax"
 
 [node name="Area2D" type="Area2D" parent="Finish" unique_id=1746479995]
+position = Vector2(-328, 72)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=179993920]

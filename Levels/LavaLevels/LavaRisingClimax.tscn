@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dhfaegv2a7ag2"]
 
-[ext_resource type="PackedScene" uid="uid://ckx06pjkum7ty" path="res://Levels/Chapter_1/LavaLevel1.tscn" id="1_by1ij"]
-[ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/Chapter_1/LavaLevel2.tscn" id="2_1c05i"]
+[ext_resource type="PackedScene" uid="uid://ckx06pjkum7ty" path="res://Levels/LavaLevels/LavaLevel1.tscn" id="1_by1ij"]
+[ext_resource type="PackedScene" uid="uid://cba1rphjga72o" path="res://Levels/LavaLevels/LavaLevel2.tscn" id="2_1c05i"]
 [ext_resource type="Script" uid="uid://mi32lduvolxb" path="res://Levels/RoomTransition/BoundaryRoomManager.gd" id="3_room_manager"]
 [ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="4_5yqlp"]
+[ext_resource type="PackedScene" uid="uid://1pyniiycfxpc" path="res://Levels/LavaLevels/LavaLevelA.tscn" id="5_eowfo"]
+[ext_resource type="PackedScene" uid="uid://cip8sbypfd3oo" path="res://Levels/LavaLevels/LavaLevelB.tscn" id="6_tvp28"]
+[ext_resource type="AudioStream" uid="uid://daq0k1mpdpla7" path="res://text_editor_themes/calm-amen-break-fast-paced_188bpm_C.wav" id="7_4o7bm"]
+[ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="8_k684o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w3b0g"]
 size = Vector2(8, 81)
@@ -19,10 +23,16 @@ pan_time = 0.55
 [node name="Lava2" parent="Rooms" unique_id=1498883802 instance=ExtResource("2_1c05i")]
 position = Vector2(320, -104)
 
+[node name="LavaLevelA" parent="Rooms" unique_id=1823298030 instance=ExtResource("5_eowfo")]
+position = Vector2(640, -408)
+
+[node name="LavaLevelB" parent="Rooms" unique_id=756660392 instance=ExtResource("6_tvp28")]
+position = Vector2(160, -624)
+
 [node name="Finish" type="Node2D" parent="." unique_id=951957886]
-position = Vector2(632, -160)
+position = Vector2(152, -680)
 script = ExtResource("4_5yqlp")
-replay_scene_path = "res://LavaRisingClimax.tscn"
+replay_scene_path = "res://Levels/LavaLevels/LavaRisingClimax.tscn"
 replay_button_text = "Retry Climax"
 alternate_scene_path = "res://Levels/Demo/DemoChapter.tscn"
 alternate_button_text = "Play platforming levels"
@@ -33,3 +43,10 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Finish/Area2D" unique_id=1552556177]
 position = Vector2(4, 39.5)
 shape = SubResource("RectangleShape2D_w3b0g")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=147382948]
+process_mode = 3
+stream = ExtResource("7_4o7bm")
+volume_db = -8.0
+autoplay = true
+script = ExtResource("8_k684o")

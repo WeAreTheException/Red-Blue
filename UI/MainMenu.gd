@@ -13,7 +13,7 @@ func _play() -> void:
 
 
 func _play_climax() -> void:
- _open_scene("res://LavaRisingClimax.tscn")
+ _open_scene("res://Levels/LavaLevels/LavaRisingClimax.tscn")
 
 
 func _open_scene(scene_path: String) -> void:

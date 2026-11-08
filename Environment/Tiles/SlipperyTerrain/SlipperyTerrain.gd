@@ -180,9 +180,11 @@ func _carry_player_with_rising_ice(rise_step: float) -> void:
 	if _head_hits_solid(player, collider, rise_step):
 		player.get_death().die()
 		return
-	# Match the surface's exact movement. This is a platform carry, not velocity
-	# being added to the player, so released input and jumps stay responsive.
-	player.global_position.y -= rise_step
+	# Carry through the physics solver instead of directly changing position.
+	# Direct positioning could phase a player through a ceiling when the tile rose.
+	# A blocked upward carry is a genuine crush and must kill instead.
+	if player.move_and_collide(Vector2.UP * rise_step) != null:
+		player.get_death().die()
 
 
 func _head_hits_solid(player: PlayerRoot, collider: CollisionShape2D, rise_step: float) -> bool:
