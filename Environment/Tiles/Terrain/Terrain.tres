@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://c1wn4eqdp65a6"]
 
-[ext_resource type="Shader" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="2_q04te"]
-[ext_resource type="Shader" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="PlankCutout"]
-[ext_resource type="Texture2D" path="res://Environment/Tiles/Adve/tiles.png" id="PlankTexture"]
+[ext_resource type="Shader" uid="uid://c2qfc3m5xt77y" path="res://Environment/Tiles/SnowTerrain/DecorCutout.gdshader" id="2_q04te"]
+[ext_resource type="Shader" uid="uid://cdoe8egpbi8es" path="res://Environment/Tiles/OneWayPlatforms/PlankCutout.gdshader" id="PlankCutout"]
+[ext_resource type="Texture2D" uid="uid://bems3bqld8yk5" path="res://Environment/Tiles/Adve/tiles.png" id="PlankTexture"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q04te"]
 resource_name = "Snow edges, corners and fill"
@@ -1369,6 +1369,7 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ws56h"]
 shader = ExtResource("PlankCutout")
+shader_parameter/hide_support = false
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f7xr4"]
 resource_name = "One-way wooden planks"

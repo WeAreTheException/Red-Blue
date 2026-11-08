@@ -89,7 +89,7 @@ position = Vector2(3172.2324, -738.2461)
 position = Vector2(3116.2324, -1385.2461)
 
 [node name="Ch1_B" parent="Rooms" unique_id=1313388710 instance=ExtResource("20_2ckbd")]
-position = Vector2(3756.2324, -1234.2461)
+position = Vector2(3756, -1233.2)
 scale = Vector2(-1, 1)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062722093]
