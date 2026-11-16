@@ -97,8 +97,6 @@ func CanGrab() -> bool:
 
 
 func StartGrab() -> int:
-	state.StateMachineState = (player.StClimb)
-
 	ClimbBegin()
 
 	return player.StClimb
@@ -157,9 +155,14 @@ func ClimbUpdate(delta: float) -> int:
 
 	# Jump from climb.
 	if state.jump_pressed:
-		# A jump while actively holding the wall is a climb jump: it launches
-		# upward. Releasing grab first is how the player requests a wall jump.
-		_climb_jump()
+		# Held grab only produces a wall jump when the input is already pointing
+		# away from the wall. Neutral and toward-wall input are always climb jumps.
+		var wall_jump_direction := -climb_dir
+		if state.moveX == wall_jump_direction:
+			ClimbEnd()
+			wall_jump.WallJump(wall_jump_direction)
+		else:
+			_climb_jump()
 
 		return player.StNormal
 
@@ -276,7 +279,7 @@ func RefundClimbJumpStamina() -> void:
 
 
 func _climb_jump() -> void:
-	var facing: int = state.Facing
+	var held_wall_direction := climb_dir
 
 	if not state.onGround:
 		_consume_stamina(player.ClimbJumpCost)
@@ -286,25 +289,22 @@ func _climb_jump() -> void:
 
 	ClimbEnd()
 
-	state.StateMachineState = (player.StNormal)
-
 	jump.Jump()
 
-	# If the player initially jumps straight up,
-	# Celeste gives a brief window where pressing
-	# away converts it into wall-jump horizontal
-	# speed and refunds the climb-jump stamina.
+	# Match Celeste: a truly neutral climb jump gets a short chance to turn
+	# into a wall jump. Toward-wall input never receives this conversion.
 	if state.moveX == 0:
-		state.wallBoostDir = (-facing)
-
-		state.wallBoostTimer = (player.ClimbJumpBoostTime)
+		state.wallBoostDir = -held_wall_direction
+		state.wallBoostTimer = player.ClimbJumpBoostTime
+	else:
+		state.wallBoostDir = 0
+		state.wallBoostTimer = 0.0
 
 
 func _climb_hop() -> void:
 	var facing := state.Facing
 	var wall := collision.wall_body(facing)
 	ClimbEnd()
-	state.StateMachineState = player.StNormal
 	state.Speed.y = minf(state.Speed.y, player.ClimbHopY)
 	# TileMapLayer contacts have no PhysicsBody2D to track. Body clearance
 	# still matters; only moving-wall compensation needs a tracked body.
@@ -389,9 +389,6 @@ func _broadcast_stamina() -> void:
 
 func _leave_climb() -> int:
 	ClimbEnd()
-
-	state.StateMachineState = (player.StNormal)
-
 	return player.StNormal
 
 

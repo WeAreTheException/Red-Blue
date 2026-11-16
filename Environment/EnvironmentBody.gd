@@ -21,7 +21,7 @@ signal activation_overlap(player: PlayerRoot)
 
 @export_group("Debug")
 
-@warning_ignore("shadowed_global_identifier") @export var print_debug: bool = true
+@warning_ignore("shadowed_global_identifier") @export var print_debug: bool = false
 
 const RED_COLOR: Color = Color8(213, 32, 32, 255)
 

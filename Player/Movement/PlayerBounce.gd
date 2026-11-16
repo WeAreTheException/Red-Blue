@@ -95,7 +95,7 @@ func SideBounce(direction: int, refill_dash: bool = true, refill_stamina: bool =
 
 func _prepare_bounce(refill_dash: bool, refill_stamina: bool) -> void:
 	movement.player_grab.cancel_hop()
-	state.StateMachineState = (player.StNormal)
+	movement.transition_to(player.StNormal, &"BOUNCE")
 
 	state.jumpGraceTimer = 0.0
 

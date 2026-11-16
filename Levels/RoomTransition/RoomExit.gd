@@ -77,7 +77,7 @@ var strawberry_completion: int = 0
 
 @export_group("Debug")
 
-@export var print_debug: bool = true
+@export var print_debug: bool = false
 
 var _triggered: bool = false
 

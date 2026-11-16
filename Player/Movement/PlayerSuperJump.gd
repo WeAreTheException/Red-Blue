@@ -4,14 +4,19 @@ class_name PlayerSuperJump
 var player: PlayerRoot
 var movement: PlayerMovement
 var state: PlayerMovementState
+var launch: PlayerLaunch
 
 
 func setup(
-	source_player: PlayerRoot, source_movement: PlayerMovement, source_state: PlayerMovementState
+	source_player: PlayerRoot,
+	source_movement: PlayerMovement,
+	source_state: PlayerMovementState,
+	source_launch: PlayerLaunch
 ) -> void:
 	player = source_player
 	movement = source_movement
 	state = source_state
+	launch = source_launch
 
 
 func CanSuperJump() -> bool:
@@ -27,38 +32,27 @@ func CanSuperJump() -> bool:
 func SuperJump() -> void:
 	if state.Ducking and not movement.player_posture.can_stand():
 		return
-	movement.player_input.consume_jump()
-	movement.player_grab.cancel_hop()
 	var was_ducking: bool = state.Ducking or state.wavedashJumpTimer > 0.0
 	var was_wavedash: bool = was_ducking and (state.dash_landed_from_air or state.wavedashJumpTimer > 0.0)
 	state.wavedashJumpTimer = 0.0
 
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = player.VarJumpTime
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	state.wallBoostTimer = 0.0
-
-	state.Speed.x = (player.SuperJumpH * state.Facing)
-
-	state.Speed.y = (player.JumpSpeed)
-
-	state.Speed += movement.get_lift_boost()
+	launch.prepare_jump(player.VarJumpTime)
+	var velocity := Vector2(player.SuperJumpH * state.Facing, player.JumpSpeed)
 
 	if was_wavedash:
 		state.Ducking = false
 		var lift := movement.get_lift_boost()
-		state.Speed.x = player.WavedashJumpH * state.Facing + lift.x
-		state.Speed.y = player.JumpSpeed * player.WavedashJumpYMult + lift.y
+		velocity = Vector2(
+			player.WavedashJumpH * state.Facing + lift.x,
+			player.JumpSpeed * player.WavedashJumpYMult + lift.y
+		)
 	elif was_ducking:
 		state.Ducking = false
+		velocity.x *= player.DuckSuperJumpXMult
+		velocity.y *= player.DuckSuperJumpYMult
 
-		state.Speed.x *= (player.DuckSuperJumpXMult)
-
-		state.Speed.y *= (player.DuckSuperJumpYMult)
-
-	state.varJumpSpeed = (state.Speed.y)
+	# Wavedash velocity already includes lift exactly once above.
+	launch.commit(velocity, not was_wavedash)
 
 	movement.player_posture.sync()
 	state.launched = true

@@ -32,7 +32,7 @@ enum TransitionVelocityMode { PRESERVE, CLEAR }
 
 @export_group("Debug")
 
-@export var print_debug: bool = true
+@export var print_debug: bool = false
 
 var _transitioning: bool = false
 

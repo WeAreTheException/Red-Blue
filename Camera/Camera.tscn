@@ -12,4 +12,3 @@ zoom = Vector2(6, 6)
 process_callback = 0
 script = ExtResource("1_npc1t")
 
-[node name="Screenshot" type="Node" parent="." unique_id=648322733]

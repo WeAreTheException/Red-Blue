@@ -2,12 +2,18 @@ extends TileMapLayer
 ## Same painted tiles: blue player = ice, yellow/red player = lethal lava.
 
 var _lava := false
-const SURFACE_SHADER := preload("res://Environment/Tiles/SlipperyTerrain/IceLava.gdshader")
+const SURFACE_SHADER := preload("res://Environment/Tiles/SlipperyTerrain/IceGlint.gdshader")
 const HIDDEN_SHADER := preload("res://Environment/Tiles/SlipperyTerrain/HiddenSurface.gdshader")
 const LAVA_SCENE := preload("res://Environment/Tiles/Lava/Lava.tscn")
 var _surface_material: ShaderMaterial
 var _hidden_material: ShaderMaterial
 var _lava_visual: TileMapLayer
+
+@export_group("Ice Glints")
+@export_range(0.0, 1.0, 0.01) var ice_glint_density := 0.25
+@export_range(8.0, 48.0, 1.0, "suffix:px") var ice_glint_spacing := 8.0
+@export_range(0.3, 8.0, 0.05, "suffix:s") var ice_glint_lifetime := 2.4
+@export var ice_glint_color := Color(0.92, 1.0, 1.0, 0.70)
 
 @export_group("Rising Surface")
 ## Disabled by default. Enable this on a level's SlipperyTerrain instance.
@@ -25,6 +31,10 @@ var _rise_reset_connected := false
 func _ready() -> void:
 	_surface_material = ShaderMaterial.new()
 	_surface_material.shader = SURFACE_SHADER
+	_surface_material.set_shader_parameter("glint_density", ice_glint_density)
+	_surface_material.set_shader_parameter("glint_spacing", ice_glint_spacing)
+	_surface_material.set_shader_parameter("glint_lifetime", ice_glint_lifetime)
+	_surface_material.set_shader_parameter("glint_color", ice_glint_color)
 	_hidden_material = ShaderMaterial.new()
 	_hidden_material.shader = HIDDEN_SHADER
 	material = _surface_material

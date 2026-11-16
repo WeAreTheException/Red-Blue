@@ -170,7 +170,7 @@ func cancel_color_transaction() -> void:
 
 		state.Speed = (_pre_speed)
 
-		state.StateMachineState = (_pre_state_machine_state)
+		player.movement.transition_to(_pre_state_machine_state, &"COLOR_CANCEL")
 
 		state.LiftBoost = (_pre_lift_boost)
 
@@ -424,9 +424,12 @@ func finish_color_transaction(had_overlap: bool) -> void:
 		route = (_last_ejection_result.get("route", &"NONE"))
 
 	if route == &"UP" or route == &"NUDGE_UP":
-		state.StateMachineState = (player.StNormal)
+		player.movement.transition_to(player.StNormal, &"COLOR_EXIT")
 
 		state.Dashes = (player.MaxDashes)
+		# A color-block exit is a full movement resource refresh: the same moment
+		# that restores dash also restores climbing stamina.
+		player.movement.player_grab.RefillStamina()
 
 		_horizontal_speed = _controlled_horizontal_speed(_horizontal_speed)
 		state.Speed = Vector2(_horizontal_speed, 0.0)
@@ -459,7 +462,7 @@ func finish_color_transaction(had_overlap: bool) -> void:
 	else:
 		state.Speed = (_pre_speed)
 
-		state.StateMachineState = (_pre_state_machine_state)
+		player.movement.transition_to(_pre_state_machine_state, &"COLOR_RESTORE")
 
 		state.LiftBoost = (_pre_lift_boost)
 

@@ -322,7 +322,7 @@ position = Vector2(-104, 32)
 [node name="Area2D" type="Area2D" parent="Chunk1/Markers/Spawn" unique_id=751403535]
 script = ExtResource("10_kr0eu")
 spawn_id = &"from_bottom"
-print_debug = true
+print_debug = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chunk1/Markers/Spawn/Area2D" unique_id=839306943]
 position = Vector2(0, -20)
@@ -334,7 +334,7 @@ position = Vector2(-144, 40)
 [node name="Area2D" type="Area2D" parent="Chunk1/Markers/Spawn2" unique_id=398168956]
 script = ExtResource("10_kr0eu")
 spawn_id = &"from_left"
-print_debug = true
+print_debug = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chunk1/Markers/Spawn2/Area2D" unique_id=925235651]
 position = Vector2(0, -20)

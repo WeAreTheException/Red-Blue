@@ -222,7 +222,7 @@ func finish_run() -> void:
 		if error != OK:
 			push_warning("Could not save chapter best time: " + error_string(error))
 	_stats.text = (
-		"Best time:  %s\nCurrent time:  %s\nTotal Deaths:  %d\nStrawberries:  %d / %d\nWorst score:  5:56:458 (Patrick)"
+		"Best time:  %s\nCurrent time:  %s\nTotal Deaths:  %d\nStrawberries:  %d / %d\nWorst score:  5 Hours (Patrick)"
 		% [
 			format_time(best_time),
 			format_time(current_time),

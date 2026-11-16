@@ -103,7 +103,6 @@ func StartGrab() -> int:
 	var bridge := player.get_ejection_bridge()
 	if bridge != null:
 		bridge.cancel_exit_window()
-	state.StateMachineState = player.StVine
 	state.Speed = Vector2.ZERO
 	state.AutoJump = false
 	state.varJumpTimer = 0.0
@@ -169,7 +168,6 @@ func ForceDetach(use_exit_velocity: bool) -> int:
 		_locked_vine = weakref(active_vine)
 	active_vine = null
 	_regrab_lock_timer = player.VineJumpRegrabLockTime
-	state.StateMachineState = player.StNormal
 	return player.StNormal
 
 

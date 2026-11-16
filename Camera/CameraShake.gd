@@ -36,11 +36,6 @@ class_name CameraShake
 # force it completely back to zero.
 @export var shake_deadband_px: float = 0.20
 
-@export_group("Room Transition Test")
-
-@export var test_room_center: Marker2D
-@export var test_transition_key: Key = KEY_KP_5
-
 var _dir: Vector2 = Vector2.ZERO
 
 var _strength_px: float = 0.0
@@ -137,29 +132,3 @@ func _apply_offset() -> void:
 	offset = CameraPixelGrid.snap_position(_current_offset / pixels_per_unit, zoom)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-
-	var key_event: InputEventKey = event as InputEventKey
-
-	if not key_event.pressed:
-		return
-
-	if key_event.echo:
-		return
-
-	if key_event.keycode != test_transition_key:
-		return
-
-	if room_transition == null:
-		print("CAMERA TEST: RoomTransition missing")
-		return
-
-	if test_room_center == null:
-		print("CAMERA TEST: Room center missing")
-		return
-
-	print("CAMERA TEST -> ", test_room_center.global_position)
-
-	room_transition.transition_to(test_room_center.global_position)

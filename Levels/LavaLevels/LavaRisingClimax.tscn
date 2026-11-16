@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://cqcdvqcx7vcsl" path="res://Levels/ChapterCompletion/ChapterFinish.gd" id="4_5yqlp"]
 [ext_resource type="PackedScene" uid="uid://1pyniiycfxpc" path="res://Levels/LavaLevels/LavaLevelA.tscn" id="5_eowfo"]
 [ext_resource type="PackedScene" uid="uid://cip8sbypfd3oo" path="res://Levels/LavaLevels/LavaLevelB.tscn" id="6_tvp28"]
-[ext_resource type="AudioStream" uid="uid://daq0k1mpdpla7" path="res://text_editor_themes/calm-amen-break-fast-paced_188bpm_C.wav" id="7_4o7bm"]
-[ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="8_k684o"]
+[ext_resource type="Script" uid="uid://cs3bg0r18n0l5" path="res://Sound/ChapterMusic.gd" id="7_2tm1i"]
+[ext_resource type="AudioStream" uid="uid://bubvl3cfjwpuq" path="res://Sound/Music/LavaRising1.wav" id="7_4o7bm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w3b0g"]
 size = Vector2(8, 81)
@@ -44,9 +44,9 @@ collision_layer = 0
 position = Vector2(4, 39.5)
 shape = SubResource("RectangleShape2D_w3b0g")
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=147382948]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1172146907]
 process_mode = 3
 stream = ExtResource("7_4o7bm")
-volume_db = -8.0
+volume_db = -3.3
 autoplay = true
-script = ExtResource("8_k684o")
+script = ExtResource("7_2tm1i")

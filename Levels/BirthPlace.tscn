@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://bturem0eegs73"]
 
 [ext_resource type="AudioStream" uid="uid://m8m7wny643w4" path="res://Sound/Music/TimMusic1.wav" id="5_6g11n"]
-[ext_resource type="Script" uid="uid://brgsaiua8sfhw" path="res://Player/Movement/PlayerStateDebugLabel.gd" id="13_x5dqp"]
 [ext_resource type="Texture2D" uid="uid://bw0akwr5dnplj" path="res://pixel_character_80x80.png" id="15_uhfn4"]
 [ext_resource type="Script" uid="uid://dl2bu554414wd" path="res://Environment/Spring.gd" id="16_4dq5s"]
 [ext_resource type="PackedScene" uid="uid://b7ack1bc4r7ws" path="res://Environment/Tiles/Lava/Lava.tscn" id="16_loi4d"]
@@ -315,15 +314,6 @@ stream = ExtResource("5_6g11n")
 volume_db = -20.558
 
 [node name="ColorStuff" type="Node" parent="." unique_id=206227053]
-
-[node name="Label" type="Label" parent="." unique_id=185999907]
-visible = false
-offset_top = -80.0
-offset_right = 152.0
-offset_bottom = -48.0
-horizontal_alignment = 1
-autowrap_mode = 2
-script = ExtResource("13_x5dqp")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=538204449]
 position = Vector2(-112, 0)

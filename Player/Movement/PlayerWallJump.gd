@@ -5,18 +5,21 @@ var player: PlayerRoot
 var movement: PlayerMovement
 var state: PlayerMovementState
 var collision: PlayerCollision
+var launch: PlayerLaunch
 
 
 func setup(
 	source_player: PlayerRoot,
 	source_movement: PlayerMovement,
 	source_state: PlayerMovementState,
-	source_collision: PlayerCollision
+	source_collision: PlayerCollision,
+	source_launch: PlayerLaunch
 ) -> void:
 	player = source_player
 	movement = source_movement
 	state = source_state
 	collision = source_collision
+	launch = source_launch
 
 
 func TryWallJump() -> bool:
@@ -26,15 +29,23 @@ func TryWallJump() -> bool:
 	if not state.jump_pressed:
 		return false
 
-	if collision.WallJumpCheck(1):
+	# While Grab is held, only an input away from the contacted wall may
+	# produce a wall jump. This keeps neutral/toward input deterministic.
+	if collision.WallJumpCheck(1) and _allows_held_grab_wall_jump(-1):
 		WallJump(-1)
 		return true
 
-	if collision.WallJumpCheck(-1):
+	if collision.WallJumpCheck(-1) and _allows_held_grab_wall_jump(1):
 		WallJump(1)
 		return true
 
 	return false
+
+
+func _allows_held_grab_wall_jump(away_direction: int) -> bool:
+	return not state.grab_check or state.moveX == away_direction
+
+
 func TryDashWallJump() -> bool:
 	if TryHyperWallJump():
 		return true
@@ -68,52 +79,20 @@ func TryDashWallJump() -> bool:
 func WallJump(dir: int) -> void:
 	if not movement.player_posture.set_ducking(false):
 		return
-	movement.player_input.consume_jump()
-	movement.player_grab.cancel_hop()
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = player.VarJumpTime
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	state.wallBoostTimer = 0.0
+	launch.prepare_jump(player.VarJumpTime)
 
 	if state.moveX != 0:
 		state.forceMoveX = dir
 		state.forceMoveXTimer = (player.WallJumpForceTime)
 
-	state.Speed.x = (player.WallJumpHSpeed * dir)
-
-	state.Speed.y = player.JumpSpeed
-	state.Speed += movement.get_lift_boost()
-	state.varJumpSpeed = state.Speed.y
-
-	state.launched = (
-		movement.get_lift_boost().length_squared() >= player.LaunchedBoostCheckSpeedSq
-		and state.Speed.length_squared() >= player.LaunchedJumpCheckSpeedSq
-	)
-
-	state.movement_phase = &"AIR_UP"
+	launch.commit(Vector2(player.WallJumpHSpeed * dir, player.JumpSpeed))
 
 	movement.emit_movement_state(&"WALL JUMP")
 func SuperWallJump(dir: int) -> void:
 	if not movement.player_posture.set_ducking(false):
 		return
-	movement.player_input.consume_jump()
-	movement.player_grab.cancel_hop()
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = (player.SuperWallJumpVarTime)
-
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	state.wallBoostTimer = 0.0
-
-	state.Speed.x = (player.SuperWallJumpH * dir)
-
-	state.Speed.y = (player.SuperWallJumpSpeed)
-
-	state.Speed += movement.get_lift_boost()
-	state.varJumpSpeed = state.Speed.y
+	launch.prepare_jump(player.SuperWallJumpVarTime)
+	launch.commit(Vector2(player.SuperWallJumpH * dir, player.SuperWallJumpSpeed))
 	state.launched = true
 
 	state.movement_phase = &"AIR_UP"
@@ -136,20 +115,10 @@ func TryHyperWallJump() -> bool:
 func HyperWallJump(direction: int) -> void:
 	if not movement.player_posture.set_ducking(false):
 		return
-	movement.player_input.consume_jump()
-	movement.player_grab.cancel_hop()
-	state.StateMachineState = player.StNormal
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = player.HyperWallJumpVarTime
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	state.wallBoostTimer = 0.0
+	launch.prepare_jump(player.HyperWallJumpVarTime)
 	state.wallSpeedRetentionTimer = 0.0
 	state.forceMoveX = direction
 	state.forceMoveXTimer = player.HyperWallJumpForceTime
-	state.Speed = Vector2(player.HyperWallJumpH * direction, player.HyperWallJumpSpeed)
-	state.Speed += movement.get_lift_boost()
-	state.varJumpSpeed = state.Speed.y
+	launch.commit(Vector2(player.HyperWallJumpH * direction, player.HyperWallJumpSpeed))
 	state.launched = true
 	movement.emit_movement_state(&"HYPER WALL JUMP")

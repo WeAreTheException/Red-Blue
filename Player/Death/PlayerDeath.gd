@@ -62,12 +62,7 @@ func _input(event: InputEvent) -> void:
 	if key_event.echo:
 		return
 
-	if (
-		key_event.keycode == KEY_1
-		or key_event.physical_keycode == KEY_1
-		or key_event.keycode == KEY_KP_1
-		or key_event.physical_keycode == KEY_KP_1
-	):
+	if key_event.keycode == KEY_KP_8 or key_event.physical_keycode == KEY_KP_8:
 		die()
 
 

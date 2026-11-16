@@ -193,7 +193,7 @@ position = Vector2(112, 56)
 [node name="Area2D" type="Area2D" parent="Markers/Spawn" unique_id=451743983]
 script = ExtResource("1_rm1bw")
 spawn_id = &"from_right"
-print_debug = true
+print_debug = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Markers/Spawn/Area2D" unique_id=1330934451]
 position = Vector2(0, -20)

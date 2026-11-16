@@ -8,6 +8,7 @@ var state: PlayerMovementState
 var region: Area2D
 var _touching: Area2D
 var _ripple_time := 0.0
+var _can_enter := false
 
 func setup(source: PlayerRoot, controller: PlayerMovement, data: PlayerMovementState) -> void:
 	player = source
@@ -28,6 +29,7 @@ func _near_surface(distance: float) -> bool:
 
 func sample(delta: float) -> void:
 	_ripple_time = maxf(0.0,_ripple_time-delta)
+	_can_enter = false
 	var touching: Area2D = null
 	var candidate: Area2D = null
 	for water in player.get_tree().get_nodes_in_group(&"water_regions"):
@@ -44,12 +46,20 @@ func sample(delta: float) -> void:
 	player.InWater = touching != null
 	if candidate != null:
 		region = candidate
-	var bridge := player.get_ejection_bridge()
-	if candidate != null and state.StateMachineState == player.StNormal and not bridge.is_color_transaction_active:
-		_begin()
+		_can_enter = true
 
-func _begin() -> void:
-	state.StateMachineState = player.StSwim
+
+func CanEnter() -> bool:
+	var bridge := player.get_ejection_bridge()
+	return (
+		_can_enter
+		and is_instance_valid(region)
+		and state.StateMachineState == player.StNormal
+		and (bridge == null or not bridge.is_color_transaction_active)
+	)
+
+
+func Begin() -> int:
 	if state.Speed.y > 0.0:
 		state.Speed.y *= player.SwimEntryYMult
 	state.Stamina = player.ClimbMaxStamina
@@ -59,11 +69,11 @@ func _begin() -> void:
 	state.ultraDashEligible = false
 	movement.player_platform.reset()
 	movement.emit_movement_state(&"SWIM")
+	return player.StSwim
 
-func update(delta: float) -> void:
+func update(delta: float) -> int:
 	if not _swim_check(region):
-		state.StateMachineState = player.StNormal
-		return
+		return player.StNormal
 	movement.player_posture.set_ducking(false)
 	if state.dashRefillCooldownTimer <= 0.0:
 		movement.player_dash.RefillDash()
@@ -71,12 +81,11 @@ func update(delta: float) -> void:
 		# Celeste enters the dash state from swimming without spending a dash.
 		movement.player_dash.StartDash()
 		state.Dashes = mini(player.MaxDashes,state.Dashes+1)
-		return
+		return player.StDash
 	var underwater := not _near_surface(9)
 	if not underwater and state.Speed.y >= 0.0 and movement.player_grab.CanGrab():
 		if not movement.player_collision.MoveVExact(-1):
-			movement.player_grab.StartGrab()
-			return
+			return movement.player_grab.StartGrab()
 	var aim := Vector2(state.moveX,state.moveY).normalized()
 	var max_x := player.SwimUnderwaterMax if underwater else player.SwimMax
 	var reduce_x := absf(state.Speed.x) > player.SwimMax and signf(state.Speed.x) == signf(aim.x)
@@ -89,15 +98,15 @@ func update(delta: float) -> void:
 	if not underwater and state.moveX != 0:
 		if movement.player_collision.wall_contact(state.moveX) and not movement.player_collision.wall_contact(state.moveX,1.0,_probe(3).y):
 			movement.player_grab._climb_hop()
-			return
+			return player.StNormal
 	if state.jump_pressed and _near_surface(14):
 		movement.player_jump.Jump()
-		state.StateMachineState = player.StNormal
-		return
+		return player.StNormal
 	if not underwater and absf(state.Speed.x) > 6.0 and _ripple_time <= 0.0:
 		region.splash_at(player.global_position,0.25)
 		_ripple_time = 0.15
 	movement.emit_movement_state(&"SWIM")
+	return player.StSwim
 
 func after_move() -> void:
 	if state.StateMachineState == player.StClimb:
@@ -112,7 +121,7 @@ func after_move() -> void:
 						break
 			if _swim_check(region):
 				movement.player_grab.ClimbEnd()
-				_begin()
+				movement.transition_to(Begin(), &"WATER_REENTER")
 			break
 	if state.StateMachineState == player.StSwim:
 		# Gently buoyant motion stays at the surface; a jump/dash can escape it.
@@ -124,5 +133,5 @@ func after_move() -> void:
 				if movement.player_collision.MoveVExact(1):
 					break
 		if not _swim_check(region):
-			state.StateMachineState = player.StNormal
+			movement.transition_to(player.StNormal, &"WATER_EXIT")
 	sample(0.0)

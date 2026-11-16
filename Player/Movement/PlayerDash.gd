@@ -31,8 +31,6 @@ func StartDash() -> int:
 	movement.player_grab.cancel_hop()
 	state.Dashes = max(0, state.Dashes - 1)
 
-	state.StateMachineState = (player.StDash)
-
 	DashBegin()
 
 	return player.StDash
@@ -158,7 +156,6 @@ func DashUpdate(delta: float) -> int:
 		# Buffered JUMP remains available through dash hitstop and startup.
 		if super_jump.CanSuperJump():
 			super_jump.SuperJump()
-			state.StateMachineState = player.StNormal
 			return player.StNormal
 
 		return player.StDash
@@ -172,23 +169,15 @@ func DashUpdate(delta: float) -> int:
 	# Normal jump press during the dash.
 	if super_jump.CanSuperJump():
 		super_jump.SuperJump()
-
-		state.StateMachineState = (player.StNormal)
-
 		return player.StNormal
 
 	if wall_jump.TryDashWallJump():
-		state.StateMachineState = (player.StNormal)
-
 		return player.StNormal
 
 	state.dashTimer -= delta
 
 	if state.dashTimer <= 0.0:
 		DashEnd()
-
-		state.StateMachineState = (player.StNormal)
-
 		return player.StNormal
 
 	return player.StDash
@@ -287,7 +276,9 @@ func ApplyUltraLanding() -> bool:
 	state.Speed.x *= player.DodgeSlideSpeedMult
 	state.Speed.y = 0.0
 	state.DashDir = Vector2(signf(state.DashDir.x), 0.0)
-	state.StateMachineState = player.StNormal
+	# A collision can award an ultra after the state update already ran. Keep
+	# the immediate result, but let the coordinator own the state write.
+	movement.transition_to(player.StNormal, &"ULTRA_LAND")
 	state.dashTimer = 0.0
 	state.dashPending = false
 	state.onGround = true

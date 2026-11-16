@@ -4,14 +4,19 @@ class_name PlayerJump
 var player: PlayerRoot
 var movement: PlayerMovement
 var state: PlayerMovementState
+var launch: PlayerLaunch
 
 
 func setup(
-	source_player: PlayerRoot, source_movement: PlayerMovement, source_state: PlayerMovementState
+	source_player: PlayerRoot,
+	source_movement: PlayerMovement,
+	source_state: PlayerMovementState,
+	source_launch: PlayerLaunch
 ) -> void:
 	player = source_player
 	movement = source_movement
 	state = source_state
+	launch = source_launch
 
 
 func update(_delta: float) -> bool:
@@ -38,26 +43,10 @@ func Jump() -> void:
 	if not movement.player_posture.set_ducking(false):
 		return
 	state.wavedashJumpTimer = 0.0
-	movement.player_input.consume_jump()
-	movement.player_grab.cancel_hop()
-	state.jumpGraceTimer = 0.0
-	state.varJumpTimer = player.VarJumpTime
-	state.AutoJump = false
-	state.dashAttackTimer = 0.0
-	state.wallSlideTimer = player.WallSlideTime
-	state.wallBoostTimer = 0.0
-
-	state.Speed.x += (player.JumpHBoost * state.moveX)
-
-	state.Speed.y = player.JumpSpeed
-	state.Speed += movement.get_lift_boost()
-	state.varJumpSpeed = state.Speed.y
-
-	state.launched = (
-		movement.get_lift_boost().length_squared() >= player.LaunchedBoostCheckSpeedSq
-		and state.Speed.length_squared() >= player.LaunchedJumpCheckSpeedSq
-	)
-
-	state.movement_phase = &"AIR_UP"
+	launch.prepare_jump(player.VarJumpTime)
+	var velocity := state.Speed
+	velocity.x += player.JumpHBoost * state.moveX
+	velocity.y = player.JumpSpeed
+	launch.commit(velocity)
 
 	movement.emit_movement_state(&"JUMP")

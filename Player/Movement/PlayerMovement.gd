@@ -8,6 +8,8 @@ var movement_enabled: bool = true
 var movement_state: PlayerMovementState
 
 var player_input: PlayerInput
+var player_normal: PlayerNormalState
+var player_launch: PlayerLaunch
 var player_move: PlayerMove
 var player_jump: PlayerJump
 var player_dash: PlayerDash
@@ -20,6 +22,15 @@ var player_vine: PlayerVine
 var player_posture: PlayerPosture
 var player_platform: PlayerPlatformMotion
 var player_swim: PlayerSwim
+
+
+## The coordinator is the sole owner of the active movement state.
+## State and action modules return the state they want; only this method
+## commits it so a later helper cannot silently overwrite an earlier result.
+func transition_to(next_state: int, _reason: StringName = &"") -> void:
+	if movement_state == null or movement_state.StateMachineState == next_state:
+		return
+	movement_state.StateMachineState = next_state
 
 
 func setup(source_player: PlayerRoot) -> void:
@@ -39,6 +50,8 @@ func update(delta: float) -> void:
 
 	player_input.update(delta)
 	player_swim.sample(delta)
+	if player_swim.CanEnter():
+		transition_to(player_swim.Begin(), &"WATER_ENTER")
 	var exit_bridge := player.get_ejection_bridge()
 	if exit_bridge != null:
 		exit_bridge.advance_exit_window(delta)
@@ -83,24 +96,27 @@ func update(delta: float) -> void:
 		movement_state.StateMachineState in [player.StNormal, player.StDash]
 		and player_vine.CanGrab()
 	):
-		player_vine.StartGrab()
+		transition_to(player_vine.StartGrab(), &"VINE_GRAB")
 
 	player_move.remember_air_motion(delta)
+	var requested_state := movement_state.StateMachineState
 	match movement_state.StateMachineState:
 		player.StNormal:
-			_normal_update(delta)
+			requested_state = player_normal.update(delta)
 
 		player.StClimb:
-			player_grab.ClimbUpdate(delta)
+			requested_state = player_grab.ClimbUpdate(delta)
 
 		player.StDash:
-			player_dash.DashUpdate(delta)
+			requested_state = player_dash.DashUpdate(delta)
 
 		player.StVine:
-			player_vine.VineUpdate(delta)
+			requested_state = player_vine.VineUpdate(delta)
 
 		player.StSwim:
-			player_swim.update(delta)
+			requested_state = player_swim.update(delta)
+
+	transition_to(requested_state)
 
 	if movement_state.StateMachineState != player.StDash:
 		movement_state.StartedDashing = false
@@ -149,6 +165,8 @@ func _build_movement_runtime() -> void:
 	movement_state = PlayerMovementState.new()
 
 	player_input = PlayerInput.new()
+	player_normal = PlayerNormalState.new()
+	player_launch = PlayerLaunch.new()
 	player_move = PlayerMove.new()
 	player_swim = PlayerSwim.new()
 	player_jump = PlayerJump.new()
@@ -171,6 +189,8 @@ func _build_movement_runtime() -> void:
 	movement_state.maxFall = (player.MaxFall)
 
 	player_input.setup(player, movement_state)
+	player_normal.setup(player, self, movement_state)
+	player_launch.setup(player, self, movement_state)
 
 	player_collision.setup(player, movement_state)
 
@@ -181,12 +201,12 @@ func _build_movement_runtime() -> void:
 
 	player_move.setup(player, movement_state, player_collision)
 
-	player_jump.setup(player, self, movement_state)
+	player_jump.setup(player, self, movement_state, player_launch)
 	player_swim.setup(player, self, movement_state)
 
-	player_super_jump.setup(player, self, movement_state)
+	player_super_jump.setup(player, self, movement_state, player_launch)
 
-	player_wall_jump.setup(player, self, movement_state, player_collision)
+	player_wall_jump.setup(player, self, movement_state, player_collision, player_launch)
 
 	player_dash.setup(player, self, movement_state, player_super_jump, player_wall_jump)
 
@@ -197,38 +217,6 @@ func _build_movement_runtime() -> void:
 	player_bounce.setup(player, self, movement_state, player_grab)
 
 	player_vine.setup(player, self, movement_state, player_dash)
-
-
-func _normal_update(delta: float) -> void:
-	if player_vine.try_release_jump():
-		return
-	var exit_bridge := player.get_ejection_bridge()
-	if exit_bridge != null and exit_bridge.try_exit_jump():
-		return
-	if movement_state.onGround and player_dash.ApplyUltraLanding():
-		return
-	if movement_state.onGround:
-		player_dash.ApplyWavedashLanding()
-	if movement_state.wavedashJumpTimer > 0.0 and player_super_jump.CanSuperJump():
-		player_super_jump.SuperJump()
-		return
-	player_posture.update_normal()
-	if movement_state.wasOnGround and not movement_state.onGround and movement_state.Speed.y >= 0.0:
-		movement_state.Speed.y = minf(movement_state.Speed.y, player_platform.lift_boost.y)
-	if player_grab.CanGrab():
-		player_grab.StartGrab()
-		return
-
-	if player_dash.CanDash():
-		player_dash.StartDash()
-		return
-
-	player_move.update(delta)
-
-	if player_jump.update(delta):
-		return
-
-	player_wall_jump.TryWallJump()
 
 
 func _update_timers(delta: float) -> void:
@@ -364,6 +352,8 @@ func reset_movement() -> void:
 func dispose() -> void:
 	# Helpers refer back to this RefCounted controller. Break that ownership cycle.
 	for component in [
+		player_normal,
+		player_launch,
 		player_jump,
 		player_dash,
 		player_super_jump,
