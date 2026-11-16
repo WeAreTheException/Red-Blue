@@ -270,7 +270,7 @@ func apply_position_correction(result: Dictionary) -> void:
 		var color_system := ColorSystemRoot.instance
 		if color_system != null and color_system.ejection_resolver != null:
 			var live_fit := color_system.ejection_resolver.get_travel_horizontal_fit(
-				self, _ejection_source_regions
+				self, _ejection_source_regions, Vector2.UP * movement_amount
 			)
 			if bool(live_fit.get("success", false)):
 				horizontal_min_x = float(live_fit.get("horizontal_min_x", horizontal_min_x))

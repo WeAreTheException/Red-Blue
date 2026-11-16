@@ -162,7 +162,12 @@ func _find_fitted_up_route(
 			if nudge_offset != Vector2.ZERO and bridge.route_blocked_by_active_world(nudge_offset):
 				continue
 
-			var fit_result := _get_horizontal_fit_range(bridge, pending_reactives, nudge_offset)
+			# Entry only needs a real overlap. A fast player can be partially inside
+			# the incoming block, then be nudged and ejected; requiring their entire
+			# collider to fit here would reject legitimate high-speed color swaps.
+			var fit_result := _get_horizontal_fit_range(
+				bridge, pending_reactives, nudge_offset, false
+			)
 
 			if not bool(fit_result.get("success", false)):
 				continue
@@ -222,23 +227,55 @@ func _find_fitted_up_route(
 
 
 func _get_horizontal_fit_range(
-	bridge: PlayerColorEjectionBridge, reactives: Array[Node], offset: Vector2
+	bridge: PlayerColorEjectionBridge,
+	reactives: Array[Node],
+	offset: Vector2,
+	require_full_body: bool = true
 ) -> Dictionary:
-	for reactive in reactives:
-		if reactive == null:
-			continue
+	var player_shape := bridge.get_player_collision_shape()
+	if player_shape == null or player_shape.shape == null or bridge.player == null:
+		return {"success": false}
 
-		if not is_instance_valid(reactive):
-			continue
+	var player_transform := player_shape.global_transform
+	player_transform.origin += offset
+	var player_bounds := _get_shape_world_bounds(player_shape.shape, player_transform)
+	var candidate_player_x := bridge.player.global_position.x + offset.x
+	var player_left_offset := player_bounds.position.x - candidate_player_x
+	var player_right_offset := player_bounds.end.x - candidate_player_x
 
-		var result := _get_horizontal_fit_range_for_reactive(bridge, reactive, offset)
+	# A PaintedColorRegion is deliberately stored as a few efficient rectangles.
+	# Treat those rectangles as one union here. Returning the first matching
+	# rectangle makes a seam inside an L/T/stair block act like an invisible wall.
+	var block_bounds := _get_reactive_world_bounds(reactives)
+	if block_bounds.is_empty():
+		return {"success": false}
+	if not require_full_body:
+		return _get_overlap_horizontal_fit(
+			player_bounds, block_bounds, player_left_offset, player_right_offset, candidate_player_x
+		)
 
-		if bool(result.get("success", false)):
-			return result
+	var safe_lanes: Array[Vector2] = []
+	for sample_y in _vertical_slice_samples(player_bounds, block_bounds):
+		var geometry_spans := _merged_geometry_spans_at_height(block_bounds, sample_y)
+		var lanes := _player_center_lanes(geometry_spans, player_left_offset, player_right_offset)
+		if lanes.is_empty():
+			return {"success": false}
+		if safe_lanes.is_empty():
+			safe_lanes = lanes
+		else:
+			safe_lanes = _intersect_lanes(safe_lanes, lanes)
+			if safe_lanes.is_empty():
+				return {"success": false}
 
-	return {
-		"success": false,
-	}
+	for lane in safe_lanes:
+		if candidate_player_x >= lane.x - 0.01 and candidate_player_x <= lane.y + 0.01:
+			return {
+				"success": true,
+				"horizontal_min_x": lane.x,
+				"horizontal_max_x": lane.y,
+			}
+
+	return {"success": false}
 
 
 ## Returns the horizontal lane that contains the player at their *current*
@@ -246,105 +283,144 @@ func _get_horizontal_fit_range(
 ## regions can be L-, T-, or stair-shaped, so a lane found at entry must not
 ## remain locked after the player rises into a wider connected section.
 func get_travel_horizontal_fit(
-	bridge: PlayerColorEjectionBridge, reactives: Array[Node]
+	bridge: PlayerColorEjectionBridge,
+	reactives: Array[Node],
+	vertical_offset: Vector2 = Vector2.ZERO
 ) -> Dictionary:
-	return _get_horizontal_fit_range(bridge, reactives, Vector2.ZERO)
+	return _get_horizontal_fit_range(bridge, reactives, vertical_offset)
 
 
-func _get_horizontal_fit_range_for_reactive(
-	bridge: PlayerColorEjectionBridge, reactive: Node, offset: Vector2
+## A color swap starts from an overlap, not necessarily a full containment.
+## Find the lane at whichever vertical part of the player actually intersects
+## the incoming block. The regular travel query above remains full-body strict.
+func _get_overlap_horizontal_fit(
+	player_bounds: Rect2,
+	block_bounds: Array[Rect2],
+	player_left_offset: float,
+	player_right_offset: float,
+	candidate_player_x: float
 ) -> Dictionary:
-	var player_shape := bridge.get_player_collision_shape()
-
-	if player_shape == null:
-		return {
-			"success": false,
-		}
-
-	if player_shape.shape == null:
-		return {
-			"success": false,
-		}
-
-	if bridge.player == null:
-		return {
-			"success": false,
-		}
-
-	var player_transform := player_shape.global_transform
-
-	player_transform.origin += (offset)
-
-	var player_bounds := _get_shape_world_bounds(player_shape.shape, player_transform)
-
-	var candidate_player_x := bridge.player.global_position.x + offset.x
-
-	var player_left_offset := player_bounds.position.x - candidate_player_x
-
-	var player_right_offset := player_bounds.end.x - candidate_player_x
-
-	if reactive.has_method("get_collision_polygons"):
-		var polygon_result: Variant = reactive.call("get_collision_polygons")
-
-		if polygon_result is Array:
-			for value in polygon_result:
-				var collision_polygon := value as CollisionPolygon2D
-
-				if collision_polygon == null:
-					continue
-
-				if collision_polygon.polygon.size() < 3:
-					continue
-
-				var bounds := _get_polygon_world_bounds(collision_polygon)
-
-				if not _bounds_fit_horizontally(player_bounds, bounds):
-					continue
-
-				return {
-					"success": true,
-					"horizontal_min_x": bounds.position.x - player_left_offset,
-					"horizontal_max_x": bounds.end.x - player_right_offset,
-				}
-
-	if reactive.has_method("get_collision_shapes"):
-		var shape_result: Variant = reactive.call("get_collision_shapes")
-
-		if shape_result is Array:
-			for value in shape_result:
-				var collision_shape := value as CollisionShape2D
-
-				if collision_shape == null:
-					continue
-
-				if collision_shape.shape == null:
-					continue
-
-				var bounds := _get_shape_world_bounds(
-					collision_shape.shape, collision_shape.global_transform
-				)
-
-				if not _bounds_fit_horizontally(player_bounds, bounds):
-					continue
-
-				return {
-					"success": true,
-					"horizontal_min_x": bounds.position.x - player_left_offset,
-					"horizontal_max_x": bounds.end.x - player_right_offset,
-				}
-
+	var best_lane := Vector2.ZERO
+	var found := false
+	for bounds in block_bounds:
+		var overlap_top := maxf(player_bounds.position.y, bounds.position.y)
+		var overlap_bottom := minf(player_bounds.end.y, bounds.end.y)
+		if overlap_bottom <= overlap_top:
+			continue
+		var sample_y := (overlap_top + overlap_bottom) * 0.5
+		var spans := _merged_geometry_spans_at_height(block_bounds, sample_y)
+		for lane in _player_center_lanes(spans, player_left_offset, player_right_offset):
+			if candidate_player_x < lane.x - 0.01 or candidate_player_x > lane.y + 0.01:
+				continue
+			if not found or lane.y - lane.x > best_lane.y - best_lane.x:
+				best_lane = lane
+				found = true
+	if not found:
+		return {"success": false}
 	return {
-		"success": false,
+		"success": true,
+		"horizontal_min_x": best_lane.x,
+		"horizontal_max_x": best_lane.y,
 	}
 
 
-func _bounds_fit_horizontally(player_bounds: Rect2, block_bounds: Rect2) -> bool:
-	const EPSILON: float = 0.01
+func _get_reactive_world_bounds(reactives: Array[Node]) -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for reactive in reactives:
+		if reactive == null or not is_instance_valid(reactive):
+			continue
+		if reactive.has_method("get_collision_polygons"):
+			var polygon_result: Variant = reactive.call("get_collision_polygons")
+			if polygon_result is Array:
+				for value in polygon_result:
+					var polygon := value as CollisionPolygon2D
+					if polygon != null and polygon.polygon.size() >= 3:
+						result.append(_get_polygon_world_bounds(polygon))
+		if reactive.has_method("get_collision_shapes"):
+			var shape_result: Variant = reactive.call("get_collision_shapes")
+			if shape_result is Array:
+				for value in shape_result:
+					var shape := value as CollisionShape2D
+					if shape != null and shape.shape != null:
+						result.append(_get_shape_world_bounds(shape.shape, shape.global_transform))
+	return result
 
-	return (
-		player_bounds.position.x >= block_bounds.position.x - EPSILON
-		and player_bounds.end.x <= block_bounds.end.x + EPSILON
-	)
+
+func _vertical_slice_samples(player_bounds: Rect2, block_bounds: Array[Rect2]) -> Array[float]:
+	const EPSILON := 0.01
+	var edges: Array[float] = [player_bounds.position.y, player_bounds.end.y]
+	for bounds in block_bounds:
+		if bounds.position.y > player_bounds.position.y + EPSILON and bounds.position.y < player_bounds.end.y - EPSILON:
+			edges.append(bounds.position.y)
+		if bounds.end.y > player_bounds.position.y + EPSILON and bounds.end.y < player_bounds.end.y - EPSILON:
+			edges.append(bounds.end.y)
+	edges.sort()
+	var samples: Array[float] = []
+	for index in range(edges.size() - 1):
+		var start := edges[index]
+		var end := edges[index + 1]
+		if end - start > EPSILON:
+			samples.append((start + end) * 0.5)
+	return samples
+
+
+func _merged_geometry_spans_at_height(block_bounds: Array[Rect2], sample_y: float) -> Array[Vector2]:
+	const EPSILON := 0.01
+	var spans: Array[Vector2] = []
+	for bounds in block_bounds:
+		if sample_y >= bounds.position.y - EPSILON and sample_y <= bounds.end.y + EPSILON:
+			spans.append(Vector2(bounds.position.x, bounds.end.x))
+	spans.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var merged: Array[Vector2] = []
+	for span in spans:
+		if merged.is_empty():
+			merged.append(span)
+			continue
+		var previous: Vector2 = merged.back()
+		if span.x <= previous.y + EPSILON:
+			merged[merged.size() - 1] = Vector2(previous.x, maxf(previous.y, span.y))
+		else:
+			merged.append(span)
+	return merged
+
+
+func _player_center_lanes(
+	geometry_spans: Array[Vector2], player_left_offset: float, player_right_offset: float
+) -> Array[Vector2]:
+	var lanes: Array[Vector2] = []
+	for span in geometry_spans:
+		var left := span.x - player_left_offset
+		var right := span.y - player_right_offset
+		if right >= left:
+			lanes.append(Vector2(left, right))
+	return lanes
+
+
+func _intersect_lanes(first: Array[Vector2], second: Array[Vector2]) -> Array[Vector2]:
+	var intersections: Array[Vector2] = []
+	for a in first:
+		for b in second:
+			var left := maxf(a.x, b.x)
+			var right := minf(a.y, b.y)
+			if right >= left:
+				intersections.append(Vector2(left, right))
+	return _merge_lanes(intersections)
+
+
+func _merge_lanes(lanes: Array[Vector2]) -> Array[Vector2]:
+	const EPSILON := 0.01
+	lanes.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var merged: Array[Vector2] = []
+	for lane in lanes:
+		if merged.is_empty():
+			merged.append(lane)
+			continue
+		var previous: Vector2 = merged.back()
+		if lane.x <= previous.y + EPSILON:
+			merged[merged.size() - 1] = Vector2(previous.x, maxf(previous.y, lane.y))
+		else:
+			merged.append(lane)
+	return merged
 
 
 func _get_side_direction(bridge: PlayerColorEjectionBridge, reactive: Node) -> Vector2:
