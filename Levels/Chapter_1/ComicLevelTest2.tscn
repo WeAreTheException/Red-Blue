@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://fuintdgqfiob"]
+
+[ext_resource type="PackedScene" uid="uid://ccucd07oikv23" path="res://Camera/RoomBounds.tscn" id="1_vosjw"]
+[ext_resource type="PackedScene" path="res://Player/Respawn/Spawn.tscn" id="2_ksmfg"]
+[ext_resource type="PackedScene" uid="uid://grgh3ymrhlkn" path="res://Environment/Tiles/Terrain/Terrain.tscn" id="3_qsulk"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/YellowBlocks.tscn" id="4_lrvgj"]
+[ext_resource type="PackedScene" path="res://Color/PaintedBlocks/BlueBlocks.tscn" id="5_f5g2n"]
+[ext_resource type="PackedScene" uid="uid://bioi21x85htu3" path="res://Environment/Tiles/Spikes/NormalSpikes.tscn" id="6_6f75i"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/YellowSpikes.tscn" id="7_hw2b0"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/Spikes/BlueSpikes.tscn" id="8_4gx7k"]
+[ext_resource type="PackedScene" uid="uid://pgtc0j8d1or0" path="res://Environment/Tiles/TemporaryPlatforms/TemporaryPlatforms.tscn" id="9_73agp"]
+[ext_resource type="PackedScene" path="res://Environment/Tiles/OneWayPlatforms/OneWayPlatforms.tscn" id="10_je8nd"]
+
+[node name="ComicLevelTest2" type="Node2D" unique_id=2063052161]
+
+[node name="CameraBounds" parent="." unique_id=405347975 instance=ExtResource("1_vosjw")]
+
+[node name="Spawn" parent="." unique_id=707257890 instance=ExtResource("2_ksmfg")]
+position = Vector2(24, 152)
+
+[node name="Environment" type="Node2D" parent="." unique_id=1357242449]
+
+[node name="Terrain" parent="Environment" unique_id=554575967 instance=ExtResource("3_qsulk")]
+
+[node name="YellowBlocks" parent="Environment" unique_id=1532023157 instance=ExtResource("4_lrvgj")]
+self_modulate = Color(0.9490196, 0.67058825, 0.21568628, 1)
+
+[node name="BlueBlocks" parent="Environment" unique_id=734744470 instance=ExtResource("5_f5g2n")]
+self_modulate = Color(0.44705883, 0.972549, 1, 1)
+
+[node name="NormalSpikes" parent="Environment" unique_id=1298062699 instance=ExtResource("6_6f75i")]
+
+[node name="YellowSpikes" parent="Environment" unique_id=1992014105 instance=ExtResource("7_hw2b0")]
+
+[node name="BlueSpikes" parent="Environment" unique_id=701392830 instance=ExtResource("8_4gx7k")]
+
+[node name="TemporaryPlatforms" parent="Environment" unique_id=758000183 instance=ExtResource("9_73agp")]
+
+[node name="OneWayPlatforms" parent="Environment" unique_id=428953650 instance=ExtResource("10_je8nd")]
+
+[editable path="Environment/Terrain"]

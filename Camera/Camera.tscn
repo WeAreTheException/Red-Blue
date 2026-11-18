@@ -11,4 +11,3 @@ camera = NodePath("Camera2D")
 zoom = Vector2(6, 6)
 process_callback = 0
 script = ExtResource("1_npc1t")
-

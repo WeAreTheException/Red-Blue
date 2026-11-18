@@ -69,6 +69,7 @@ func update(delta: float) -> void:
 
 	else:
 		movement_state.onGround = false
+	player_dash.cancel_coyote_after_ledge_dash()
 
 	if player.ClimbInfiniteStamina:
 		player_grab.RefillStamina()
@@ -136,6 +137,7 @@ func update(delta: float) -> void:
 
 	else:
 		movement_state.onGround = false
+	player_dash.cancel_coyote_after_ledge_dash()
 
 	if (
 		not movement_state.onGround

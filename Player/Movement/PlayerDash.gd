@@ -190,6 +190,20 @@ func DashEnd() -> void:
 	state.Speed = end_velocity(state.Speed, state.DashDir)
 
 
+func cancel_coyote_after_ledge_dash() -> void:
+	# A normal ledge step retains coyote time. A dash that began on the floor
+	# gets its own authored rule: once it has actually carried the player off
+	# that floor, it cannot convert that grace into an airborne super jump.
+	# dashAttackTimer keeps this valid on the frame the dash ends as well.
+	if (
+		player.DashOffLedgeCancelsCoyote
+		and state.dashStartedOnGround
+		and state.dashAttackTimer > 0.0
+		and not state.onGround
+	):
+		state.jumpGraceTimer = 0.0
+
+
 func end_velocity(velocity: Vector2, direction: Vector2) -> Vector2:
 	# Shared by normal dash completion and a color swap that finishes a dash early.
 	var result := direction * player.EndDashSpeed if direction.y <= 0.0 else velocity

@@ -257,6 +257,9 @@ const StSwim: int = 4
 @export_range(0.0, 0.25, 0.005) var JumpBufferTime: float = 0.1
 @export_range(0.0, 0.25, 0.005) var DashBufferTime: float = 0.1
 @export_range(1, 4, 1) var WallSlideCheckDist: int = 1
+## Keeps ordinary ledge coyote time, but prevents a ground-started dash from
+## carrying its grace window far into open air.
+@export var DashOffLedgeCancelsCoyote: bool = true
 
 @export_group("Ducking")
 @export_range(1.0, 11.0, 1.0) var DuckHeight: float = 6.0
